@@ -104,3 +104,6 @@
 2026-11-28 | 3 | 075 | 점심시간의 시제품이 신스를 무대로 데려갔다 (Moog Minimoog Model D, 1970) | musicradar.com, sweetwater.com/insync
 2026-11-28 | - | - | 어제(11/27) 3개 중 3개 게시. Commons 429로 사진 없음 → 3개 모두 글자 카드 해설. 슬롯2는 보도사진 없어 해설로 대체. 11/29 예비분 미제작(시간). 다음 GUIDE 예정 11/29 | -
 2026-11-29 | 3 | 076 | 소리를 줄이는 기계가 소리를 뒤집기 시작했다 (Eventide Omnipressor 1973→2023) — 보도사진 4장(Clyne Media), 운영 세션 제작 | clynemedia.com/Eventide/OmnipressorAu, clynemedia.com/Eventide/OmnipressorReissue
+2026-11-29 | 1 | 077 | 43년 된 킥 마이크를 왜 그대로 다시 만들었을까? (Audio-Technica ATM25 재출시, 1983→2026) — 보도사진 2장(Clyne Media) | clynemedia.com/audiotechnica/ATM25, audio-technica.com/en-us/atm25, sonicstate.com(2026.10.02)
+2026-11-29 | 2 | 078 | [GUIDE] NAMM 2027, 아무나 들어갈 수 있을까? (The 2027 NAMM Show 01.26–30 Anaheim) | namm.org(보도자료 2026.07.27·08.18·09.09, registration-process, Quick Facts)
+2026-11-29 | - | - | 어제(11/28) 3개 중 3개 게시. 슬롯3(KIT 076)은 운영 세션이 미리 제작. 11/30 예비분 미제작(사용량 절감). 다음 GUIDE 예정 12/02(11/30 월요일 THIS WEEK도 GUIDE로 침) | -
