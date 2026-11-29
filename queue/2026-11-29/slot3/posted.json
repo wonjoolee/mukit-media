@@ -1,0 +1,10 @@
+{
+ "slot": 3,
+ "posted_at": "2026-11-29T20:59:49.527712+09:00",
+ "carousel_id": "18105716738419751",
+ "carousel_url": "https://www.instagram.com/p/DgUyAC9j1i9/",
+ "carousel_note": "error after publish, but post is live: publish error: {'error': {'message': 'Application request limit reached', 'code': 4, 'type': 'OAuthException', 'error_subcode': 2207051, 'is_transient': False, 'error_user_msg': 'We restrict certain a",
+ "reel_id": "18138643825672586",
+ "reel_url": "https://www.instagram.com/reel/DgUyNZlCOGc/",
+ "story_id": "18655501366053045"
+}

@@ -12,8 +12,8 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-11-05,slot1,reel,KIT 010 · JBL 3 Series MkIII,,,,,09:04
 2026-11-05,slot2,carousel,KIT 012 · Steinberg Cubase 16,,,,,17:30
 2026-11-05,slot2,reel,KIT 012 · Steinberg Cubase 16,,,,,17:30
-2026-11-05,slot3,carousel,KIT 014 · Juan Atkins 1962–2026,,,0,0,20:59
-2026-11-05,slot3,reel,KIT 014 · Juan Atkins 1962–2026,,,0,0,20:59
+2026-11-05,slot3,carousel,KIT 014 · Juan Atkins 1962–2026,,,,,20:59
+2026-11-05,slot3,reel,KIT 014 · Juan Atkins 1962–2026,,,,,20:59
 2026-11-05,slot4,carousel,KIT 011 · Allen & Heath Qu-3 / Qu-3D,,,,,10:45
 2026-11-05,slot5,carousel,KIT 013 · Old Blood Noise Endeavors IOTA,,,,,18:13
 2026-11-06,slot2,carousel,KIT 016 · Kazumi Tateishi Trio in Korea,guide,number,0,0,12:09
@@ -112,3 +112,5 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-11-29,slot1,reel,KIT 077 · Audio-Technica ATM25 (1983 → 2,product,question,0,0,07:29
 2026-11-29,slot2,carousel,KIT 078 · GUIDE: The 2027 NAMM Show,guide,question,0,0,12:09
 2026-11-29,slot2,reel,KIT 078 · GUIDE: The 2027 NAMM Show,guide,question,0,0,12:09
+2026-11-29,slot3,carousel,KIT 076 · EVENTIDE OMNIPRESSOR (1973 → 2,,,0,0,20:59
+2026-11-29,slot3,reel,KIT 076 · EVENTIDE OMNIPRESSOR (1973 → 2,,,0,0,20:59
