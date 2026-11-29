@@ -107,3 +107,4 @@
 2026-11-29 | 1 | 077 | 43년 된 킥 마이크를 왜 그대로 다시 만들었을까? (Audio-Technica ATM25 재출시, 1983→2026) — 보도사진 2장(Clyne Media) | clynemedia.com/audiotechnica/ATM25, audio-technica.com/en-us/atm25, sonicstate.com(2026.10.02)
 2026-11-29 | 2 | 078 | [GUIDE] NAMM 2027, 아무나 들어갈 수 있을까? (The 2027 NAMM Show 01.26–30 Anaheim) | namm.org(보도자료 2026.07.27·08.18·09.09, registration-process, Quick Facts)
 2026-11-29 | - | - | 어제(11/28) 3개 중 3개 게시. 슬롯3(KIT 076)은 운영 세션이 미리 제작. 11/30 예비분 미제작(사용량 절감). 다음 GUIDE 예정 12/02(11/30 월요일 THIS WEEK도 GUIDE로 침) | -
+2026-11-29 | 운영자 지시 | — | **뮤킷 뉴스 신설 — 매일 08:00 슬롯1(카드 1장+릴스+스토리).** 본 기사는 슬롯2·3. 한 번 나간 소식 재사용 금지(news_seen 장부), 모자라면 08:00 전까지 더 찾는다. news.yml 07:35/07:42/07:50.

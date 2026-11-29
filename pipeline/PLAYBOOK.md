@@ -1,3 +1,15 @@
+# ⚠️ 2026-11-29 운영자 지시 — 슬롯1은 「뮤킷 뉴스」, 08:00 게시 (이 절이 아래 모든 슬롯 규칙보다 우선)
+
+- **슬롯1(08:00)은 본 기사가 아니라 뮤킷 뉴스 한 장**(카드 1장 + 릴스 + 스토리)이다. 본 기사는 슬롯2(12:10)·슬롯3(21:00) 두 개.
+- 줄은 `research/news_industry.csv`(수집일,내용,출처)에 적는다. 한 줄 = 한 소식, 앞에 국가 이모지(🇺🇸🇬🇧🇩🇪🇯🇵🇰🇷…),
+  핵심 숫자·제품명만 `<b>`로 감싼다. 출처는 기사 URL. 상대 표현(오늘·내일)은 날짜로 쓴다.
+- **하루 9줄 이상, 해외 5줄 이상.** 모자란 채로 내지 않는다 — 08:00 전까지 매체를 넓혀 더 찾는다(아래 '정보원' 목록 전부).
+- **한 번 나간 소식은 다시 쓰지 않는다.** `python3 pipeline/news_seen.py --list` 로 장부(research/news_used.csv)를 먼저 본다.
+  본 기사(KIT)에서 다룬 소식도 뉴스 줄로 다시 쓰지 않는다. 같은 브랜드라도 새 발표·새 숫자·새 날짜만 새 소식.
+- 확인: `python3 pipeline/news.py --count` 가 7 이상. 카드는 `.github/workflows/news.yml`(07:35~07:50)이 만들거나,
+  세션이 `gh api -X POST repos/wonjoolee/mukit-media/actions/workflows/news.yml/dispatches -f ref=main` 으로 부른다.
+- 미리보기: `python3 pipeline/news_build.py /tmp/mukit_news <날짜>` (queue 에 쓰지 않는다).
+
 # MUKIT 매일 제작 플레이북
 
 MUKIT MAGAZINE(@mukitmag) — "PRO AUDIO · MI · INSTRUMENTS / 귀와 손으로 고른 장비, 직접 듣고 만져 본 소리를 소개합니다."

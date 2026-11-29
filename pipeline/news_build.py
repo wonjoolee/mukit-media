@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""뮤킷 뉴스 한 장을 끝까지 만든다 — 줄 고르기 → 카드 → 스토리 → 릴스 → 캡션.
+
+  python3 pipeline/news_build.py queue/2026-11-30/slot1 [YYYY-MM-DD]
+
+매일 08:00(슬롯1) 게시. GitHub Actions(news.yml) 또는 제작 세션에서 돈다.
+"""
+import json, os, re, subprocess, sys
+from datetime import date, datetime, timedelta, timezone
+from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import news, news_card, news_reel, news_seen
+
+WD = ['월', '화', '수', '목', '금', '토', '일']
+TAGS = '#뮤킷뉴스 #프로오디오 #음향장비 #악기 #홈레코딩'
+strip = lambda s: re.sub(r'<[^>]+>', '', s)
+
+def shot(html, out, w, h):
+    subprocess.run(['node', '-e', f'''
+const {{chromium}}=require('playwright');
+(async()=>{{const b=await chromium.launch();const p=await b.newPage({{viewport:{{width:{w},height:{h}}}}});
+await p.goto('file://{os.path.abspath(html)}');await p.waitForTimeout(800);
+await p.locator('#s1').screenshot({{path:'{out}.png'}});await b.close();}})()'''], check=True)
+    Image.open(out + '.png').convert('RGB').save(out, 'JPEG', quality=92)
+    os.remove(out + '.png')
+
+def domain(src):
+    m = re.search(r'([a-z0-9-]+\.)+[a-z]{2,}', (src or '').lower())
+    return m.group(0).replace('www.', '') if m else (src or '').split(' ')[0]
+
+def main(outdir, d0):
+    lines = news.build(d0)
+    if not lines:
+        raise SystemExit('뮤킷 뉴스: 실을 줄이 없다 — research/news_industry.csv 를 채울 것')
+    os.makedirs(outdir, exist_ok=True)
+    os.makedirs('data/latest', exist_ok=True)
+    json.dump({'date': d0.isoformat(), 'lines': lines},
+              open('data/latest/news_lines.json', 'w'), ensure_ascii=False, indent=1)
+
+    news_card.main(outdir, d0)
+    shot(f'{outdir}/kit.html', f'{outdir}/01.jpg', 1200, 1500)
+    try:
+        news_card.main(outdir, d0, story=True)
+        shot(f'{outdir}/story.html', f'{outdir}/story.jpg', 1200, 2050)
+        os.remove(f'{outdir}/story.html')
+    except Exception as e:
+        print('스토리 생성 실패 — 릴스가 스토리로 올라간다:', e)
+    try:
+        news_reel.main(outdir, d0)
+    except Exception as e:
+        print('릴스 생성 실패 — 카드만 올린다:', e)
+
+    body = [strip(l) for l in lines]
+    srcs = []
+    for l in lines:
+        dm = domain(news.SOURCES.get(l, ''))
+        if dm and dm not in srcs:
+            srcs.append(dm)
+    head = f'뮤킷 뉴스 {d0.month}월 {d0.day}일 {WD[d0.weekday()]}요일 🎛️'
+    cap = (f'{head}\n{body[0].split(" ", 1)[-1]}\n\n'
+           '프로오디오·MI·악기 업계의 국내외 소식을 매일 아침 8시, 한 장으로 모았습니다.\n\n'
+           + '\n\n'.join(body) + '\n\n'
+           + ('출처: ' + ' · '.join(srcs[:9]) + '\n\n' if srcs else '')
+           + '저장해 두시면 장비 고를 때 꺼내 보기 좋습니다.\n\n' + TAGS)
+    json.dump({'type': 'news', 'hook': 'statement', 'caption': cap, 'tags': []},
+              open(f'{outdir}/post.json', 'w'), ensure_ascii=False, indent=1)
+    news_seen.record(d0, lines, news.SOURCES)
+    print(f'MUKIT NEWS built {outdir} — {len(lines)}줄')
+
+if __name__ == '__main__':
+    d0 = (date.fromisoformat(sys.argv[2]) if len(sys.argv) > 2
+          else datetime.now(timezone(timedelta(hours=9))).date())
+    main(sys.argv[1], d0)

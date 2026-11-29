@@ -1,0 +1,65 @@
+name: MUKIT NEWS build
+
+# 뮤킷 뉴스(슬롯1)는 매일 08:00 KST 게시(운영자 지시, 2026-11-29).
+# 08:00 전까지 제작 세션이 자료를 찾아 research/news_industry.csv 를 채우고 이 워크플로를 직접 부른다.
+# 아래 예약은 그게 안 왔을 때의 대비다. 07:40 전에는 실을 새 줄이 7개 미만이면 기다린다.
+on:
+  schedule:
+    - cron: "35 22 * * *"   # 07:35 KST
+    - cron: "42 22 * * *"   # 07:42 KST — 여기부터는 있는 줄로 만든다
+    - cron: "50 22 * * *"   # 07:50 KST — 예약이 빠졌을 때 한 번 더
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "YYYY-MM-DD (비우면 오늘 KST)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mukit-news
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+
+      - name: 오늘 뉴스가 이미 있는지, 줄이 충분한지 본다
+        id: g
+        run: |
+          D="${{ github.event.inputs.date }}"; [ -n "$D" ] || D=$(TZ=Asia/Seoul date +%F)
+          echo "d=$D" >> $GITHUB_OUTPUT
+          if [ -f "queue/$D/slot1/post.json" ]; then
+            echo "go=0" >> $GITHUB_OUTPUT; echo "$D 슬롯1 이미 있음 - 건너뜀"; exit 0
+          fi
+          N=$(python pipeline/news.py --count "$D" 2>/dev/null || echo 0)
+          HM=$(TZ=Asia/Seoul date +%H%M)
+          echo "실을 새 줄: $N개 (KST $HM)"
+          if [ "$N" -lt 1 ]; then
+            echo "go=0" >> $GITHUB_OUTPUT; echo "::error::실을 줄이 하나도 없다 — research/news_industry.csv 확인"; exit 0
+          fi
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$N" -lt 7 ] && [ "$HM" -lt 0740 ]; then
+            echo "go=0" >> $GITHUB_OUTPUT; echo "줄이 모자란다 — 제작 세션을 기다린다"
+          else
+            echo "go=1" >> $GITHUB_OUTPUT
+          fi
+
+      - name: 뉴스 제작
+        if: steps.g.outputs.go == '1'
+        run: bash pipeline/news_ci.sh "queue/${{ steps.g.outputs.d }}/slot1" "${{ steps.g.outputs.d }}"
+
+      - name: 커밋
+        if: steps.g.outputs.go == '1'
+        run: |
+          git config user.name "MUKIT bot"
+          git config user.email "mukit-bot@users.noreply.github.com"
+          git add data queue research/news_used.csv
+          git diff --cached --quiet && exit 0
+          git commit -m "news ${{ steps.g.outputs.d }}"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep $((i*7)); done
+          exit 1
