@@ -24,7 +24,8 @@ UA = {'User-Agent': 'Mozilla/5.0 (compatible; SANKIT-magazine/1.0; +https://inst
 #   Pinkbike · Rennrad-News. 필요하면 프레스 메일로 수신 허락을 받는다.
 # (지역, 분야, 매체, [후보 주소...])
 # 분야: 신스·MI · 프로오디오 · 하이파이 · 공통
-# 403으로 자동 접근을 거절하는 곳은 넣지 않는다. 필요하면 프레스 메일로 받는다.
+# 뺀 곳(403, 자동 접근 거부 — 우회하지 않는다): Reverb · AV Magazine ·
+#   AudioTechnology · rAVe Pubs. 필요하면 프레스 메일로 수신 허락을 받는다.
 SOURCES = [
     # ── 신스 · MI(악기) ──
     ('국제', '신스MI',   'Synth Anatomy',      ['https://www.synthanatomy.com/feed']),
@@ -34,28 +35,26 @@ SOURCES = [
                                                 'https://www.musicradar.com/rss']),
     ('영국', '신스MI',   'MusicTech',          ['https://musictech.com/feed/']),
     ('국제', '신스MI',   'CDM',                ['https://cdm.link/feed/']),
-    ('미국', '신스MI',   'Reverb News',        ['https://reverb.com/news/feed']),
 
     # ── 프로오디오 · 설치 ──
-    ('영국', '프로오디오', 'Sound On Sound',    ['https://www.soundonsound.com/rss/news',
-                                                'https://www.soundonsound.com/feeds/news']),
+    ('영국', '프로오디오', 'Sound On Sound',    ['https://www.soundonsound.com/rss.xml',
+                                                'https://www.soundonsound.com/feed']),
     ('미국', '프로오디오', 'Mix',               ['https://www.mixonline.com/feed']),
-    ('미국', '프로오디오', 'Pro Sound News',    ['https://www.prosoundnetwork.com/feed']),
+    ('미국', '프로오디오', 'Pro Sound News',    ['https://www.prosoundnetwork.com/rss.xml',
+                                                'https://www.prosoundnetwork.com/feed/']),
     ('영국', '프로오디오', 'Production Expert', ['https://www.production-expert.com/production-expert-1?format=rss']),
     ('영국', '프로오디오', 'Installation',      ['https://www.installation-international.com/feed']),
-    ('영국', '프로오디오', 'AV Magazine',       ['https://www.avinteractive.com/feed/']),
     ('미국', '프로오디오', 'audioXpress',       ['https://audioxpress.com/rss']),
-    ('호주', '프로오디오', 'AudioTechnology',   ['https://www.audiotechnology.com/feed']),
 
     # ── 하이파이 ──
     ('영국', '하이파이', 'What Hi-Fi?',         ['https://www.whathifi.com/rss']),
-    ('미국', '하이파이', 'Stereophile',         ['https://www.stereophile.com/rss/all']),
+    ('미국', '하이파이', 'Stereophile',         ['https://www.stereophile.com/rss/index.rss',
+                                                'https://www.stereophile.com/feed']),
     ('국제', '하이파이', 'Darko.Audio',         ['https://darko.audio/feed/']),
 
     # ── 공통(업계·유통·M&A) ──
     ('미국', '공통',    'MI Trade News',        ['https://www.musicincmag.com/feed',
                                                 'https://www.mmrmagazine.com/feed']),
-    ('국제', '공통',    'rAVe Pubs',            ['https://www.ravepubs.com/feed/']),
 
     # ── 한국 ──
     # 국내 주력은 RSS가 아니라 네이버 뉴스 검색이다(pipeline/fetch_news_kr.py).
