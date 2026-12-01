@@ -1,0 +1,51 @@
+name: MUKIT collect news
+
+# 해외·국내 소식을 모아 둔다. 새벽 제작 세션이 이 창고에서 골라 쓴다.
+# 세션이 매일 18개 매체를 손으로 검색하던 일을 대신한다(사용량 절감).
+on:
+  schedule:
+    - cron: "40 19 * * *"   # 04:40 KST — 제작 세션(06:41)보다 먼저
+    - cron: "0 10 * * *"    # 19:00 KST — 유럽·미국 낮 기사를 한 번 더
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mukit-collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+
+      - name: 해외 업계 소식 RSS 수집
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python pipeline/fetch_news.py --days 14
+
+      - name: 국내 소식 수집 (네이버 뉴스 검색)
+        continue-on-error: true
+        timeout-minutes: 6
+        env:
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+        run: python pipeline/fetch_news_kr.py
+
+      - name: 그날 수집 요약
+        continue-on-error: true
+        run: python pipeline/news_digest.py
+
+      - name: Commit
+        run: |
+          git config user.name "MUKIT bot"
+          git config user.email "mukit-bot@users.noreply.github.com"
+          git add research/news_feed.csv research/digest_*.md
+          git diff --cached --quiet && exit 0
+          git commit -m "collect $(TZ=Asia/Seoul date +%F-%H%M)"
+          for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push && exit 0; sleep $((i*7)); done
+          exit 1

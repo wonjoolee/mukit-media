@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""해외 스키·아웃도어 업계 소식을 RSS로 매일 긁어 모은다.
+
+  python3 pipeline/fetch_news.py [--days 14]
+
+결과: research/news_feed.csv (수집일,발행일,지역,매체,제목,링크)
+이건 '후보 풀'이다. 뉴스 카드에 실리는 줄은 research/news_industry.csv 에
+사람이 확인한 뒤 옮겨 적는다. 이 파일을 그대로 싣지 않는다.
+
+에이전트 프록시 때문에 로컬에서는 대부분 막힌다. GitHub Actions 러너에서 돈다.
+"""
+import csv, os, re, sys, urllib.request, urllib.error
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+
+DAYS = int(sys.argv[sys.argv.index('--days')+1]) if '--days' in sys.argv else 14
+OUT = 'research/news_feed.csv'
+UA = {'User-Agent': 'Mozilla/5.0 (compatible; SANKIT-magazine/1.0; +https://instagram.com/sankitmag)'}
+
+# (지역, 분야, 매체, [후보 주소...])
+# 분야: 스키 · 하이킹 · 자전거 · 공통(아웃도어 업계 전반)
+# 뺀 곳(403, 자동 접근 거부 — 우회하지 않는다): PlanetSKI · Snow-Forecast · ALPIN ·
+#   Pinkbike · Rennrad-News. 필요하면 프레스 메일로 수신 허락을 받는다.
+# (지역, 분야, 매체, [후보 주소...])
+# 분야: 신스·MI · 프로오디오 · 하이파이 · 공통
+# 403으로 자동 접근을 거절하는 곳은 넣지 않는다. 필요하면 프레스 메일로 받는다.
+SOURCES = [
+    # ── 신스 · MI(악기) ──
+    ('국제', '신스MI',   'Synth Anatomy',      ['https://www.synthanatomy.com/feed']),
+    ('국제', '신스MI',   'Synthtopia',         ['https://www.synthtopia.com/feed/']),
+    ('독일', '신스MI',   'gearnews',           ['https://www.gearnews.com/feed/']),
+    ('영국', '신스MI',   'MusicRadar',         ['https://www.musicradar.com/feeds/articletype/news',
+                                                'https://www.musicradar.com/rss']),
+    ('영국', '신스MI',   'MusicTech',          ['https://musictech.com/feed/']),
+    ('국제', '신스MI',   'CDM',                ['https://cdm.link/feed/']),
+    ('미국', '신스MI',   'Reverb News',        ['https://reverb.com/news/feed']),
+
+    # ── 프로오디오 · 설치 ──
+    ('영국', '프로오디오', 'Sound On Sound',    ['https://www.soundonsound.com/rss/news',
+                                                'https://www.soundonsound.com/feeds/news']),
+    ('미국', '프로오디오', 'Mix',               ['https://www.mixonline.com/feed']),
+    ('미국', '프로오디오', 'Pro Sound News',    ['https://www.prosoundnetwork.com/feed']),
+    ('영국', '프로오디오', 'Production Expert', ['https://www.production-expert.com/production-expert-1?format=rss']),
+    ('영국', '프로오디오', 'Installation',      ['https://www.installation-international.com/feed']),
+    ('영국', '프로오디오', 'AV Magazine',       ['https://www.avinteractive.com/feed/']),
+    ('미국', '프로오디오', 'audioXpress',       ['https://audioxpress.com/rss']),
+    ('호주', '프로오디오', 'AudioTechnology',   ['https://www.audiotechnology.com/feed']),
+
+    # ── 하이파이 ──
+    ('영국', '하이파이', 'What Hi-Fi?',         ['https://www.whathifi.com/rss']),
+    ('미국', '하이파이', 'Stereophile',         ['https://www.stereophile.com/rss/all']),
+    ('국제', '하이파이', 'Darko.Audio',         ['https://darko.audio/feed/']),
+
+    # ── 공통(업계·유통·M&A) ──
+    ('미국', '공통',    'MI Trade News',        ['https://www.musicincmag.com/feed',
+                                                'https://www.mmrmagazine.com/feed']),
+    ('국제', '공통',    'rAVe Pubs',            ['https://www.ravepubs.com/feed/']),
+
+    # ── 한국 ──
+    # 국내 주력은 RSS가 아니라 네이버 뉴스 검색이다(pipeline/fetch_news_kr.py).
+    ('한국', '공통',    '연합뉴스 문화',         ['https://www.yna.co.kr/rss/culture.xml']),
+    ('한국', '공통',    '연합뉴스 산업',         ['https://www.yna.co.kr/rss/industry.xml']),
+]
+
+def txt(e, *tags):
+    for t in tags:
+        x = e.find(t)
+        if x is not None:
+            if x.text and x.text.strip():
+                return x.text.strip()
+            if t.endswith('link') and x.get('href'):
+                return x.get('href')
+    return ''
+
+def when(s):
+    if not s: return None
+    try: return parsedate_to_datetime(s)
+    except Exception: pass
+    for f in ('%Y-%m-%dT%H:%M:%S%z', '%Y-%m-%dT%H:%M:%SZ', '%Y-%m-%d'):
+        try:
+            d = datetime.strptime(s.strip()[:len(f)+6 if '%z' in f else len(s.strip())], f)
+            return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+        except Exception: continue
+    return None
+
+def pull(url):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=25) as r:
+        root = ET.fromstring(r.read())
+    ns = {'a': 'http://www.w3.org/2005/Atom'}
+    out = []
+    for it in root.iter():
+        tag = it.tag.split('}')[-1]
+        if tag not in ('item', 'entry'):
+            continue
+        title = txt(it, 'title', '{http://www.w3.org/2005/Atom}title')
+        link = txt(it, 'link', '{http://www.w3.org/2005/Atom}link')
+        if not link:
+            l = it.find('{http://www.w3.org/2005/Atom}link')
+            link = l.get('href') if l is not None else ''
+        pub = when(txt(it, 'pubDate', 'published', 'updated',
+                       '{http://www.w3.org/2005/Atom}published',
+                       '{http://www.w3.org/2005/Atom}updated'))
+        title = re.sub(r'\s+', ' ', title).strip()
+        if title and link:
+            out.append((pub, title, link.strip()))
+    return out
+
+def main():
+    today = datetime.now(timezone.utc).date()
+    cut = datetime.now(timezone.utc) - timedelta(days=DAYS)
+
+    old = []
+    if os.path.exists(OUT):
+        with open(OUT, encoding='utf-8') as f:
+            old = list(csv.DictReader(f))
+    seen = {r['링크'] for r in old}
+
+    fresh, report = [], []
+    for region, field, name, urls in SOURCES:
+        items, why = None, ''
+        for u in urls:
+            try:
+                items = pull(u)
+                if items:
+                    break
+                why = '항목 0개'
+            except Exception as e:
+                why = f'{type(e).__name__} {str(e)[:50]}'
+        if not items:
+            report.append(f'  {name:<22} 실패  {why}')
+            continue
+        n = 0
+        dropped = 0
+        for pub, title, link in items[:30]:
+            if pub and pub < cut:
+                continue
+            if link in seen:
+                continue
+            if not keep(name, title):
+                dropped += 1
+                continue
+            seen.add(link)
+            fresh.append({'수집일': today.isoformat(),
+                          '발행일': pub.date().isoformat() if pub else '',
+                          '지역': region, '분야': field, '매체': name, '제목': title, '링크': link})
+            n += 1
+        report.append(f'  {name:<22} 항목 {len(items):>3}개 · 새 글 {n:>3}개'
+                      + (f' · 거름 {dropped}개' if dropped else ''))
+
+    # 변수 이름을 keep 으로 두면 모듈의 keep() 함수를 가려
+    # 위 루프의 keep(name, title) 이 UnboundLocalError 로 죽는다(2026-11-28에 당했다).
+    kept = [r for r in old
+            if not r.get('수집일') or
+            (datetime.fromisoformat(r['수집일']).date() + timedelta(days=DAYS)) >= today]
+    for r in kept:
+        r.setdefault('분야', '공통')
+    rows = fresh + kept
+    rows.sort(key=lambda r: (r.get('발행일') or r.get('수집일') or ''), reverse=True)
+
+    os.makedirs('research', exist_ok=True)
+    with open(OUT, 'w', encoding='utf-8', newline='') as f:
+        w = csv.DictWriter(f, ['수집일', '발행일', '지역', '분야', '매체', '제목', '링크'])
+        w.writeheader(); w.writerows(rows)
+
+    print('\n'.join(report))
+    ok = sum(1 for l in report if '실패' not in l)
+    print(f'\n매체 {ok}/{len(SOURCES)} 성공 · 새 글 {len(fresh)}개 · 보관 {len(rows)}개 -> {OUT}')
+    if ok == 0:
+        # continue-on-error 가 실패를 '성공'으로 덮어 버리므로 로그에 못을 박는다
+        print('::error::해외 수집이 한 곳도 성공하지 못했다 — 코드나 네트워크를 확인할 것')
+        sys.exit(1)
+
+if __name__ == '__main__':
+    main()
