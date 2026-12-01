@@ -63,6 +63,32 @@ SOURCES = [
     ('한국', '공통',    '연합뉴스 산업',         ['https://www.yna.co.kr/rss/industry.xml']),
 ]
 
+# ── 잡음 거르기 ───────────────────────────────────────────────────────
+# 커머스 글. "deal" 한 단어로 거르면 진짜 업계 뉴스가 같이 날아가므로
+# 상거래 표현만 콕 집는다.
+DROP = ('black friday', 'cyber monday', 'gift guide', 'best gifts', 'holiday gift',
+        '% off', 'discount code', 'coupon', 'deals:', 'deal of the day', 'on sale',
+        'best deals', 'deals for', '블랙프라이데이')
+
+# 종합 매체는 우리 주제가 제목에 있어야 받는다.
+NEED = {
+    '연합뉴스 문화': ('음향', '오디오', '악기', '신디사이저', '기타', '피아노', '스피커',
+                    '공연장', '콘서트', '페스티벌', '녹음', '스튜디오', '앰프', '마이크'),
+    '연합뉴스 산업': ('음향', '오디오', '악기', '스피커', '헤드폰', '이어폰', '음악',
+                    '삼익', '영창', '커즈와일', '야마하'),
+}
+
+
+def keep(name, title):
+    t = title.lower()
+    if any(d in t for d in DROP):
+        return False
+    need = NEED.get(name)
+    if need and not any(k in title for k in need):
+        return False
+    return True
+
+
 def txt(e, *tags):
     for t in tags:
         x = e.find(t)
