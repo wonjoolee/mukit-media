@@ -16,7 +16,7 @@ fc-list | grep -qi "Noto Color Emoji" || NEED="$NEED fonts-noto-color-emoji"
 command -v ffmpeg >/dev/null          || NEED="$NEED ffmpeg"
 if [ -n "$NEED" ]; then
   for i in 1 2 3; do
-    sudo apt-get update -qq && sudo apt-get install -y -qq $NEED && break
+    timeout 150 sudo apt-get update -qq && timeout 240 sudo apt-get install -y -qq $NEED && break
     echo "   설치 실패 ($i/3):$NEED"; sleep 20
   done
 fi
