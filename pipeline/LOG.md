@@ -112,3 +112,5 @@
 2026-11-30 | 3 | 080 | 석유를 찾던 계산이 목소리의 음정을 찾았다 (Antares Auto-Tune, 1997) | npr.org(2023/10/19/1207028349), grammy.com(dr-andy-hildebrand-honored)
 2026-11-30 | 1 | NEWS | 뮤킷 뉴스 — 새 줄 13개(해외 11·국내 2) research/news_industry.csv, 카드는 news.yml | synthanatomy.com 외
 2026-11-30 | - | - | 어제(11/29) 3개 중 3개 게시. 다음 GUIDE 예정 12/03 | -
+2026-12-02 | 2 | 081 | 말 한마디가 5.5초 동안 남던 강의실이 있었다 (Wallace Sabine · 잔향 시간, 1895) | wikipedia.org(Wallace_Clement_Sabine)
+2026-12-02 | 3 | 082 | 손끝 하나 대지 않는 악기가 1920년에 나왔다 (Theremin, 1920) | wikipedia.org(Theremin), smithsonianmag.com(180976437)
