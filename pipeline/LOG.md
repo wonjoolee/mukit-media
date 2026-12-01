@@ -114,3 +114,5 @@
 2026-11-30 | - | - | 어제(11/29) 3개 중 3개 게시. 다음 GUIDE 예정 12/03 | -
 2026-12-02 | 2 | 081 | 말 한마디가 5.5초 동안 남던 강의실이 있었다 (Wallace Sabine · 잔향 시간, 1895) | wikipedia.org(Wallace_Clement_Sabine)
 2026-12-02 | 3 | 082 | 손끝 하나 대지 않는 악기가 1920년에 나왔다 (Theremin, 1920) | wikipedia.org(Theremin), smithsonianmag.com(180976437)
+2026-12-02 | 1 | NEWS | 뮤킷 뉴스 — 새 줄 13개(해외 10·국내 3) research/news_industry.csv, 카드 9줄(해외 6·국내 3), 카드는 news.yml | soundonsound.com 외
+2026-12-02 | - | - | 어제(12/01)는 슬롯1(뉴스)만 큐에 있었음(슬롯2·3 미제작). 다음 GUIDE 예정 12/03 | -
