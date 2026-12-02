@@ -22,14 +22,14 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-11-06,slot3,reel,KIT 018 · The Ribbon Microphone,news,number,,,16:18
 2026-11-06,slot4,carousel,KIT 015 · Myburgh M28,brief,number,,,09:58
 2026-11-06,slot5,carousel,KIT 017 · GForce Oberheim Matrix-12,brief,number,,,17:59
-2026-11-07,slot3,carousel,KIT 021 · Korg Polysix (1981),news,question,0,0,20:58
-2026-11-07,slot3,reel,KIT 021 · Korg Polysix (1981),news,question,0,0,20:58
+2026-11-07,slot3,carousel,KIT 021 · Korg Polysix (1981),news,question,,,20:58
+2026-11-07,slot3,reel,KIT 021 · Korg Polysix (1981),news,question,,,20:58
 2026-11-07,slot4,carousel,KIT 019 · Fender x Loog Precision Bass,brief,question,,,09:59
 2026-11-07,slot5,carousel,KIT 020 · iZotope Photon,brief,question,,,17:59
 2026-11-08,slot3,carousel,"KIT 024 · Jean-Michel Jarre, Oxygène (19",news,number,0,0,20:59
 2026-11-08,slot3,reel,"KIT 024 · Jean-Michel Jarre, Oxygène (19",news,number,0,0,20:59
-2026-11-08,slot4,carousel,KIT 022 · Apple Logic Pro 13,brief,number,0,0,09:59
-2026-11-08,slot5,carousel,KIT 023 · Sontronics SOLO W2,brief,number,0,0,17:59
+2026-11-08,slot4,carousel,KIT 022 · Apple Logic Pro 13,brief,number,,,09:59
+2026-11-08,slot5,carousel,KIT 023 · Sontronics SOLO W2,brief,number,,,17:59
 2026-11-09,slot2,carousel,THIS WEEK · 11.10 – 11.16,thisweek,question,0,0,12:09
 2026-11-09,slot2,reel,THIS WEEK · 11.10 – 11.16,thisweek,question,0,0,12:09
 2026-11-09,slot3,carousel,KIT 028 · Equal-Loudness Contours,news,question,0,0,20:59
@@ -120,5 +120,9 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-11-30,slot2,reel,THIS WEEK · 12.01 – 12.07,thisweek,number,0,0,12:10
 2026-11-30,slot3,carousel,"KIT 080 · Auto-Tune, 1997",product,number,0,0,22:40
 2026-11-30,slot3,reel,"KIT 080 · Auto-Tune, 1997",product,number,0,0,22:40
-2026-12-01,slot1,carousel,뮤킷 뉴스 12월 1일 화요일 🎛️,news,statement,0,0,21:00
+2026-12-01,slot1,carousel,뮤킷 뉴스 12월 1일 화요일 🎛️,news,statement,1,0,21:00
 2026-12-01,slot1,reel,뮤킷 뉴스 12월 1일 화요일 🎛️,news,statement,0,0,21:00
+2026-12-02,slot1,carousel,뮤킷 뉴스 12월 2일 수요일 🎛️,news,statement,0,0,07:59
+2026-12-02,slot1,reel,뮤킷 뉴스 12월 2일 수요일 🎛️,news,statement,0,0,07:59
+2026-12-02,slot2,carousel,"KIT 081 · Wallace Sabine, 1895",product,number,0,0,12:09
+2026-12-02,slot2,reel,"KIT 081 · Wallace Sabine, 1895",product,number,0,0,12:09
