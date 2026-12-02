@@ -118,3 +118,5 @@
 2026-12-02 | - | - | 어제(12/01)는 슬롯1(뉴스)만 큐에 있었음(슬롯2·3 미제작). 다음 GUIDE 예정 12/03 | -
 2026-12-03 | 2 | 083 | [GUIDE] 신스 사흘 축제, 표는 지금 사야 할까? (SUPERBOOTH27 2027.05.06–08 FEZ-Berlin) | superbooth.com(date-for-superbooth27, tickets), noiseharmony.com(superbooth27-tickets-sale-may-2027)
 2026-12-03 | 3 | 084 | 왜 목소리는 배우가 아니라 스피커에서 나왔을까? (Alan Blumlein · 스테레오 특허 GB 394,325, 1931) | wikipedia.org(Alan_Blumlein · UK patent 394,325), us.kef.com(the-guy-who-invented-stereo)
+2026-12-03 | 1 | NEWS | 뮤킷 뉴스 — 새 줄 13개(해외 10·국내 3) research/news_industry.csv, 카드 9줄(해외 6·국내 3), news.yml 수동 실행 성공 | synthanatomy.com 외
+2026-12-03 | - | - | 어제(12/02) 3개 중 3개 게시. GUIDE는 오늘 KIT 083 → 다음 GUIDE 예정 12/06 | -
