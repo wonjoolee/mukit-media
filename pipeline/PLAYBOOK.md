@@ -18,10 +18,10 @@ MUKIT MAGAZINE(@mukitmag) — "PRO AUDIO · MI · INSTRUMENTS / 귀와 손으로
 ## ★ 최우선 규칙 (운영자 지시 2026-12-03: "뮤킷은 아직도 사진이 없다. 포스팅에 사진이 들어가야 한다")
 **기사(슬롯2·3)는 사진이 먼저다. 사진이 확보된 소재에서 기사를 고른다. 소재를 먼저 정하고 사진을 찾다가 없으면 글자 카드로 내는 순서는 금지.**
 1. 제작 시작 즉시 `timeout 175 python3 -I pipeline/clyne_scan.py 45 > /tmp/clyne.tsv` 를 돌린다. 최신순으로 '날짜·브랜드·제목·보도자료 URL·고해상도 사진 URL'이 나온다(Clyne Media: Eventide, Audio-Technica, Focusrite, Korg/Audient, Zoom, Ernie Ball, RCF TT+, Sensaphonics, RF Venue, Violet Audio, AES, PAMA 등).
-2. 아직 안 다룬(LOG 확인) 보도자료 중 사진 3장 이상인 것을 슬롯2·3 후보 1순위로 쓴다. 그다음 Sennheiser·Neumann 뉴스룸(Prezly), What Hi-Fi?/MusicRadar의 브랜드 크레딧 사진.
-3. 사진은 `curl -A "Mozilla/5.0"`으로 받는다. **기사 하나에 사진 최소 3장, 6장 중 사진 카드 최소 3장.** 표지는 반드시 사진.
+2. 아직 안 다룬(LOG 확인) 보도자료 중 사진이 있는 것(1장 이상)을 슬롯2·3 후보 1순위로 쓴다. 사진이 많은 것을 우선하되, 1장이어도 쓴다. 그다음 Sennheiser·Neumann 뉴스룸(Prezly), What Hi-Fi?/MusicRadar의 브랜드 크레딧 사진.
+3. 사진은 `curl -A "Mozilla/5.0"`으로 받는다. **사진은 1장이어도 된다(운영자 지시 2026-12-03: '1개여도 올려 달라').** 표지는 반드시 사진. 사진이 1장뿐이면 표지에 크게 쓰고, 나머지 장은 큰 숫자·사양 표·한 문장 카드로 변화를 준다(같은 사진 반복 금지).
 4. 레이아웃 기준: `pipeline/assets/example_press_kit085.html`(다크레이 II — 세로 사진은 800×1000 액자 카드, 가로 사진은 표지 폭 가득) 과 `example_press_kit076.html`(옴니프레서).
-5. 사진 3장을 못 구한 슬롯은 만들지 않고 LOG에 '미제작: 사진 없음(시도한 경로)'. 글자만으로 된 해설 기사는 일주일에 1개까지만 허용.
+5. 사진을 1장도 못 구한 슬롯은 만들지 않고 LOG에 '미제작: 사진 없음(시도한 경로)'. 글자만으로 된 해설 기사는 일주일에 1개까지만 허용.
 6. 보도사진은 자르지 않고, 위에 글자를 얹지 않고, 사진마다 `PHOTO · 브랜드`.
 
 ## 2026-11-10 재설계 — 이미지 중심 (운영자 지시: "이미지가 너무 없다. 이미지가 중요하다")
