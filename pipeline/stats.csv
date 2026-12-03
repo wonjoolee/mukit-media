@@ -30,12 +30,12 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-11-08,slot3,reel,"KIT 024 · Jean-Michel Jarre, Oxygène (19",news,number,,,20:59
 2026-11-08,slot4,carousel,KIT 022 · Apple Logic Pro 13,brief,number,,,09:59
 2026-11-08,slot5,carousel,KIT 023 · Sontronics SOLO W2,brief,number,,,17:59
-2026-11-09,slot2,carousel,THIS WEEK · 11.10 – 11.16,thisweek,question,0,0,12:09
-2026-11-09,slot2,reel,THIS WEEK · 11.10 – 11.16,thisweek,question,0,0,12:09
+2026-11-09,slot2,carousel,THIS WEEK · 11.10 – 11.16,thisweek,question,,,12:09
+2026-11-09,slot2,reel,THIS WEEK · 11.10 – 11.16,thisweek,question,,,12:09
 2026-11-09,slot3,carousel,KIT 028 · Equal-Loudness Contours,news,question,0,0,20:59
 2026-11-09,slot3,reel,KIT 028 · Equal-Loudness Contours,news,question,0,0,20:59
-2026-11-09,slot4,carousel,KIT 025 · AudioThingies MicroMonsta 2 Fi,brief,question,0,0,09:59
-2026-11-09,slot5,carousel,KIT 027 · Avid Pro Tools 2026.11,brief,question,0,0,17:59
+2026-11-09,slot4,carousel,KIT 025 · AudioThingies MicroMonsta 2 Fi,brief,question,,,09:59
+2026-11-09,slot5,carousel,KIT 027 · Avid Pro Tools 2026.11,brief,question,,,17:59
 2026-11-10,slot3,carousel,KIT 031 · Why 44.1 kHz,news,number,0,0,20:59
 2026-11-10,slot3,reel,KIT 031 · Why 44.1 kHz,news,number,0,0,20:59
 2026-11-10,slot4,carousel,KIT 029 · OpenRB-338,brief,number,0,0,12:09
@@ -128,3 +128,7 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-02,slot2,reel,"KIT 081 · Wallace Sabine, 1895",product,number,1,0,12:09
 2026-12-02,slot3,carousel,"KIT 082 · Theremin, 1920",product,number,1,0,21:00
 2026-12-02,slot3,reel,"KIT 082 · Theremin, 1920",product,number,0,0,21:00
+2026-12-03,slot1,carousel,뮤킷 뉴스 12월 3일 목요일 🎛️,news,statement,0,0,08:00
+2026-12-03,slot1,reel,뮤킷 뉴스 12월 3일 목요일 🎛️,news,statement,0,0,08:00
+2026-12-03,slot2,carousel,"KIT 083 · SUPERBOOTH27, Berlin",guide,question,0,0,12:09
+2026-12-03,slot2,reel,"KIT 083 · SUPERBOOTH27, Berlin",guide,question,0,0,12:09
