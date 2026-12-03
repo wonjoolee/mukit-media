@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#999;display:flex;flex-wrap:wrap;gap:40px;padding:40px;width:3700px}
+:root{--paper:#F2EFE8;--ink:#151515;--acc:#D9481F;--mute:#8B877F}
+.card{width:1080px;height:1350px;background:var(--paper);color:var(--ink);position:relative;overflow:hidden;font-family:'Noto Sans CJK KR',sans-serif}
+.dark{background:var(--ink);color:var(--paper)}
+.mono{font-family:'DejaVu Sans Mono',monospace}
+.top{position:absolute;left:64px;right:64px;top:56px;display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid currentColor;padding-bottom:18px}
+.top .mast{font-weight:900;font-size:44px;letter-spacing:6px}
+.top .mast small{font-weight:500;font-size:26px;letter-spacing:2px;margin-left:14px}
+.top .no{font-size:26px;letter-spacing:3px}
+.foot{position:absolute;left:64px;right:64px;bottom:52px;display:flex;justify-content:space-between;font-size:22px;letter-spacing:3px;color:var(--mute)}
+.label{position:absolute;left:64px;font-size:24px;letter-spacing:4px;color:var(--acc)}
+.head{position:absolute;left:64px;right:64px;font-weight:900;line-height:1.22;letter-spacing:-1px;word-break:keep-all}
+.body{position:absolute;left:64px;right:96px;font-size:31px;line-height:1.7;font-weight:500;word-break:keep-all}
+.ph{position:absolute;display:block}
+.cr{position:absolute;font-size:19px;letter-spacing:2px;color:var(--mute)}
+.g{display:grid;grid-template-columns:1fr 1fr;border-top:3px solid var(--ink)}
+.g>div{padding:28px 22px 28px 0;border-bottom:2px solid var(--ink)}
+.g>div:nth-child(odd){border-right:2px solid var(--ink)}
+.g>div:nth-child(even){padding-left:24px}
+.g .k{color:var(--acc);font-size:21px;letter-spacing:3px}
+.g .v{font-size:29px;font-weight:700;margin-top:10px;line-height:1.45;word-break:keep-all}
+table.sp{position:absolute;left:64px;width:560px;border-collapse:collapse;font-size:24px}
+table.sp td{border-top:2px solid var(--ink);padding:13px 0;vertical-align:top;word-break:keep-all}
+table.sp td.k{width:150px;font-family:'DejaVu Sans Mono',monospace;font-size:19px;letter-spacing:2px;color:var(--mute);padding-top:17px}
+</style></head><body>
+
+<!-- 01 COVER -->
+<div class="card dark" id="c1">
+ <div class="top"><div class="mast">MU<span style="color:var(--acc)">KIT</span><small>뮤킷</small></div><div class="no mono">KIT 085</div></div>
+ <img class="ph" src="press085/EBMM_DarkRayII_Photo2.jpg" style="left:0;width:1080px;top:160px">
+ <div class="cr mono" style="left:64px;top:762px">PHOTO · ERNIE BALL MUSIC MAN</div>
+ <div class="label mono" style="top:840px">ERNIE BALL MUSIC MAN · DARKRAY II</div>
+ <div class="head" style="top:890px;font-size:62px">페달보드를<br>베이스 몸통 안에 넣었다</div>
+ <div class="body" style="top:1070px;color:#CFCAC0;font-size:29px">디스토션 두 가지에 폴리포닉 옥타브까지. 2026년 11월 12일 발표.</div>
+ <div class="foot mono"><span>GEAR / BASS</span><span>@MUKITMAG</span></div>
+</div>
+
+<!-- 02 PHOTO : 헤드스톡 -->
+<div class="card dark" id="c2">
+ <div class="top"><div class="mast">MU<span style="color:var(--acc)">KIT</span><small>뮤킷</small></div><div class="no mono">KIT 085</div></div>
+ <img class="ph" src="press085/EBMM_DarkRayII_Photo5_headstock_black.jpg" style="left:140px;width:800px;top:155px">
+ <div class="cr mono" style="left:140px;top:1172px">PHOTO · ERNIE BALL MUSIC MAN — 헤드스톡 'POLYPHONIC OCTAVE BASS'</div>
+ <div class="foot mono"><span>GEAR / BASS</span><span>@MUKITMAG</span></div>
+</div>
+
+<!-- 03 WHAT -->
+<div class="card" id="c3">
+ <div class="top"><div class="mast">MU<span style="color:var(--acc)">KIT</span><small>뮤킷</small></div><div class="no mono">KIT 085</div></div>
+ <div class="label mono" style="top:150px">03 · 안에 든 것</div>
+ <div class="head" style="top:205px;font-size:52px">끄면 스팅레이,<br>켜면 이펙터 체인</div>
+ <div style="position:absolute;left:64px;right:64px;top:390px" class="g">
+  <div><div class="k mono">POLY OCTAVE</div><div class="v">코드까지 따라가는 옥타브 업·다운, 웻/드라이 조절</div></div>
+  <div><div class="k mono">ALPHA · OMEGA</div><div class="v">다크글라스 페달에서 온 디스토션 두 가지</div></div>
+  <div><div class="k mono">LED RING</div><div class="v">노브 링 색으로 켜진 효과와 모드를 표시</div></div>
+  <div><div class="k mono">3-WAY</div><div class="v">원래 소리 / 옥타브 / 옥타브+디스토션</div></div>
+ </div>
+ <div class="body" style="top:810px;font-size:29px">효과를 모두 끄면 다크글라스 2밴드 액티브 프리앰프가 달린 평범한 스팅레이처럼 동작한다. 그래서 '이펙트 베이스'가 아니라 '이펙트가 든 뮤직맨'이다.</div>
+ <div class="foot mono"><span>GEAR / BASS</span><span>@MUKITMAG</span></div>
+</div>
+
+<!-- 04 PHOTO : 연주 -->
+<div class="card" id="c4">
+ <div class="top"><div class="mast">MU<span style="color:var(--acc)">KIT</span><small>뮤킷</small></div><div class="no mono">KIT 085</div></div>
+ <img class="ph" src="press085/EBMM_DarkRayII_Photo3_JoshPaul.jpg" style="left:140px;width:800px;top:155px">
+ <div class="cr mono" style="left:140px;top:1172px">PHOTO · ERNIE BALL MUSIC MAN — 베이시스트 조시 폴, SPECTRALITE</div>
+ <div class="foot mono"><span>GEAR / BASS</span><span>@MUKITMAG</span></div>
+</div>
+
+<!-- 05 NUMBER -->
+<div class="card dark" id="c5">
+ <div class="top"><div class="mast">MU<span style="color:var(--acc)">KIT</span><small>뮤킷</small></div><div class="no mono">KIT 085</div></div>
+ <div class="label mono" style="top:150px">05 · 솔직한 숫자</div>
+ <div class="mono" style="position:absolute;left:56px;top:260px;font-size:230px;font-weight:700;letter-spacing:-6px;color:var(--acc);line-height:1">9V×2</div>
+ <div class="head" style="top:560px;font-size:50px;color:var(--paper)">페달 두 개를 들인 대가는<br>배터리 두 개</div>
+ <div class="body" style="top:740px;color:#DAD5CC">디스토션과 옥타브까지 돌리는 액티브 회로라 9V 배터리 두 개가 들어간다. 충전식 배터리를 함께 넣어 보내는 것도 그래서다. 공연 전 배터리 점검은 페달보드 때와 다르지 않다.</div>
+ <div class="mono" style="position:absolute;left:64px;top:1050px;font-size:22px;letter-spacing:3px;color:#8B877F">34" 스케일 · 22 스테인리스 프렛 · 애시 바디 · 로스티드 메이플 넥</div>
+ <div class="foot mono" style="color:#8B877F"><span>GEAR / BASS</span><span>@MUKITMAG</span></div>
+</div>
+
+<!-- 06 NOTE -->
+<div class="card" id="c6">
+ <div class="top"><div class="mast">MU<span style="color:var(--acc)">KIT</span><small>뮤킷</small></div><div class="no mono">KIT 085</div></div>
+ <div class="label mono" style="top:150px">06 · MUKIT NOTE</div>
+ <div class="head" style="top:205px;font-size:42px">페달보드 없이<br>무대에 서고 싶은<br>베이시스트에게</div>
+ <div class="body" style="top:430px;right:470px;font-size:27px">케이블과 보드를 줄이고 싶다면 가장 짧은 답이다. 다만 소리 선택지가 베이스 안에 고정된다는 점은 함께 따져 볼 것.</div>
+ <img class="ph" src="press085/EBMM_DarkRayII_Photo1.jpg" style="left:650px;width:366px;top:420px">
+ <div class="cr mono" style="left:650px;top:888px;font-size:16px">PHOTO · ERNIE BALL MUSIC MAN</div>
+ <table class="sp" style="top:800px">
+  <tr><td class="k">MODEL</td><td>DarkRay II</td></tr>
+  <tr><td class="k">PICKUP</td><td>네오디뮴 험버커 1개</td></tr>
+  <tr><td class="k">PREAMP</td><td>다크글라스 2밴드 액티브</td></tr>
+  <tr><td class="k">COLOR</td><td>Black · Showtime · Spectralite · Mean Green Burst</td></tr>
+  <tr><td class="k">PRICE</td><td>보도자료 미표기 · 국내 미확인</td></tr>
+ </table>
+ <div class="mono" style="position:absolute;left:64px;right:64px;bottom:110px;font-size:18px;color:var(--mute);letter-spacing:1px">SOURCE: Ernie Ball Music Man 보도자료 (Clyne Media, 2026.11.12)</div>
+ <div class="foot mono"><span>GEAR / BASS</span><span>@MUKITMAG</span></div>
+</div>
+</body></html>
