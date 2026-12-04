@@ -125,3 +125,5 @@
 2026-12-04 | 1 | NEWS | 뮤킷 뉴스 — news.yml 예약 실행이 06:47 KST에 이른 시각으로 먼저 돌아 남은 줄 8개(해외 8·국내 0)로 카드 제작됨. 이미 post.json이 있어 세션은 손대지 않음. 세션이 찾은 새 줄 11개(해외 9·국내 2)는 research/news_industry.csv 에 넣어 12/05 카드 후보로 둠 | sony.eu 외
 2026-12-05 | 2 | 087 | 오케스트라는 왜 귀를 맞추기 시작했을까? (Sensaphonics · 오리건·콜로라도 심포니, 메트 오페라 청력 관리, 2026.11.16) — 보도사진 3장(Clyne Media) | clynemedia.com/Sensaphonics/SymphonyTrends
 2026-12-05 | 3 | 088 | 콘솔 한 대로 스피커 24개에 소리를 '배치'할 수 있을까? (Violet Audio dMix 128 · Spatia 2D, TEC 2027 결선) — 보도사진 4장(Clyne Media) | clynemedia.com/VioletAudio/Spatia2D, clynemedia.com/VioletAudio/TECNom27
+2026-12-05 | 1 | NEWS | 뮤킷 뉴스 — 새 줄 19개(해외 15·국내 4) research/news_industry.csv, 카드 9줄(해외 5·국내 4), news.yml 수동 실행 | whathifi.com·gearnews.com·mixonline.com·yna.co.kr 외
+2026-12-05 | - | - | 어제(12/04) 3개 중 3개 게시. 이 세션은 WebFetch가 막혀(권한) 뉴스 줄은 수집 피드(news_feed.csv) 제목과 검색 결과 제목으로 확인함. 다음 GUIDE 예정 12/06 | -
