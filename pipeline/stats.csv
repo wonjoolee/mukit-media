@@ -36,10 +36,10 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-11-09,slot3,reel,KIT 028 · Equal-Loudness Contours,news,question,,,20:59
 2026-11-09,slot4,carousel,KIT 025 · AudioThingies MicroMonsta 2 Fi,brief,question,,,09:59
 2026-11-09,slot5,carousel,KIT 027 · Avid Pro Tools 2026.11,brief,question,,,17:59
-2026-11-10,slot3,carousel,KIT 031 · Why 44.1 kHz,news,number,0,0,20:59
-2026-11-10,slot3,reel,KIT 031 · Why 44.1 kHz,news,number,0,0,20:59
-2026-11-10,slot4,carousel,KIT 029 · OpenRB-338,brief,number,0,0,12:09
-2026-11-10,slot5,carousel,KIT 030 · AVIXA Names New CEO,brief,number,0,0,17:59
+2026-11-10,slot3,carousel,KIT 031 · Why 44.1 kHz,news,number,,,20:59
+2026-11-10,slot3,reel,KIT 031 · Why 44.1 kHz,news,number,,,20:59
+2026-11-10,slot4,carousel,KIT 029 · OpenRB-338,brief,number,,,12:09
+2026-11-10,slot5,carousel,KIT 030 · AVIXA Names New CEO,brief,number,,,17:59
 2026-11-11,slot3,carousel,KIT 034 · 32-Bit Float Recording,news,question,0,0,21:00
 2026-11-11,slot3,reel,KIT 034 · 32-Bit Float Recording,news,question,0,0,21:00
 2026-11-11,slot4,carousel,KIT 032 · inMusic at NAMM 2027,brief,question,0,0,10:00
@@ -134,3 +134,7 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-03,slot2,reel,"KIT 083 · SUPERBOOTH27, Berlin",guide,question,0,0,12:09
 2026-12-03,slot3,carousel,KIT 084 · Alan Blumlein & the Stereo Pat,product,question,0,0,21:00
 2026-12-03,slot3,reel,KIT 084 · Alan Blumlein & the Stereo Pat,product,question,0,0,21:00
+2026-12-04,slot1,carousel,뮤킷 뉴스 12월 4일 금요일 🎛️,news,statement,0,0,07:59
+2026-12-04,slot1,reel,뮤킷 뉴스 12월 4일 금요일 🎛️,news,statement,0,0,07:59
+2026-12-04,slot2,carousel,KIT 085 · ERNIE BALL MUSIC MAN DARKRAY I,,,0,0,12:09
+2026-12-04,slot2,reel,KIT 085 · ERNIE BALL MUSIC MAN DARKRAY I,,,0,0,12:09
