@@ -123,3 +123,5 @@
 2026-12-04 | 2 | 085 | 페달보드를 베이스 몸통 안에 넣었다 (Ernie Ball Music Man DarkRay II, 2026.11.12) — 보도사진 4장(Clyne Media), 운영 세션 제작 | clynemedia.com/ErnieBall/MM_DarkRayII
 2026-12-04 | 3 | 086 | 저녁엔 식당, 밤엔 공연장인 방의 스피커 (RCF · Haswell Green's, New York) — 보도사진 4장(Clyne Media) | clynemedia.com/TTAudio/RCF_HaswellGreens
 2026-12-04 | 1 | NEWS | 뮤킷 뉴스 — news.yml 예약 실행이 06:47 KST에 이른 시각으로 먼저 돌아 남은 줄 8개(해외 8·국내 0)로 카드 제작됨. 이미 post.json이 있어 세션은 손대지 않음. 세션이 찾은 새 줄 11개(해외 9·국내 2)는 research/news_industry.csv 에 넣어 12/05 카드 후보로 둠 | sony.eu 외
+2026-12-05 | 2 | 087 | 오케스트라는 왜 귀를 맞추기 시작했을까? (Sensaphonics · 오리건·콜로라도 심포니, 메트 오페라 청력 관리, 2026.11.16) — 보도사진 3장(Clyne Media) | clynemedia.com/Sensaphonics/SymphonyTrends
+2026-12-05 | 3 | 088 | 콘솔 한 대로 스피커 24개에 소리를 '배치'할 수 있을까? (Violet Audio dMix 128 · Spatia 2D, TEC 2027 결선) — 보도사진 4장(Clyne Media) | clynemedia.com/VioletAudio/Spatia2D, clynemedia.com/VioletAudio/TECNom27
