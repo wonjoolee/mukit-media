@@ -40,14 +40,14 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-11-10,slot3,reel,KIT 031 · Why 44.1 kHz,news,number,,,20:59
 2026-11-10,slot4,carousel,KIT 029 · OpenRB-338,brief,number,,,12:09
 2026-11-10,slot5,carousel,KIT 030 · AVIXA Names New CEO,brief,number,,,17:59
-2026-11-11,slot3,carousel,KIT 034 · 32-Bit Float Recording,news,question,0,0,21:00
-2026-11-11,slot3,reel,KIT 034 · 32-Bit Float Recording,news,question,0,0,21:00
+2026-11-11,slot3,carousel,KIT 034 · 32-Bit Float Recording,news,question,,,21:00
+2026-11-11,slot3,reel,KIT 034 · 32-Bit Float Recording,news,question,,,21:00
 2026-11-11,slot4,carousel,KIT 032 · inMusic at NAMM 2027,brief,question,,,10:00
 2026-11-11,slot5,carousel,KIT 033 · DJI Mic Mini 2S,brief,question,,,17:59
 2026-11-12,slot3,carousel,KIT 037 · BBC Philharmonic in Korea,guide,number,0,0,21:00
 2026-11-12,slot3,reel,KIT 037 · BBC Philharmonic in Korea,guide,number,0,0,21:00
-2026-11-12,slot4,carousel,KIT 035 · Ableton Live 13 Public Beta,brief,number,0,0,09:59
-2026-11-12,slot5,carousel,KIT 036 · Sony MDR-3R,brief,number,0,0,17:59
+2026-11-12,slot4,carousel,KIT 035 · Ableton Live 13 Public Beta,brief,number,,,09:59
+2026-11-12,slot5,carousel,KIT 036 · Sony MDR-3R,brief,number,,,17:59
 2026-11-13,slot3,carousel,KIT 040 · Mellotron (1963),news,question,0,0,20:59
 2026-11-13,slot3,reel,KIT 040 · Mellotron (1963),news,question,0,0,20:59
 2026-11-13,slot4,carousel,KIT 038 · Martin 00-21 Gram Parsons,brief,question,0,0,10:00
@@ -140,3 +140,7 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-04,slot2,reel,KIT 085 · ERNIE BALL MUSIC MAN DARKRAY I,,,0,0,12:09
 2026-12-04,slot3,carousel,"KIT 086 · RCF AT HASWELL GREEN'S, NEW YO",news,number,0,0,20:59
 2026-12-04,slot3,reel,"KIT 086 · RCF AT HASWELL GREEN'S, NEW YO",news,number,0,0,20:59
+2026-12-05,slot1,carousel,뮤킷 뉴스 12월 5일 토요일 🎛️,news,statement,0,0,08:00
+2026-12-05,slot1,reel,뮤킷 뉴스 12월 5일 토요일 🎛️,news,statement,0,0,08:00
+2026-12-05,slot2,carousel,KIT 087 · SENSAPHONICS × ORCHESTRA HEARI,news,question,0,0,12:09
+2026-12-05,slot2,reel,KIT 087 · SENSAPHONICS × ORCHESTRA HEARI,news,question,0,0,12:09
