@@ -73,10 +73,24 @@ def get(url):
         return r.read(1_500_000).decode('utf-8', 'ignore')
 
 
-def grade(credits, brands):
+FOOTER = re.compile(r'publishing|all rights reserved|limited|\bltd\b|\binc\b|gmbh|media group|privacy|cookie|'
+                    r'quay house|ambury|registered|company number', re.I)
+
+
+def real_credits(credits):
+    return [c for c in credits if not (c.startswith('©') and (FOOTER.search(c) or re.search(r'(?:19|20)\d\d', c)))
+            and not FOOTER.search(c[:60])]
+
+
+def grade(credits, brands, title=''):
+    credits = real_credits(credits)
     t = ' '.join(credits).lower()
     if not t:
-        return 'U'
+        # 사진 크레딧이 없는 업계지 기사 — 제목에 브랜드가 있으면 보도자료 기반(B): 브랜드 원본 보도자료에서 사진을 찾는다
+        tb = [b for b in brands if b.lower() in title.lower()]
+        return 'B' if tb else 'U'
+    if re.search(r"what hi-?fi|musicradar|guitar world|future|sound on sound|t3\\b|techradar|the verge|wired", t):
+        return 'M'      # 매체가 직접 찍은 사진 — 쓰지 않는다(사진가 사진처럼 허락 필요)
     if re.search(r'getty|shutterstock|alamy|istock|adobe stock|reuters|\bap photo|afp|unsplash', t):
         return 'X'      # 스톡·통신사 사진 — 쓰지 않는다
     if 'courtesy' in t or 'press' in t or 'supplied' in t or any(b.lower() in t for b in brands):
@@ -118,8 +132,8 @@ def scan(row):
         '발행일': row['발행일'] or (re.search(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})', h) or [None, ''])[1], '나라': row['지역'], '매체': row['매체'], '유형': kind,
         '제목': row['제목'], '링크': row['링크'],
         '대표사진': (og.group(1) if og else row.get('이미지', '')) or '',
-        '본문사진수': len(imgs), '크레딧': ' | '.join(credits),
-        '크레딧등급': grade(credits, brands), '브랜드': ', '.join(brands[:8]),
+        '본문사진수': len(imgs), '크레딧': ' | '.join(real_credits(credits)),
+        '크레딧등급': grade(credits, brands, row['제목']), '브랜드': ', '.join(brands[:8]),
         '상태': '후보',
     }
 
@@ -181,6 +195,12 @@ def main():
     have = []
     if os.path.exists(OUT):
         have = list(csv.DictReader(open(OUT, encoding='utf-8')))
+    for r in have:
+        cr = [c.strip() for c in r.get('크레딧', '').split(' | ') if c.strip()]
+        br = [b.strip() for b in r.get('브랜드', '').split(',') if b.strip()]
+        r['크레딧'] = ' | '.join(real_credits(cr))
+        if r.get('상태', '후보') == '후보':
+            r['크레딧등급'] = grade(cr, br, r.get('제목', ''))
     seen = {r['링크'] for r in have}
     cut = (datetime.now(KST) - timedelta(days=DAYS)).strftime('%Y-%m-%d')
     cand = []
