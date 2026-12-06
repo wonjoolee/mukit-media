@@ -31,6 +31,10 @@ INSTALL = re.compile(r"install|upgrade|chooses|selects|deploys|equips|powers|out
 SOUND = re.compile(r"sound|audio|acoustic|speaker|listening|music|hi-?fi|vinyl|record|dj\b|concert|"
                    r"loudspeaker|amplif|klang|lautsprecher|enceinte|音|オーディオ|スピーカー|リスニング|"
                    r"음향|오디오|스피커|리스닝|사운드|LP|바이닐|음악", re.I)
+VERB = re.compile(r"install|upgrade|chooses|selects|deploys|equips|powers|outfits|transform|moderni[sz]|"
+                  r"renovat|retrofit|relies on|specif|kits out|fitted|inside the|case stud|walkthrough|"
+                  r"(?-i:\bat (?:the )?[A-Z])|installiert|setzt auf|ausgestattet|installe|équipe|導入|採用|設置|納入|改修|"
+                  r"설치|구축|도입|개관", re.I)
 SPACE_T = re.compile(r"listening|hi-?fi|vinyl|record (?:bar|store|shop)|music (?:venue|bar|room|hall)|"
                      r"concert hall|auditorium|recording studio|sound|audio|speaker|acoustic|jazz|dj\b|club\b|"
                      r"nightclub|opera|theat(?:re|er)|音楽|ジャズ|喫茶|オーディオ|リスニング|ホール|"
@@ -89,16 +93,17 @@ def scan(row):
         return None
     og = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', h) or \
          re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image', h)
-    body = h
-    m = re.search(r'<article.*?</article>', h, re.S | re.I)
-    if m:
-        body = m.group(0)
+    clean = re.sub(r'<(script|style|nav|header|footer|aside|form|noscript|svg)\b.*?</\1>', ' ', h, flags=re.S | re.I)
+    m = re.search(r'<article.*?</article>', clean, re.S | re.I)
+    body = m.group(0) if m else clean
     imgs = {u for u in re.findall(r'<img[^>]+src=["\']([^"\']+\.(?:jpe?g|png|webp)[^"\']*)', body, re.I)
             if not re.search(r'logo|icon|avatar|sprite|banner|ads?/|placeholder|1x1', u, re.I)}
     text = html.unescape(TAGS.sub(' ', body))
     text = re.sub(r'\s+', ' ', text)
     credits = []
-    for c in CREDIT.findall(html.unescape(TAGS.sub('\n', body))):
+    for c in CREDIT.findall(html.unescape(TAGS.sub('\n', clean))):
+        if re.search(r'[{};]|image-|webp|\.jpg|\.png', c):
+            continue
         c = re.sub(r'\s+', ' ', c).strip()
         if c and c not in credits and len(credits) < 4:
             credits.append(c[:100])
@@ -130,14 +135,12 @@ def main():
         if r['링크'] in seen or (r.get('발행일') or r['수집일'])[:10] < cut:
             continue
         f, t = r['분야'], r['제목']
-        if f in ('사례', '설계통합') and INSTALL.search(t):
+        if f in ('사례', '설계통합') and VERB.search(t):
             cand.append(r)
         elif f == '공간' and SPACE_T.search(t):
             cand.append(r)
-        elif f in ('프로오디오', '하이파이', '공통') and INSTALL.search(t) and SOUND.search(t + ' audio'):
-            if re.search(r"install|chooses|selects|deploys|equips|powers|venue|hall|church|hotel|bar\b|club|"
-                         r"store|museum|studio|導入|採用|설치|구축|개관", t, re.I):
-                cand.append(r)
+        elif f in ('프로오디오', '하이파이', '공통') and VERB.search(t):
+            cand.append(r)
     cand = cand[:MAX_FETCH]
     with ThreadPoolExecutor(8) as ex:
         found = [x for x in ex.map(scan, cand) if x]
