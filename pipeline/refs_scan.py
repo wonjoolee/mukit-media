@@ -31,7 +31,13 @@ INSTALL = re.compile(r"install|upgrade|chooses|selects|deploys|equips|powers|out
 SOUND = re.compile(r"sound|audio|acoustic|speaker|listening|music|hi-?fi|vinyl|record|dj\b|concert|"
                    r"loudspeaker|amplif|klang|lautsprecher|enceinte|音|オーディオ|スピーカー|リスニング|"
                    r"음향|오디오|스피커|리스닝|사운드|LP|바이닐|음악", re.I)
-TYPES = [('바·클럽·식음', r"listening bar|bar\b|club|restaurant|café|cafe|lounge|kissa|喫茶|バー|리스닝|LP바|바\b|카페|클럽|레스토랑"),
+SPACE_T = re.compile(r"listening|hi-?fi|vinyl|record (?:bar|store|shop)|music (?:venue|bar|room|hall)|"
+                     r"concert hall|auditorium|recording studio|sound|audio|speaker|acoustic|jazz|dj\b|club\b|"
+                     r"nightclub|opera|theat(?:re|er)|音楽|ジャズ|喫茶|オーディオ|リスニング|ホール|"
+                     r"리스닝|LP|음악|공연장|콘서트홀|오디오|스튜디오|사운드|재즈", re.I)
+STRONG = re.compile(r"loudspeaker|speakers?\b|listening|acoustic|sound system|audio|hi-?fi|amplifier|"
+                    r"turntable|vinyl|lautsprecher|enceinte|スピーカー|オーディオ|음향|스피커|오디오", re.I)
+TYPES = [('바·클럽·식음', r"listening bar|\bbars?\b|\bclub\b|nightclub|restaurant|café|cafe|lounge|kissa|喫茶|バー|리스닝|LP바|카페|클럽|레스토랑"),
          ('호텔', r"hotel|resort|ホテル|호텔|리조트"),
          ('리테일', r"store|retail|flagship|boutique|shop|mall|showroom|매장|스토어|플래그십|쇼룸"),
          ('공연장', r"theat(?:re|er)|concert hall|opera|arena|stadium|venue|amphitheat|auditorium|festival|ホール|劇場|공연장|콘서트홀|극장|아레나"),
@@ -67,6 +73,8 @@ def grade(credits, brands):
     t = ' '.join(credits).lower()
     if not t:
         return 'U'
+    if re.search(r'getty|shutterstock|alamy|istock|adobe stock|reuters|\bap photo|afp|unsplash', t):
+        return 'X'      # 스톡·통신사 사진 — 쓰지 않는다
     if 'courtesy' in t or 'press' in t or 'supplied' in t or any(b.lower() in t for b in brands):
         return 'A'
     if re.search(r'photograph|photography|撮影|fotograf', t):
@@ -95,9 +103,10 @@ def scan(row):
         if c and c not in credits and len(credits) < 4:
             credits.append(c[:100])
     brands = [b for b in BRANDS if re.search(r'(?<![A-Za-z])' + re.escape(b) + r'(?![A-Za-z])', text)]
-    if row['분야'] == '공간' and len(SOUND.findall(text)) < 3:
-        return None      # 건축 기사인데 소리 이야기가 거의 없다
-    kind = next((k for k, p in TYPES if re.search(p, row['제목'] + ' ' + text[:3000], re.I)), '기타')
+    if row['분야'] == '공간' and len(STRONG.findall(text)) < 3:
+        return None      # 공간 기사인데 장비·청취 이야기가 거의 없다
+    kind = next((k for k, p in TYPES if re.search(p, row['제목'], re.I)), None) or \
+           next((k for k, p in TYPES if re.search(p, text[:2500], re.I)), '기타')
     return {
         '수집일': datetime.now(KST).strftime('%Y-%m-%d'),
         '발행일': row['발행일'], '나라': row['지역'], '매체': row['매체'], '유형': kind,
@@ -123,10 +132,8 @@ def main():
         f, t = r['분야'], r['제목']
         if f in ('사례', '설계통합') and INSTALL.search(t):
             cand.append(r)
-        elif f == '공간' and (SOUND.search(t) or re.search(TYPES[0][1], t, re.I)):
+        elif f == '공간' and SPACE_T.search(t):
             cand.append(r)
-        elif f == '공간':
-            cand.append(r)          # 본문에서 소리 이야기를 확인한다
         elif f in ('프로오디오', '하이파이', '공통') and INSTALL.search(t) and SOUND.search(t + ' audio'):
             if re.search(r"install|chooses|selects|deploys|equips|powers|venue|hall|church|hotel|bar\b|club|"
                          r"store|museum|studio|導入|採用|설치|구축|개관", t, re.I):
