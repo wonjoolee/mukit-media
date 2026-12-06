@@ -27,6 +27,10 @@ MUKIT MAGAZINE(@mukitmag) — "PRO AUDIO · MI · INSTRUMENTS / 귀와 손으로
 8. **소재 균형:** Clyne Media 고객사(RF Venue, Sensaphonics, Violet Audio 등)만 이어지면 한국 독자와 멀어진다. 같은 주에 Clyne 소규모 브랜드 기사는 최대 2개. 한국에서 알려진 브랜드(Roland, Yamaha, Korg, Fender, Shure, Audio-Technica, Focusrite, Neumann 등)나 국내 공연장·스튜디오 소식을 우선하고, 그 사진은 Prezly(Sennheiser·Neumann)·What Hi-Fi?/MusicRadar 브랜드 크레딧 사진·Clyne(Audio-Technica·Focusrite·Korg·Zoom)에서 먼저 찾는다.
 9. **GUIDE·THIS WEEK 사진:** 공연장 사진이 없으면 표지는 루페 대신 '큰 날짜' 타이포 표지로(루페 안에 글자가 겹쳐 깨지는 문제, KIT 090). 운영자 사진 모음(`assets/library/`)에 공연장 사진이 생기면 그것을 먼저 쓴다.
 10. **아시아 소식(2026-12-06 추가):** 수집 목록에 Pro AVL Asia(기사 목록 HTML), e-Tech Asia, Systems Integration Asia가 들어갔다. 한국·일본·중국·동남아 설치·투어 소식은 슬롯2 후보로 우선 본다. Pro AVL Asia 기사 사진(proavl-asia.com/th/img/…)은 이 세션에서 받을 수 있으니, 기사 본문에서 크레딧이 브랜드인 사진이면 쓴다.
+11. **나라별 수집 + 대표 사진 주소 (2026-12-06):** `research/news_feed.csv`에 일본·영국·미국·독일·프랑스·호주·아시아 매체 35곳이 들어오고, 새 '이미지' 열에 기사 대표 사진 주소가 담긴다(첫 수집 297건 중 193건). 기사 후보를 고를 때 '이미지'가 있는 줄을 먼저 본다.
+    - 지금 이 세션에서 받을 수 있는 사진 주소: `cdn.mos.cms.futurecdn.net`(MusicRadar·What Hi-Fi?·Guitar World), `www.proavl-asia.com`. 나머지 주소는 운영자가 허용 목록에 넣어야 열린다 — 403이면 우회하지 말고 다른 후보로.
+    - 매거진 대표 사진은 **기사 본문을 열어 크레딧을 확인**한 뒤에만 쓴다. 크레딧이 브랜드(또는 'press image'·'courtesy of 브랜드')면 사용, 매거진·사진가·통신사면 사용 금지. 확인 못 하면 쓰지 않는다. 표기는 `PHOTO · 브랜드 (via 매체)`.
+    - 외국어(일본어·독일어·프랑스어) 기사는 사실을 확인해 우리말로 새로 쓴다. 번역문을 그대로 옮기지 않는다.
 
 ## 2026-11-10 재설계 — 이미지 중심 (운영자 지시: "이미지가 너무 없다. 이미지가 중요하다")
 **원인:** 11/7~11/10 슬롯1·2는 보도사진 다운로드가 세션 네트워크 정책(403)에 막혀 매일 미제작, 나머지는 글자 카드. 아래 순서로 '실제로 받을 수 있는 사진'부터 쓴다.
