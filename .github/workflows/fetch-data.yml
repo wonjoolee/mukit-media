@@ -38,7 +38,7 @@ jobs:
 
       - name: 레퍼런스 엔진 (설치 사례·공간 기사 본문에서 사진·크레딧 추출)
         continue-on-error: true
-        timeout-minutes: 8
+        timeout-minutes: 12
         run: python pipeline/refs_scan.py 30
 
       - name: 그날 수집 요약
@@ -49,7 +49,7 @@ jobs:
         run: |
           git config user.name "MUKIT bot"
           git config user.email "mukit-bot@users.noreply.github.com"
-          git add research/news_feed.csv research/digest_*.md research/references.csv
+          git add research/news_feed.csv research/digest_*.md research/references.csv research/refs_archive_state.json
           git diff --cached --quiet && exit 0
           git commit -m "collect $(TZ=Asia/Seoul date +%F-%H%M)"
           for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push && exit 0; sleep $((i*7)); done

@@ -19,7 +19,7 @@ KST = timezone(timedelta(hours=9))
 FEED = 'research/news_feed.csv'
 OUT = 'research/references.csv'
 DAYS = int(sys.argv[1]) if len(sys.argv) > 1 else 30
-MAX_FETCH = 160
+MAX_FETCH = 140
 UA = {'User-Agent': 'Mozilla/5.0 (MUKITmagazineBot/1.0; +https://www.instagram.com/mukitmag/)'}
 
 INSTALL = re.compile(r"install|upgrade|chooses|selects|deploys|equips|powers|outfits|transform|"
@@ -108,19 +108,71 @@ def scan(row):
         if c and c not in credits and len(credits) < 4:
             credits.append(c[:100])
     brands = [b for b in BRANDS if re.search(r'(?<![A-Za-z])' + re.escape(b) + r'(?![A-Za-z])', text)]
-    if row['분야'] == '공간' and len(STRONG.findall(text)) < 3:
+    if row['분야'] in ('공간', '아카이브') and len(STRONG.findall(text)) < 3:
         return None      # 공간 기사인데 장비·청취 이야기가 거의 없다
     kind = next((k for k, p in TYPES if re.search(p, row['제목'], re.I)), None) or \
            next((k for k, p in TYPES if re.search(p, text[:2500], re.I)), '기타')
     return {
         '수집일': datetime.now(KST).strftime('%Y-%m-%d'),
-        '발행일': row['발행일'], '나라': row['지역'], '매체': row['매체'], '유형': kind,
+        '발행일': row['발행일'] or (re.search(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})', h) or [None, ''])[1], '나라': row['지역'], '매체': row['매체'], '유형': kind,
         '제목': row['제목'], '링크': row['링크'],
         '대표사진': (og.group(1) if og else row.get('이미지', '')) or '',
         '본문사진수': len(imgs), '크레딧': ' | '.join(credits),
         '크레딧등급': grade(credits, brands), '브랜드': ', '.join(brands[:8]),
         '상태': '후보',
     }
+
+
+# 과거 설치 사례 아카이브 — 매 실행마다 매체별로 몇 페이지씩 거슬러 올라간다
+ARCHIVES = [
+    # (나라, 매체, 목록 주소(page 자리 {n}), 기사 주소 정규식, 마지막 페이지)
+    ('영국', 'Installation', 'https://www.installation-international.com/case-studies/page/{n}',
+     r'^https://www\.installation-international\.com/case-studies/[a-z0-9-]{15,}/?$', 140),
+    ('미국', 'AV Network', 'https://www.avnetwork.com/installations/page/{n}',
+     r'^https://www\.avnetwork\.com/(?:installations|news|features|avnetwork)/[a-z0-9-]{15,}/?$', 80),
+    ('국제', 'Mondo*dr', 'https://www.mondodr.com/category/magazine/installations/page/{n}/',
+     r'^https://www\.mondodr\.com/(?!category|tag|page|author)[a-z0-9-]+/(?:[a-z0-9-]+/)?[a-z0-9-]{15,}/?$', 60),
+]
+STATE = 'research/refs_archive_state.json'
+PAGES_PER_RUN = 5
+
+
+def crawl_archives(seen):
+    import json
+    st = json.load(open(STATE)) if os.path.exists(STATE) else {}
+    out = []
+    for region, name, tpl, pat, last in ARCHIVES:
+        n = st.get(name, 1)
+        for _ in range(PAGES_PER_RUN):
+            if n > last:
+                break
+            try:
+                h = get(tpl.format(n=n))
+            except Exception as e:
+                print(f'  아카이브 {name} p{n} 실패 {type(e).__name__}')
+                break
+            got = {}
+            for href, inner in re.findall(r'<a[^>]+href=["\']([^"\'#?]+)["\'][^>]*>(.*?)</a>', h, re.S | re.I):
+                if href.startswith('/'):
+                    href = re.match(r'https?://[^/]+', tpl).group(0) + href
+                if not re.match(pat, href):
+                    continue
+                t = re.sub(r'\s+', ' ', html.unescape(TAGS.sub(' ', inner))).strip()
+                if len(t) > len(got.get(href, '')):
+                    got[href] = t
+            for href, t in got.items():
+                if href in seen:
+                    continue
+                seen.add(href)
+                if not t:
+                    t = href.rstrip('/').rsplit('/', 1)[-1].replace('-', ' ')
+                out.append({'수집일': datetime.now(KST).strftime('%Y-%m-%d'), '발행일': '', '지역': region,
+                            '분야': '아카이브', '매체': name, '제목': t[:200], '링크': href, '이미지': ''})
+            n += 1
+        st[name] = n
+        print(f'  아카이브 {name}: 다음 페이지 {n}/{last}')
+    json.dump(st, open(STATE, 'w'), ensure_ascii=False, indent=1)
+    return out
 
 
 def main():
@@ -141,7 +193,9 @@ def main():
             cand.append(r)
         elif f in ('프로오디오', '하이파이', '공통') and VERB.search(t):
             cand.append(r)
-    cand = cand[:MAX_FETCH]
+    # 최신 기사 먼저, 남는 자리에 아카이브(오래된 설치 사례)
+    arch = crawl_archives(set(seen) | {r['링크'] for r in cand})
+    cand = cand[:MAX_FETCH] + arch[:max(0, MAX_FETCH + 60 - len(cand))]
     with ThreadPoolExecutor(8) as ex:
         found = [x for x in ex.map(scan, cand) if x]
     fields = ['수집일', '발행일', '나라', '매체', '유형', '제목', '링크', '대표사진', '본문사진수',
