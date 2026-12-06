@@ -23,6 +23,9 @@ MUKIT MAGAZINE(@mukitmag) — "PRO AUDIO · MI · INSTRUMENTS / 귀와 손으로
 4. 레이아웃 기준: `pipeline/assets/example_press_kit085.html`(다크레이 II — 세로 사진은 800×1000 액자 카드, 가로 사진은 표지 폭 가득) 과 `example_press_kit076.html`(옴니프레서).
 5. 사진을 1장도 못 구한 슬롯은 만들지 않고 LOG에 '미제작: 사진 없음(시도한 경로)'. 글자만으로 된 해설 기사는 일주일에 1개까지만 허용.
 6. 보도사진은 자르지 않고, 위에 글자를 얹지 않고, 사진마다 `PHOTO · 브랜드`.
+7. **(2026-12-06 점검) 사진은 '있다'보다 '좋다'.** 보도자료 사진이라도 휴대폰 스냅(책상 위 소품, 회의실), 지도·화면 캡처, 흐린 사진은 사진 카드로 쓰지 않는다. 제품 단독컷·무대/공연장 전경·연주 장면처럼 한눈에 읽히는 사진만 카드 한 장을 통째로 준다. 약한 사진뿐이면 좋은 한 장만 표지에 쓰고 나머지는 숫자·표 카드로.
+8. **소재 균형:** Clyne Media 고객사(RF Venue, Sensaphonics, Violet Audio 등)만 이어지면 한국 독자와 멀어진다. 같은 주에 Clyne 소규모 브랜드 기사는 최대 2개. 한국에서 알려진 브랜드(Roland, Yamaha, Korg, Fender, Shure, Audio-Technica, Focusrite, Neumann 등)나 국내 공연장·스튜디오 소식을 우선하고, 그 사진은 Prezly(Sennheiser·Neumann)·What Hi-Fi?/MusicRadar 브랜드 크레딧 사진·Clyne(Audio-Technica·Focusrite·Korg·Zoom)에서 먼저 찾는다.
+9. **GUIDE·THIS WEEK 사진:** 공연장 사진이 없으면 표지는 루페 대신 '큰 날짜' 타이포 표지로(루페 안에 글자가 겹쳐 깨지는 문제, KIT 090). 운영자 사진 모음(`assets/library/`)에 공연장 사진이 생기면 그것을 먼저 쓴다.
 
 ## 2026-11-10 재설계 — 이미지 중심 (운영자 지시: "이미지가 너무 없다. 이미지가 중요하다")
 **원인:** 11/7~11/10 슬롯1·2는 보도사진 다운로드가 세션 네트워크 정책(403)에 막혀 매일 미제작, 나머지는 글자 카드. 아래 순서로 '실제로 받을 수 있는 사진'부터 쓴다.
