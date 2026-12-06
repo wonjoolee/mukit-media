@@ -26,6 +26,7 @@ MUKIT MAGAZINE(@mukitmag) — "PRO AUDIO · MI · INSTRUMENTS / 귀와 손으로
 7. **(2026-12-06 점검) 사진은 '있다'보다 '좋다'.** 보도자료 사진이라도 휴대폰 스냅(책상 위 소품, 회의실), 지도·화면 캡처, 흐린 사진은 사진 카드로 쓰지 않는다. 제품 단독컷·무대/공연장 전경·연주 장면처럼 한눈에 읽히는 사진만 카드 한 장을 통째로 준다. 약한 사진뿐이면 좋은 한 장만 표지에 쓰고 나머지는 숫자·표 카드로.
 8. **소재 균형:** Clyne Media 고객사(RF Venue, Sensaphonics, Violet Audio 등)만 이어지면 한국 독자와 멀어진다. 같은 주에 Clyne 소규모 브랜드 기사는 최대 2개. 한국에서 알려진 브랜드(Roland, Yamaha, Korg, Fender, Shure, Audio-Technica, Focusrite, Neumann 등)나 국내 공연장·스튜디오 소식을 우선하고, 그 사진은 Prezly(Sennheiser·Neumann)·What Hi-Fi?/MusicRadar 브랜드 크레딧 사진·Clyne(Audio-Technica·Focusrite·Korg·Zoom)에서 먼저 찾는다.
 9. **GUIDE·THIS WEEK 사진:** 공연장 사진이 없으면 표지는 루페 대신 '큰 날짜' 타이포 표지로(루페 안에 글자가 겹쳐 깨지는 문제, KIT 090). 운영자 사진 모음(`assets/library/`)에 공연장 사진이 생기면 그것을 먼저 쓴다.
+10. **아시아 소식(2026-12-06 추가):** 수집 목록에 Pro AVL Asia(기사 목록 HTML), e-Tech Asia, Systems Integration Asia가 들어갔다. 한국·일본·중국·동남아 설치·투어 소식은 슬롯2 후보로 우선 본다. Pro AVL Asia 기사 사진(proavl-asia.com/th/img/…)은 이 세션에서 받을 수 있으니, 기사 본문에서 크레딧이 브랜드인 사진이면 쓴다.
 
 ## 2026-11-10 재설계 — 이미지 중심 (운영자 지시: "이미지가 너무 없다. 이미지가 중요하다")
 **원인:** 11/7~11/10 슬롯1·2는 보도사진 다운로드가 세션 네트워크 정책(403)에 막혀 매일 미제작, 나머지는 글자 카드. 아래 순서로 '실제로 받을 수 있는 사진'부터 쓴다.

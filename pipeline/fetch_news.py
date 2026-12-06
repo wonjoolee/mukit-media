@@ -57,6 +57,12 @@ SOURCES = [
                                                 'https://www.mmrmagazine.com/feed']),
 
     # ── 한국 ──
+    # ── 아시아 (운영자 지정 2026-11-05: Pro AVL Asia 등 아시아 프로AV 매체를 넓게) ──
+    # Pro AVL Asia는 RSS가 없어 기사 목록 HTML을 읽는다('html:' 접두어).
+    ('아시아', '프로오디오', 'Pro AVL Asia',     ['html:https://www.proavl-asia.com/news-features/audio']),
+    ('아시아', '프로오디오', 'e-Tech Asia',      ['https://www.e-techasia.com/feed/', 'https://e-techasia.com/feed/']),
+    ('아시아', '프로오디오', 'Systems Integration Asia', ['https://www.systemsintegrationasia.com/feed/',
+                                                       'https://systemsintegrationasia.com/feed/']),
     # 국내 주력은 RSS가 아니라 네이버 뉴스 검색이다(pipeline/fetch_news_kr.py).
     ('한국', '공통',    '연합뉴스 문화',         ['https://www.yna.co.kr/rss/culture.xml']),
     ('한국', '공통',    '연합뉴스 산업',         ['https://www.yna.co.kr/rss/industry.xml']),
@@ -109,7 +115,30 @@ def when(s):
         except Exception: continue
     return None
 
+MONTHS = {m: i for i, m in enumerate(['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'], 1)}
+
+
+def pull_html(url):
+    """RSS가 없는 매체(Pro AVL Asia): 기사 목록 HTML에서 제목·링크·날짜를 읽는다."""
+    import html as _h
+    from urllib.parse import urljoin
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=25) as r:
+        h = r.read().decode('utf-8', 'ignore')
+    out = []
+    for m in re.finditer(r'<h3 class="article-title[^"]*">\s*<a href="([^"]+)">(.*?)</a>.*?<span class="date">([^<]+)</span>', h, re.S):
+        link, title, d = m.group(1), _h.unescape(re.sub(r'<[^>]+>', '', m.group(2))).strip(), m.group(3).strip()
+        pub = None
+        mm = re.match(r'(\d{1,2})\s+([A-Za-z]{3})[a-z]*\s+(\d{4})', d)
+        if mm:
+            pub = datetime(int(mm.group(3)), MONTHS[mm.group(2).lower()], int(mm.group(1)), tzinfo=timezone.utc)
+        out.append((pub, re.sub(r'\s+', ' ', title), urljoin(url, link)))
+    return out
+
+
 def pull(url):
+    if url.startswith('html:'):
+        return pull_html(url[5:])
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=25) as r:
         root = ET.fromstring(r.read())
