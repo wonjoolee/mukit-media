@@ -15,6 +15,9 @@
 MUKIT MAGAZINE(@mukitmag) — "PRO AUDIO · MI · INSTRUMENTS / 귀와 손으로 고른 장비, 직접 듣고 만져 본 소리를 소개합니다."
 운영자: 이원주(Joo). 2026-11-03 ~ 2026-12-02 완전 자동 운영(사용자 지시). 형제 매거진 SANKIT(@sankitmag)과 같은 방식.
 
+## ◎ 먼저 읽을 것: `pipeline/PHILOSOPHY.md` (뮤킷이 믿는 것, 2026-12-07)
+모든 기사는 올리기 전 PHILOSOPHY의 '세 가지 질문'을 통과해야 한다. 캡션과 카드 06의 MUKIT NOTE는 '왜 좋은가'에 답한다. 금지어(최고·역대급·혁신·압도적·끝판왕·무조건)를 쓰지 않는다.
+
 ## ★ 최우선 규칙 (운영자 지시 2026-12-03: "뮤킷은 아직도 사진이 없다. 포스팅에 사진이 들어가야 한다")
 **기사(슬롯2·3)는 사진이 먼저다. 사진이 확보된 소재에서 기사를 고른다. 소재를 먼저 정하고 사진을 찾다가 없으면 글자 카드로 내는 순서는 금지.**
 1. 제작 시작 즉시 `timeout 175 python3 -I pipeline/clyne_scan.py 45 > /tmp/clyne.tsv` 를 돌린다. 최신순으로 '날짜·브랜드·제목·보도자료 URL·고해상도 사진 URL'이 나온다(Clyne Media: Eventide, Audio-Technica, Focusrite, Korg/Audient, Zoom, Ernie Ball, RCF TT+, Sensaphonics, RF Venue, Violet Audio, AES, PAMA 등).
