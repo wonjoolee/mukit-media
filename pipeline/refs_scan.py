@@ -199,8 +199,23 @@ def main():
     cand = cand[:MAX_FETCH] + arch[:max(0, MAX_FETCH + 60 - len(cand))]
     with ThreadPoolExecutor(8) as ex:
         found = [x for x in ex.map(scan, cand) if x]
+    # 크레딧을 못 읽고 저장된 줄(U)은 남는 자리만큼 다시 읽는다
+    room = max(0, 60 - len(found))
+    redo = [r for r in have if r.get('크레딧등급') == 'U' and r.get('상태') == '후보' and not r.get('재확인')][:room]
+    if redo:
+        fake = [{'링크': r['링크'], '분야': '재확인', '제목': r['제목'], '발행일': r['발행일'],
+                 '지역': r['나라'], '매체': r['매체'], '이미지': r['대표사진']} for r in redo]
+        with ThreadPoolExecutor(8) as ex:
+            again = {x['링크']: x for x in ex.map(scan, fake) if x}
+        for r in redo:
+            x = again.get(r['링크'])
+            if x:
+                for k in ('대표사진', '본문사진수', '크레딧', '크레딧등급', '브랜드', '유형', '발행일'):
+                    r[k] = x[k] or r.get(k, '')
+            r['재확인'] = 'Y'
+        print(f'크레딧 재확인 {len(redo)}건 → A {sum(1 for r in redo if r["크레딧등급"]=="A")}건')
     fields = ['수집일', '발행일', '나라', '매체', '유형', '제목', '링크', '대표사진', '본문사진수',
-              '크레딧', '크레딧등급', '브랜드', '상태']
+              '크레딧', '크레딧등급', '브랜드', '상태', '재확인']
     allrows = have + found
     with open(OUT, 'w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, fieldnames=fields, extrasaction='ignore')
