@@ -27,6 +27,19 @@ UA = {'User-Agent': 'Mozilla/5.0 (compatible; SANKIT-magazine/1.0; +https://inst
 # 뺀 곳(403, 자동 접근 거부 — 우회하지 않는다): Reverb · AV Magazine ·
 #   AudioTechnology · rAVe Pubs. 필요하면 프레스 메일로 수신 허락을 받는다.
 SOURCES = [
+    # ── 설치 사례가 많은 매체 · 브랜드 뉴스룸 (레퍼런스 엔진용) ──
+    ('국제', '설계통합', 'Mondo*dr',      ['https://www.mondodr.com/feeds/all', 'https://www.mondodr.com/feed']),
+    ('미국', '설계통합', 'Live Design',   ['https://www.livedesignonline.com/rss.xml']),
+    ('아시아', '설계통합', 'Pro AVL Asia 설치', ['html:https://www.proavl-asia.com/news-features/installation']),
+    ('프랑스', '사례', 'L-Acoustics',     ['https://www.l-acoustics.com/feed/']),
+    ('미국', '사례', 'Meyer Sound',       ['https://meyersound.com/feed/']),
+    ('영국', '사례', 'Funktion-One',      ['https://funktion-one.com/feed/']),
+    ('영국', '사례', 'Void Acoustics',    ['https://voidacoustics.com/feed/']),
+    ('이탈리아', '사례', 'K-array',       ['https://www.k-array.com/feed/', 'https://www.k-array.com/en/feed/']),
+    ('캐나다', '사례', 'Adamson',         ['https://adamsonsystems.com/feed/']),
+    ('영국', '사례', 'Coda Audio',        ['https://codaaudio.com/feed/']),
+    ('미국', '사례', 'Bose Professional', ['https://www.boseprofessional.com/en_us/news/rss']),
+    ('핀란드', '사례', 'Genelec',         ['https://www.genelec.com/rss', 'https://www.genelec.com/news/rss']),
     # ── 공간 레퍼런스 (리스닝바·매장·호텔·공연장·스튜디오) — 발굴용. 사진은 크레딧 규칙을 따른다 ──
     ('영국', '공간', 'Dezeen',          ['https://www.dezeen.com/feed/']),
     ('이탈리아', '공간', 'designboom',  ['https://www.designboom.com/feed/']),

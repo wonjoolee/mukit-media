@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""레퍼런스 엔진 — SPACE·SYSTEM 코너용 '공간 사례' 창고를 매일 채운다.
+
+research/news_feed.csv(매일 2회 수집)에서 설치 사례·공간 기사를 골라 기사 본문을 열고,
+대표 사진 주소, 본문 사진 수, 사진 크레딧 문장, 등장 브랜드, 공간 유형을 뽑아
+research/references.csv에 쌓는다. 사진 파일은 받지 않는다(주소와 크레딧만 기록).
+
+크레딧 등급
+  A = 브랜드·설치사·공간이 배포한 사진(courtesy/press/브랜드명) → 크레딧 그대로 쓸 수 있음
+  P = 사진가 저작물(Photography by …, 撮影) → 사용 허락 필요
+  C = 크레딧은 있으나 판단 필요
+  U = 크레딧 없음 → 쓰지 않거나 도면으로 대신
+"""
+import csv, html, os, re, sys, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+
+KST = timezone(timedelta(hours=9))
+FEED = 'research/news_feed.csv'
+OUT = 'research/references.csv'
+DAYS = int(sys.argv[1]) if len(sys.argv) > 1 else 30
+MAX_FETCH = 160
+UA = {'User-Agent': 'Mozilla/5.0 (MUKITmagazineBot/1.0; +https://www.instagram.com/mukitmag/)'}
+
+INSTALL = re.compile(r"install|upgrade|chooses|selects|deploys|equips|powers|outfits|transform|"
+                     r"renovat|retrofit|opens|reopen|case stud|venue|arena|stadium|theat(?:re|er)|"
+                     r"concert hall|opera|church|cathedral|hotel|bar\b|club|restaurant|store|flagship|"
+                     r"boutique|museum|gallery|studio|campus|university|school|theme park|casino|cruise|"
+                     r"installiert|setzt auf|ausgestattet|installe|équipe|導入|採用|設置|納入|改修|"
+                     r"설치|구축|도입|개관|오픈", re.I)
+SOUND = re.compile(r"sound|audio|acoustic|speaker|listening|music|hi-?fi|vinyl|record|dj\b|concert|"
+                   r"loudspeaker|amplif|klang|lautsprecher|enceinte|音|オーディオ|スピーカー|リスニング|"
+                   r"음향|오디오|스피커|리스닝|사운드|LP|바이닐|음악", re.I)
+TYPES = [('바·클럽·식음', r"listening bar|bar\b|club|restaurant|café|cafe|lounge|kissa|喫茶|バー|리스닝|LP바|바\b|카페|클럽|레스토랑"),
+         ('호텔', r"hotel|resort|ホテル|호텔|리조트"),
+         ('리테일', r"store|retail|flagship|boutique|shop|mall|showroom|매장|스토어|플래그십|쇼룸"),
+         ('공연장', r"theat(?:re|er)|concert hall|opera|arena|stadium|venue|amphitheat|auditorium|festival|ホール|劇場|공연장|콘서트홀|극장|아레나"),
+         ('예배', r"church|cathedral|chapel|worship|mosque|temple|교회|성당"),
+         ('전시', r"museum|gallery|exhibition|installation art|sound art|美術館|미술관|갤러리|전시"),
+         ('스튜디오', r"studio|mastering|post-production|スタジオ|스튜디오"),
+         ('교육', r"campus|university|college|school|대학|학교"),
+         ('업무', r"office|meeting room|boardroom|conference|headquarters|workplace|회의실|사옥"),
+         ('테마파크', r"theme park|attraction|immersive|planetarium|zoo|aquarium|테마파크")]
+BRANDS = ['L-Acoustics', 'd&b', 'Meyer Sound', 'Martin Audio', 'Genelec', 'JBL', 'Bose', 'Shure',
+          'Sennheiser', 'Q-SYS', 'QSC', 'Biamp', 'Symetrix', 'Crestron', 'AMX', 'Extron', 'Allen & Heath',
+          'Yamaha', 'DiGiCo', 'Avid', 'Funktion-One', 'Void', 'K-array', 'Adamson', 'Coda Audio', 'NEXO',
+          'RCF', 'EAW', 'Danley', 'Fohhn', 'Outline', 'Powersoft', 'Lab.gruppen', 'Clear-Com', 'Riedel',
+          'Dante', 'Audinate', 'Klipsch', 'McIntosh', 'Bowers & Wilkins', 'B&W', 'KEF', 'Focal', 'PMC',
+          'ATC', 'Kii', 'Neumann', 'Tannoy', 'TAD', 'Pioneer', 'AlphaTheta', 'Technics', 'Devialet',
+          'Sonos', 'Bang & Olufsen', 'Ojas', 'Fyne', 'Harbeth', 'Altec', 'Western Electric', 'Ampex',
+          'Holoplot', 'Spatial', 'TiMax', 'Amadeus', 'Kling & Freitag', 'Turbosound', 'Electro-Voice',
+          'Renkus-Heinz', 'Community', 'Atlas', 'Apart', 'Audac', 'Ateis', 'TOA', 'Panasonic', 'Sony']
+
+CREDIT = re.compile(r"(?:(?:photo(?:graph)?s?|images?|pictures?|fotos?|bilder?|crédits? photos?|写真|撮影)"
+                    r"\s*(?:credit|courtesy(?: of)?|by|von|par|:|：|©|–|-)\s*[^<\n|]{2,80}"
+                    r"|courtesy of [^<\n|]{2,70}|©\s*[^<\n|]{2,60})", re.I)
+TAGS = re.compile(r'<[^>]+>')
+
+
+def get(url):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=15) as r:
+        return r.read(1_500_000).decode('utf-8', 'ignore')
+
+
+def grade(credits, brands):
+    t = ' '.join(credits).lower()
+    if not t:
+        return 'U'
+    if 'courtesy' in t or 'press' in t or 'supplied' in t or any(b.lower() in t for b in brands):
+        return 'A'
+    if re.search(r'photograph|photography|撮影|fotograf', t):
+        return 'P'
+    return 'C'
+
+
+def scan(row):
+    try:
+        h = get(row['링크'])
+    except Exception as e:
+        return None
+    og = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', h) or \
+         re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image', h)
+    body = h
+    m = re.search(r'<article.*?</article>', h, re.S | re.I)
+    if m:
+        body = m.group(0)
+    imgs = {u for u in re.findall(r'<img[^>]+src=["\']([^"\']+\.(?:jpe?g|png|webp)[^"\']*)', body, re.I)
+            if not re.search(r'logo|icon|avatar|sprite|banner|ads?/|placeholder|1x1', u, re.I)}
+    text = html.unescape(TAGS.sub(' ', body))
+    text = re.sub(r'\s+', ' ', text)
+    credits = []
+    for c in CREDIT.findall(html.unescape(TAGS.sub('\n', body))):
+        c = re.sub(r'\s+', ' ', c).strip()
+        if c and c not in credits and len(credits) < 4:
+            credits.append(c[:100])
+    brands = [b for b in BRANDS if re.search(r'(?<![A-Za-z])' + re.escape(b) + r'(?![A-Za-z])', text)]
+    if row['분야'] == '공간' and len(SOUND.findall(text)) < 3:
+        return None      # 건축 기사인데 소리 이야기가 거의 없다
+    kind = next((k for k, p in TYPES if re.search(p, row['제목'] + ' ' + text[:3000], re.I)), '기타')
+    return {
+        '수집일': datetime.now(KST).strftime('%Y-%m-%d'),
+        '발행일': row['발행일'], '나라': row['지역'], '매체': row['매체'], '유형': kind,
+        '제목': row['제목'], '링크': row['링크'],
+        '대표사진': (og.group(1) if og else row.get('이미지', '')) or '',
+        '본문사진수': len(imgs), '크레딧': ' | '.join(credits),
+        '크레딧등급': grade(credits, brands), '브랜드': ', '.join(brands[:8]),
+        '상태': '후보',
+    }
+
+
+def main():
+    rows = list(csv.DictReader(open(FEED, encoding='utf-8')))
+    have = []
+    if os.path.exists(OUT):
+        have = list(csv.DictReader(open(OUT, encoding='utf-8')))
+    seen = {r['링크'] for r in have}
+    cut = (datetime.now(KST) - timedelta(days=DAYS)).strftime('%Y-%m-%d')
+    cand = []
+    for r in rows:
+        if r['링크'] in seen or (r.get('발행일') or r['수집일'])[:10] < cut:
+            continue
+        f, t = r['분야'], r['제목']
+        if f in ('사례', '설계통합') and INSTALL.search(t):
+            cand.append(r)
+        elif f == '공간' and (SOUND.search(t) or re.search(TYPES[0][1], t, re.I)):
+            cand.append(r)
+        elif f == '공간':
+            cand.append(r)          # 본문에서 소리 이야기를 확인한다
+        elif f in ('프로오디오', '하이파이', '공통') and INSTALL.search(t) and SOUND.search(t + ' audio'):
+            if re.search(r"install|chooses|selects|deploys|equips|powers|venue|hall|church|hotel|bar\b|club|"
+                         r"store|museum|studio|導入|採用|설치|구축|개관", t, re.I):
+                cand.append(r)
+    cand = cand[:MAX_FETCH]
+    with ThreadPoolExecutor(8) as ex:
+        found = [x for x in ex.map(scan, cand) if x]
+    fields = ['수집일', '발행일', '나라', '매체', '유형', '제목', '링크', '대표사진', '본문사진수',
+              '크레딧', '크레딧등급', '브랜드', '상태']
+    allrows = have + found
+    with open(OUT, 'w', newline='', encoding='utf-8') as f:
+        w = csv.DictWriter(f, fieldnames=fields, extrasaction='ignore')
+        w.writeheader()
+        for r in allrows:
+            for k in fields:
+                r.setdefault(k, '')
+            w.writerow(r)
+    from collections import Counter
+    print(f'후보 {len(cand)}건 확인 → 새 레퍼런스 {len(found)}건 · 창고 {len(allrows)}건')
+    print('등급', dict(Counter(r['크레딧등급'] for r in found)))
+    print('유형', dict(Counter(r['유형'] for r in found)))
+    print('나라', dict(Counter(r['나라'] for r in found)))
+    for r in found:
+        if r['크레딧등급'] == 'A':
+            print(f"- [A·{r['유형']}·{r['나라']}] {r['제목'][:80]} | {r['크레딧'][:60]}")
+
+
+if __name__ == '__main__':
+    main()
