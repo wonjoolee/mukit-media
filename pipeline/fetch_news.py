@@ -27,6 +27,16 @@ UA = {'User-Agent': 'Mozilla/5.0 (compatible; SANKIT-magazine/1.0; +https://inst
 # 뺀 곳(403, 자동 접근 거부 — 우회하지 않는다): Reverb · AV Magazine ·
 #   AudioTechnology · rAVe Pubs. 필요하면 프레스 메일로 수신 허락을 받는다.
 SOURCES = [
+    # ── AV 설계 · 시스템 통합 (Q-SYS, Symetrix, Biamp, Crestron, AMX, Extron 등) ──
+    ('미국', '설계통합', 'rAVe [PUBS]',          ['https://www.ravepubs.com/feed/']),
+    ('미국', '설계통합', 'Commercial Integrator', ['https://www.commercialintegrator.com/feed/']),
+    ('미국', '설계통합', 'AV Network',           ['https://www.avnetwork.com/feeds/all', 'https://www.avnetwork.com/feeds.xml']),
+    ('미국', '설계통합', 'Sound & Communications', ['https://www.soundandcommunications.com/feed/']),
+    ('미국', '설계통합', 'AVNation',             ['https://avnation.tv/feed/', 'https://www.avnation.tv/feed/']),
+    ('영국', '설계통합', 'InAVate',              ['https://www.inavateonthenet.net/rss/news', 'https://www.inavateonthenet.net/rss']),
+    ('영국', '설계통합', 'AV Magazine',          ['https://www.avinteractive.com/feed/', 'https://www.avinteractive.com/rss']),
+    ('영국', '설계통합', 'Installation',         ['https://www.installation-international.com/feeds/all', 'https://www.installation-international.com/feed']),
+    ('독일', '설계통합', 'Professional System',  ['https://www.professional-system.de/feed/']),
     # ── 신스 · MI(악기) ──
     ('국제', '신스MI',   'Synth Anatomy',      ['https://www.synthanatomy.com/feed']),
     ('국제', '신스MI',   'Synthtopia',         ['https://www.synthtopia.com/feed/']),
