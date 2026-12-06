@@ -1,0 +1,6 @@
+{
+ "type": "reserve",
+ "hook": "gear-note",
+ "caption": "GEAR NOTE · BALANCED LINE\n밸런스 케이블은 왜 잡음에 강할까\n\n언밸런스(불평형) 연결은 신호선 하나와 접지(실드) 하나로 간다. 기타 케이블의 TS 잭, 가정용 RCA가 이 방식이다. 선이 주워 온 잡음은 신호에 그대로 더해진다.\n\n밸런스(평형) 연결은 HOT·COLD 두 신호선과 실드로 간다. 받는 쪽의 차동 입력은 두 선의 차이만 증폭한다. 두 선을 꼬아 나란히 보내면 바깥 잡음이 두 선에 거의 똑같이 실리고(동상, common-mode), 차이를 구하는 순간 지워진다. 이 능력을 CMRR(동상 제거비)이라 부른다.\n\n알아 둘 숫자\n· XLR: 1 실드, 2 HOT, 3 COLD (2번 HOT이 AES 표준)\n· TRS: 팁 HOT, 링 COLD, 슬리브 접지\n· 프로 +4 dBu ≈ 1.23 V RMS, 가정용 −10 dBV ≈ 0.316 V RMS\n· 두 레벨 차이 약 11.8 dB\n\n연결할 때 볼 것\n· 긴 배선은 밸런스 출력과 입력을 짝지어\n· 한쪽이라도 언밸런스면 그 구간은 언밸런스\n· TRS 잭이라고 다 밸런스는 아니다(헤드폰 스테레오 잭도 TRS)\n· −10 dBV와 +4 dBu 장비 사이는 레벨을 맞춘다\n\n긴 선은 밸런스로, 레벨은 맞춰서.\n\nSource: Balanced audio, Line level (wikipedia)\nDiagram: MUKIT\n\n#MUKIT #뮤킷 #밸런스케이블 #XLR #케이블 #라이브음향 #홈스튜디오 #음향기초 #프로오디오",
+ "reel_caption": "같은 잡음이 두 선에 들어오면, 빼기 한 번으로 사라진다. 밸런스 케이블 이야기.\n\n#MUKIT #뮤킷 #밸런스케이블 #음향기초"
+}
