@@ -27,6 +27,14 @@ UA = {'User-Agent': 'Mozilla/5.0 (compatible; SANKIT-magazine/1.0; +https://inst
 # 뺀 곳(403, 자동 접근 거부 — 우회하지 않는다): Reverb · AV Magazine ·
 #   AudioTechnology · rAVe Pubs. 필요하면 프레스 메일로 수신 허락을 받는다.
 SOURCES = [
+    # ── 공간 레퍼런스 (리스닝바·매장·호텔·공연장·스튜디오) — 발굴용. 사진은 크레딧 규칙을 따른다 ──
+    ('영국', '공간', 'Dezeen',          ['https://www.dezeen.com/feed/']),
+    ('이탈리아', '공간', 'designboom',  ['https://www.designboom.com/feed/']),
+    ('미국', '공간', 'ArchDaily',       ['https://feeds.feedburner.com/Archdaily', 'https://www.archdaily.com/feed']),
+    ('영국', '공간', 'Wallpaper*',      ['https://www.wallpaper.com/feeds/all', 'https://www.wallpaper.com/rss']),
+    ('네덜란드', '공간', 'Frame',       ['https://frameweb.com/rss', 'https://www.frameweb.com/feed']),
+    ('일본', '공간', 'Casa BRUTUS',     ['https://casabrutus.com/feed', 'https://casabrutus.com/rss']),
+    ('한국', '공간', '월간 SPACE',      ['https://vmspace.com/rss/rss.html', 'https://www.vmspace.com/rss']),
     # ── AV 설계 · 시스템 통합 (Q-SYS, Symetrix, Biamp, Crestron, AMX, Extron 등) ──
     ('미국', '설계통합', 'rAVe [PUBS]',          ['https://www.ravepubs.com/feed/']),
     ('미국', '설계통합', 'Commercial Integrator', ['https://www.commercialintegrator.com/feed/']),
