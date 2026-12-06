@@ -63,6 +63,39 @@ SOURCES = [
     ('아시아', '프로오디오', 'e-Tech Asia',      ['https://www.e-techasia.com/feed/', 'https://e-techasia.com/feed/']),
     ('아시아', '프로오디오', 'Systems Integration Asia', ['https://www.systemsintegrationasia.com/feed/',
                                                        'https://systemsintegrationasia.com/feed/']),
+    # ── 나라별 확장 (운영자 지시 2026-12-06: 일본·영국·중국·독일·미국·호주·프랑스 등 넓게, 이미지도 꼭) ──
+    # 영국
+    ('영국', '프로오디오', 'Audio Media International', ['https://audiomediainternational.com/feed/']),
+    ('영국', '프로오디오', 'TPi',               ['https://www.tpimagazine.com/feed/']),
+    ('영국', '신스MI',   'Guitar World',        ['https://www.guitarworld.com/feeds/all', 'https://www.guitarworld.com/rss']),
+    ('영국', '신스MI',   'Guitarist',           ['https://www.guitarworld.com/guitarist/feeds/all']),
+    # 미국
+    ('미국', '프로오디오', 'ProSoundWeb',       ['https://www.prosoundweb.com/feed/']),
+    ('미국', '프로오디오', 'FOH',               ['https://fohonline.com/feed/']),
+    ('미국', '신스MI',   'Premier Guitar',      ['https://www.premierguitar.com/feeds/feed.rss', 'https://www.premierguitar.com/rss']),
+    ('미국', '하이파이', 'Sound & Vision',      ['https://www.soundandvision.com/rss.xml', 'https://www.soundandvision.com/feed']),
+    # 독일
+    ('독일', '신스MI',   'AMAZONA.de',          ['https://www.amazona.de/feed/']),
+    ('독일', '신스MI',   'bonedo',              ['https://www.bonedo.de/feed/', 'https://www.bonedo.de/artikel/feed/']),
+    ('독일', '프로오디오', 'Sound&Recording',    ['https://www.soundandrecording.de/feed/']),
+    ('독일', '프로오디오', 'Production Partner', ['https://www.production-partner.de/feed/']),
+    ('독일', '신스MI',   'delamar',             ['https://www.delamar.de/feed/']),
+    # 프랑스
+    ('프랑스', '신스MI', 'Audiofanzine',        ['https://fr.audiofanzine.com/news/a.rss.xml', 'https://fr.audiofanzine.com/rss/news.xml']),
+    ('프랑스', '프로오디오', 'Sonovision',      ['https://www.sonovision.com/feed/']),
+    # 호주
+    ('호주', '신스MI',   'Mixdown',             ['https://mixdownmag.com.au/feed/', 'https://www.mixdownmag.com.au/feed/']),
+    ('호주', '프로오디오', 'CX Network',        ['https://www.cxnetwork.com.au/feed/']),
+    ('호주', '하이파이', 'StereoNET',           ['https://www.stereo.net.au/rss', 'https://www.stereonet.com/feed']),
+    # 일본
+    ('일본', '하이파이', 'AV Watch',            ['https://av.watch.impress.co.jp/data/rss/1.0/avw/feed.rdf']),
+    ('일본', '신스MI',   'DTMステーション',      ['https://www.dtmstation.com/feed', 'https://www.dtmstation.com/feed/']),
+    ('일본', '하이파이', 'PHILE WEB',           ['https://www.phileweb.com/rss.php', 'https://www.phileweb.com/news/rss.xml']),
+    ('일본', '프로오디오', 'Sound & Recording',  ['https://www.snrec.jp/feed/', 'https://snrec.jp/feed/']),
+    ('일본', '신스MI',   'Guitar magazine WEB', ['https://guitarmagazine.jp/feed/']),
+    ('일본', '프로오디오', 'PRONEWS',           ['https://jp.pronews.com/feed', 'https://jp.pronews.com/feed/']),
+    # 중국(중국어 매체는 RSS가 드물다 — 영문 아시아 매체 Pro AVL Asia·e-Tech Asia의 중국 기사로 보완)
+    ('중국', '하이파이', 'AudioApp 音频应用',    ['https://www.audioapp.cn/rss.php', 'https://www.audioapp.cn/portal.php?mod=rss']),
     # 국내 주력은 RSS가 아니라 네이버 뉴스 검색이다(pipeline/fetch_news_kr.py).
     ('한국', '공통',    '연합뉴스 문화',         ['https://www.yna.co.kr/rss/culture.xml']),
     ('한국', '공통',    '연합뉴스 산업',         ['https://www.yna.co.kr/rss/industry.xml']),
@@ -132,7 +165,8 @@ def pull_html(url):
         mm = re.match(r'(\d{1,2})\s+([A-Za-z]{3})[a-z]*\s+(\d{4})', d)
         if mm:
             pub = datetime(int(mm.group(3)), MONTHS[mm.group(2).lower()], int(mm.group(1)), tzinfo=timezone.utc)
-        out.append((pub, re.sub(r'\s+', ' ', title), urljoin(url, link)))
+        mi = re.search(r"href=\"%s\" style=\"background:url\('([^']+)'" % re.escape(link), h)
+        out.append((pub, re.sub(r'\s+', ' ', title), urljoin(url, link), urljoin(url, mi.group(1)) if mi else ''))
     return out
 
 
@@ -158,8 +192,24 @@ def pull(url):
                        '{http://www.w3.org/2005/Atom}updated'))
         title = re.sub(r'\s+', ' ', title).strip()
         if title and link:
-            out.append((pub, title, link.strip()))
+            out.append((pub, title, link.strip(), image_of(it)))
     return out
+
+
+def image_of(it):
+    """기사 대표 사진 주소: media:content / media:thumbnail / enclosure / 본문 첫 <img>."""
+    for e in it.iter():
+        tag = e.tag.split('}')[-1]
+        if tag in ('content', 'thumbnail') and e.get('url') and re.search(r'\.(jpe?g|png|webp)', e.get('url'), re.I):
+            return e.get('url')
+        if tag == 'enclosure' and (e.get('type') or '').startswith('image') and e.get('url'):
+            return e.get('url')
+    for e in it.iter():
+        if e.text and '<img' in e.text:
+            m = re.search(r'<img[^>]+src=["\']([^"\']+)', e.text)
+            if m:
+                return m.group(1)
+    return ''
 
 def main():
     today = datetime.now(timezone.utc).date()
@@ -187,7 +237,7 @@ def main():
             continue
         n = 0
         dropped = 0
-        for pub, title, link in items[:30]:
+        for pub, title, link, img in items[:30]:
             if pub and pub < cut:
                 continue
             if link in seen:
@@ -198,7 +248,7 @@ def main():
             seen.add(link)
             fresh.append({'수집일': today.isoformat(),
                           '발행일': pub.date().isoformat() if pub else '',
-                          '지역': region, '분야': field, '매체': name, '제목': title, '링크': link})
+                          '지역': region, '분야': field, '매체': name, '제목': title, '링크': link, '이미지': img})
             n += 1
         report.append(f'  {name:<22} 항목 {len(items):>3}개 · 새 글 {n:>3}개'
                       + (f' · 거름 {dropped}개' if dropped else ''))
@@ -210,12 +260,13 @@ def main():
             (datetime.fromisoformat(r['수집일']).date() + timedelta(days=DAYS)) >= today]
     for r in kept:
         r.setdefault('분야', '공통')
+        r.setdefault('이미지', '')
     rows = fresh + kept
     rows.sort(key=lambda r: (r.get('발행일') or r.get('수집일') or ''), reverse=True)
 
     os.makedirs('research', exist_ok=True)
     with open(OUT, 'w', encoding='utf-8', newline='') as f:
-        w = csv.DictWriter(f, ['수집일', '발행일', '지역', '분야', '매체', '제목', '링크'])
+        w = csv.DictWriter(f, ['수집일', '발행일', '지역', '분야', '매체', '제목', '링크', '이미지'], extrasaction='ignore')
         w.writeheader(); w.writerows(rows)
 
     print('\n'.join(report))
