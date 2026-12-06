@@ -131,3 +131,4 @@
 2026-12-06 | 3 | 090 | [GUIDE] 베토벤 소나타 32곡, 1월에 먼저 9곡을 듣는다 (김선욱 베토벤 피아노 소나타 전곡 시리즈 Ⅰ~Ⅳ, 2027.01.13~03.27 예술의전당) — 글자 카드(Commons 사진 서버 403, 공공누리 미확보) | sac.or.kr(SN=80322·80321), nol.yanolja.com(26016175·77·79·80)
 2026-12-06 | 1 | NEWS | 뮤킷 뉴스 — 새 줄 14개(해외 13·국내 1) research/news_industry.csv, 카드 9줄(해외 6·국내 3, 국내 2줄은 12/04 수집분), news.yml 수동 실행 성공 | synthanatomy.com·darko.audio·sonicstate.com·gearnews.com·prosoundweb.com 외
 2026-12-06 | - | - | 어제(12/05) 3개 중 3개 게시. 김선욱 소나타 시리즈는 GUIDE(KIT 090)로 쓰고 뉴스 줄에서 뺌. GUIDE 오늘 → 다음 GUIDE 예정 12/09 | -
+2026-12-07 | - | - | 예비분 장치 추가(run_slot.py가 빈 슬롯에 queue/_reserve 사용). 예비분 2개: 스테레오 청취 정삼각형, 100V 라인 | -

@@ -279,6 +279,42 @@ def live_post(post, minutes=20):
     return None
 
 
+def use_reserve(rel, d):
+    """queue/_reserve/ 에서 가장 오래된 완성본을 오늘 슬롯으로 옮기고 푸시한다(이미지 주소가 GitHub에 있어야 하므로)."""
+    import shutil, subprocess
+    base = os.path.join(ROOT, "queue", "_reserve")
+    if not os.path.isdir(base):
+        print("reserve: empty")
+        return False
+    cands = sorted(x for x in os.listdir(base)
+                   if os.path.exists(os.path.join(base, x, "post.json"))
+                   and any(f.endswith(".jpg") for f in os.listdir(os.path.join(base, x))))
+    if not cands:
+        print("reserve: empty")
+        return False
+    src = os.path.join(base, cands[0])
+    if os.path.isdir(d):
+        shutil.rmtree(d)
+    shutil.copytree(src, d)
+    shutil.rmtree(src)
+    print("reserve used:", cands[0], "->", rel, f"(남은 예비분 {len(cands) - 1}개)")
+    try:
+        subprocess.run(["git", "config", "user.name", "MUKIT bot"], cwd=ROOT, check=True)
+        subprocess.run(["git", "config", "user.email", "mukit-bot@users.noreply.github.com"], cwd=ROOT, check=True)
+        subprocess.run(["git", "add", "queue"], cwd=ROOT, check=True)
+        subprocess.run(["git", "commit", "-qm", f"reserve -> {rel}"], cwd=ROOT, check=True)
+        for i in range(5):
+            if subprocess.run(["git", "pull", "--rebase", "-q"], cwd=ROOT).returncode == 0 and \
+               subprocess.run(["git", "push", "-q"], cwd=ROOT).returncode == 0:
+                break
+            time.sleep(7 * (i + 1))
+        time.sleep(20)  # raw.githubusercontent 반영 대기
+    except Exception as e:
+        print("reserve push failed:", e)
+        return False
+    return True
+
+
 def main():
     if os.environ.get("STORY_ONLY"):
         if not (T and U):
@@ -306,8 +342,10 @@ def main():
     d = os.path.join(ROOT, rel)
     print("KST", now.isoformat(), "slot", slot, rel)
     if not os.path.isdir(d) or not os.path.exists(os.path.join(d, "post.json")):
-        print("nothing queued")
-        return
+        # 운영자 지시(2026-12-07): "무조건 어떤 것이든지 올라가야 한다" — 비면 예비분을 쓴다
+        if DRY or slot not in (1, 2, 3) or not use_reserve(rel, d):
+            print("nothing queued")
+            return
     if os.path.exists(os.path.join(d, "posted.json")):
         print("already posted")
         if not DRY and T and U:
