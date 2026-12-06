@@ -101,7 +101,8 @@ def scan(row):
     text = html.unescape(TAGS.sub(' ', body))
     text = re.sub(r'\s+', ' ', text)
     credits = []
-    for c in CREDIT.findall(html.unescape(TAGS.sub('\n', clean))):
+    nocode = re.sub(r'<(script|style|noscript|svg)\b.*?</\1>', ' ', h, flags=re.S | re.I)
+    for c in CREDIT.findall(html.unescape(TAGS.sub('\n', nocode))):
         if re.search(r'[{};]|image-|webp|\.jpg|\.png', c):
             continue
         c = re.sub(r'\s+', ' ', c).strip()
@@ -129,9 +130,9 @@ ARCHIVES = [
     ('영국', 'Installation', 'https://www.installation-international.com/case-studies/page/{n}',
      r'^https://www\.installation-international\.com/case-studies/[a-z0-9-]{15,}/?$', 140),
     ('미국', 'AV Network', 'https://www.avnetwork.com/installations/page/{n}',
-     r'^https://www\.avnetwork\.com/(?:installations|news|features|avnetwork)/[a-z0-9-]{15,}/?$', 80),
+     r'^https://www\.avnetwork\.com/(?!.*(?:/page/|tag/|author/))(?:[a-z0-9-]+/){1,3}[a-z0-9]+(?:-[a-z0-9]+){3,}/?$', 80),
     ('국제', 'Mondo*dr', 'https://www.mondodr.com/category/magazine/installations/page/{n}/',
-     r'^https://www\.mondodr\.com/(?!category|tag|page|author)[a-z0-9-]+/(?:[a-z0-9-]+/)?[a-z0-9-]{15,}/?$', 60),
+     r'^https://www\.mondodr\.com/(?!.*(?:category/|/page/|tag/|author/))(?:[a-z0-9-]+/){0,4}[a-z0-9]+(?:-[a-z0-9]+){3,}/?$', 60),
 ]
 STATE = 'research/refs_archive_state.json'
 PAGES_PER_RUN = 5
