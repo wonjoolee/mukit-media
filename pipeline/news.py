@@ -20,6 +20,7 @@ MIN_LINES = 7          # 이보다 적으면 08:00 전까지 더 찾는다(news.
 OVERSEAS_MIN = 5       # 해외 소식 최소 줄 수
 FRESH_DAYS = 3         # 수집 후 며칠까지 싣나
 SOURCES = {}
+PHOTOS = {}   # 줄 → (사진 경로, 크레딧) — research/news_industry.csv 의 '사진'·'크레딧' 열
 
 KST = timezone(timedelta(hours=9))
 REL = ('오늘', '내일', '모레', '어제', '이번 주', '이번주', '다음 주', '지난주')
@@ -60,6 +61,9 @@ def build(d0):
     pick += [r for r in ovs[n_ovs:]][:N_LINES - len(pick)]
     for r in pick:
         SOURCES[r['내용']] = r['출처']
+        ph = (r.get('사진') or '').strip()
+        if ph and os.path.exists(ph):
+            PHOTOS[r['내용']] = (ph, (r.get('크레딧') or '').strip())
     return [r['내용'] for r in pick]
 
 if __name__ == '__main__':

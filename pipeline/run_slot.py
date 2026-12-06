@@ -138,7 +138,7 @@ def carousel(rel, post):
 
 def reel(rel, post):
     r = call("POST", f"/{U}/media", {"media_type": "REELS", "video_url": RAW + rel + "/reel.mp4",
-                                     "caption": post.get("reel_caption") or post["caption"], "share_to_feed": "true"})
+                                     "caption": post.get("reel_caption") or post["caption"], "share_to_feed": "false"})  # 운영자 지시 2026-12-07: 격자에 같은 게시물이 두 번 보이지 않게(릴스는 릴스 탭에만)
     if "error" in r:
         raise SystemExit(f"reel error: {r}")
     s = wait(r["id"])
