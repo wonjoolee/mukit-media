@@ -59,6 +59,9 @@ def build(d0):
     n_ovs = min(len(ovs), max(OVERSEAS_MIN, N_LINES - len(dom)))
     pick = ovs[:n_ovs] + dom[:N_LINES - n_ovs]
     pick += [r for r in ovs[n_ovs:]][:N_LINES - len(pick)]
+    # 사진이 있는 소식을 앞으로(표지 사진 = 목록 01번)
+    has = lambda r: bool((r.get('사진') or '').strip()) and os.path.exists((r.get('사진') or '').strip())
+    pick = [r for r in pick if has(r)] + [r for r in pick if not has(r)]
     for r in pick:
         SOURCES[r['내용']] = r['출처']
         ph = (r.get('사진') or '').strip()
