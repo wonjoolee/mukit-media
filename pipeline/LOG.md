@@ -137,3 +137,5 @@
 2026-12-07 | 1 | NEWS | 뮤킷 뉴스 — 새 줄 10개(해외 9·국내 1) research/news_industry.csv, 미리보기 9줄 확인, news.yml 수동 실행 | axios.com·gearnews.com·guitarworld.com·newspim.com 외 | -
 2026-12-08 | 2 | 093 | 11년 만의 2세대, 입구가 하나 생겼다 (KORG SQ-1 mkII, 2026.12.07) — 사진 대체: 이 세션에서 사진 다운로드(curl)가 권한 검사에 막혀 도면·타이포 표지 | korg.com/us/products/dj/sq_1_mk2, synthanatomy.com(2026/12/korg-sq-1-mkii…), synthtopia.com(2026/12/07/korg-sq-1-mkii…)
 2026-12-08 | 3 | 094 | [SPACE] 점심부터 새벽까지 16시간, 스피커는 한 세트 (Byblos 24, Bangkok · Vision One) — 사진 대체: 사진 다운로드 막힘, 뮤킷 평면 개념도 표지 | l-acoustics.com/press-releases/byblos-24-runs-lunch-to-late-night-on-l-acoustics-x-series, e-techasia.com(2026/12/07)
+2026-12-08 | 1 | NEWS | 뮤킷 뉴스 — 새 줄 14개(해외 10·국내 4) research/news_industry.csv, 미리보기 9줄 확인(사진 열 비움: 사진 다운로드 막힘), news.yml 수동 실행 | guitarworld.com·musicradar.com·mixdownmag.com.au·prosoundweb.com·kmib.co.kr 외 | -
+2026-12-08 | - | - | 어제(12/07) 3개 중 3개 게시. 예비분 3개. GUIDE 다음 예정 12/10 | -
