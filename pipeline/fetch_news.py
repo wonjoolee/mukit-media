@@ -297,7 +297,7 @@ def main():
 
     os.makedirs('research', exist_ok=True)
     with open(OUT, 'w', encoding='utf-8', newline='') as f:
-        w = csv.DictWriter(f, ['수집일', '발행일', '지역', '분야', '매체', '제목', '링크', '이미지'], extrasaction='ignore')
+        w = csv.DictWriter(f, ['수집일', '발행일', '지역', '분야', '매체', '제목', '링크', '이미지', '네이버', '사진설명', '사진제공'], extrasaction='ignore', restval='')
         w.writeheader(); w.writerows(rows)
 
     print('\n'.join(report))
