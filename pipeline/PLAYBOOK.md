@@ -22,7 +22,10 @@ MUKIT MAGAZINE(@mukitmag) — "PRO AUDIO · MI · INSTRUMENTS / 귀와 손으로
    - 어디서: 그 소식의 브랜드 보도자료(Clyne `clyne_scan.py`, Prezly, 브랜드 뉴스룸) → `research/news_feed.csv`의 `이미지` 열(받을 수 있는 서버, 사진 규칙 11의 크레딧 확인) → `research/references.csv`.
    - 사진이 있는 소식을 뉴스 줄 앞쪽(01~03)에 둔다. 첫 사진 줄이 표지가 되고, 목록은 둘째 장, 나머지 사진 소식은 셋째 장부터 붙는다(`news_build.py`가 자동 처리).
 2. **GUIDE·THIS WEEK:** 표지는 공연 공식 포스터나 기획사·공연장 배포 사진(`POSTER · 주최사`, `PHOTO · 기획사 제공 (via 매체)`). 큰 날짜 타이포 표지는 사진을 하나도 받을 수 없을 때만 쓴다. 날짜·요일 정보는 둘째 장으로 옮긴다.
-   - 공연 포스터·사진 서버(티켓 사이트·공연장·네이버 뉴스 이미지)가 아직 허용 목록에 없다. 열리면 바로 이 규칙대로 한다. 막혀 있으면 LOG에 `사진 대체: 공연 이미지 서버 차단`을 적는다.
+   - 서버 허용 완료(2026-12-08): ticketimage.interpark.com · cdnticket.melon.co.kr · kopis.or.kr · sac.or.kr · sejongpac.or.kr · lotteconcerthall.com · imgnews.pstatic.net.
+   - 찾는 길 1: `research/news_feed.csv`의 분야 `공연` 줄에서 `이미지`(imgnews.pstatic.net)와 `사진제공`을 본다. `사진제공`에 '○○ 제공'(기획사·공연장·주최)이 있으면 그 사진을 받아 `PHOTO · ○○ 제공 (via 매체)`로 쓴다. 통신사·언론사 자체 사진(연합뉴스·뉴스1·OSEN 등)은 쓰지 않는다.
+   - 찾는 길 2: 공연장 홈페이지 공연 상세 페이지·티켓 사이트의 공식 포스터 → `POSTER · 주최사`.
+   - 포스터는 자르지 않고 가운데 크게(contain), 위에 글자를 얹지 않는다.
 3. **본 기사(장비·SPACE·SYSTEM):** 지금처럼 보도사진 표지. 도면 표지는 사진을 하나도 못 구했을 때만.
 4. **릴스는 피드 격자에 올리지 않는다**(`share_to_feed=false`). 릴스 탭과 스토리에는 그대로 올라간다. 격자에 같은 게시물이 두 번 보이고 검은 칸이 생기던 문제를 없앤다.
 
