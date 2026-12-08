@@ -139,3 +139,5 @@
 2026-12-08 | 3 | 094 | [SPACE] 점심부터 새벽까지 16시간, 스피커는 한 세트 (Byblos 24, Bangkok · Vision One) — 사진 대체: 사진 다운로드 막힘, 뮤킷 평면 개념도 표지 | l-acoustics.com/press-releases/byblos-24-runs-lunch-to-late-night-on-l-acoustics-x-series, e-techasia.com(2026/12/07)
 2026-12-08 | 1 | NEWS | 뮤킷 뉴스 — 새 줄 14개(해외 10·국내 4) research/news_industry.csv, 미리보기 9줄 확인(사진 열 비움: 사진 다운로드 막힘), news.yml 수동 실행 | guitarworld.com·musicradar.com·mixdownmag.com.au·prosoundweb.com·kmib.co.kr 외 | -
 2026-12-08 | - | - | 어제(12/07) 3개 중 3개 게시. 예비분 3개. GUIDE 다음 예정 12/10 | -
+2026-12-09 | 2 | 095 | 레스폴에 25.5인치 넥, 스래시용 레스폴이 될까? (Gibson Dave Mustaine Les Paul Modern Long Scale, 2026.12.08) — 보도사진 4장(Gibson, via Guitar World) | guitarworld.com/gear/electric-guitars/gibson-dave-mustaine-les-paul-modern-long-scale
+2026-12-09 | 3 | 096 | [GUIDE] 빈의 새해 소리를 잠실에서 하룻밤 듣는다면? (조수미 & 빈 요한 슈트라우스 오케스트라 〈신년음악회〉 2027.01.18 롯데콘서트홀) — 공식 포스터 표지 | nol.yanolja.com/ticket/products/26016290, l-tike.com(gLcode=84013)
