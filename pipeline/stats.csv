@@ -62,8 +62,8 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-11-15,slot5,carousel,KIT 045 · PRS Tekton,brief,question,,,17:59
 2026-11-16,slot2,carousel,THIS WEEK · 11.17 – 11.23,thisweek,number,,,12:09
 2026-11-16,slot2,reel,THIS WEEK · 11.17 – 11.23,thisweek,number,,,12:09
-2026-11-16,slot3,carousel,"KIT 050 · The 1/4"" Jack, from the Switch",news,number,0,0,21:00
-2026-11-16,slot3,reel,"KIT 050 · The 1/4"" Jack, from the Switch",news,number,1,0,21:00
+2026-11-16,slot3,carousel,"KIT 050 · The 1/4"" Jack, from the Switch",news,number,,,21:00
+2026-11-16,slot3,reel,"KIT 050 · The 1/4"" Jack, from the Switch",news,number,,,21:00
 2026-11-16,slot4,carousel,KIT 047 · Neural DSP NanOS 2.3.0,brief,number,,,09:59
 2026-11-16,slot5,carousel,KIT 049 · RØDE Capture for Android,brief,number,,,18:00
 2026-11-17,slot3,carousel,"KIT 053 · The Leslie Speaker, 1941",news,question,0,0,20:59
@@ -162,3 +162,5 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-08,slot1,reel,뮤킷 뉴스 12월 8일 화요일 🎛️,news,statement,0,0,07:59
 2026-12-08,slot2,carousel,KIT 093 · KORG SQ-1 mkII,product,number,0,0,12:09
 2026-12-08,slot2,reel,KIT 093 · KORG SQ-1 mkII,product,number,0,0,12:09
+2026-12-08,slot3,carousel,"KIT 094 · SPACE · BYBLOS 24, BANGKOK",space,number,0,0,20:59
+2026-12-08,slot3,reel,"KIT 094 · SPACE · BYBLOS 24, BANGKOK",space,number,0,0,20:59
