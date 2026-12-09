@@ -66,10 +66,10 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-11-16,slot3,reel,"KIT 050 · The 1/4"" Jack, from the Switch",news,number,,,21:00
 2026-11-16,slot4,carousel,KIT 047 · Neural DSP NanOS 2.3.0,brief,number,,,09:59
 2026-11-16,slot5,carousel,KIT 049 · RØDE Capture for Android,brief,number,,,18:00
-2026-11-17,slot3,carousel,"KIT 053 · The Leslie Speaker, 1941",news,question,0,0,20:59
-2026-11-17,slot3,reel,"KIT 053 · The Leslie Speaker, 1941",news,question,1,0,20:59
-2026-11-17,slot4,carousel,KIT 051 · Blackstar ID:X Floor gets NAM ,brief,question,0,0,09:59
-2026-11-17,slot5,carousel,KIT 052 · DistroKid Publishing,brief,question,0,0,18:00
+2026-11-17,slot3,carousel,"KIT 053 · The Leslie Speaker, 1941",news,question,,,20:59
+2026-11-17,slot3,reel,"KIT 053 · The Leslie Speaker, 1941",news,question,,,20:59
+2026-11-17,slot4,carousel,KIT 051 · Blackstar ID:X Floor gets NAM ,brief,question,,,09:59
+2026-11-17,slot5,carousel,KIT 052 · DistroKid Publishing,brief,question,,,18:00
 2026-11-18,slot3,carousel,"KIT 056 · Why MIDI runs at 31,250 bits p",news,number,0,0,21:00
 2026-11-18,slot3,reel,"KIT 056 · Why MIDI runs at 31,250 bits p",news,number,1,0,21:00
 2026-11-18,slot4,carousel,KIT 054 · Decent Sampler 1.40 adds Auto ,brief,number,0,0,09:59
@@ -108,7 +108,7 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-11-28,slot2,reel,KIT 074 · The Unidyne III and Ernie Seel,news,contrast,0,0,12:10
 2026-11-28,slot3,carousel,KIT 075 · Moog Minimoog Model D (1970),news,number,0,0,21:00
 2026-11-28,slot3,reel,KIT 075 · Moog Minimoog Model D (1970),news,number,1,0,21:00
-2026-11-29,slot1,carousel,KIT 077 · Audio-Technica ATM25 (1983 → 2,product,question,0,0,07:29
+2026-11-29,slot1,carousel,KIT 077 · Audio-Technica ATM25 (1983 → 2,product,question,1,0,07:29
 2026-11-29,slot1,reel,KIT 077 · Audio-Technica ATM25 (1983 → 2,product,question,0,0,07:29
 2026-11-29,slot2,carousel,KIT 078 · GUIDE: The 2027 NAMM Show,guide,question,0,0,12:09
 2026-11-29,slot2,reel,KIT 078 · GUIDE: The 2027 NAMM Show,guide,question,0,0,12:09
@@ -164,3 +164,7 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-08,slot2,reel,KIT 093 · KORG SQ-1 mkII,product,number,0,0,12:09
 2026-12-08,slot3,carousel,"KIT 094 · SPACE · BYBLOS 24, BANGKOK",space,number,0,0,20:59
 2026-12-08,slot3,reel,"KIT 094 · SPACE · BYBLOS 24, BANGKOK",space,number,0,0,20:59
+2026-12-09,slot1,carousel,뮤킷 뉴스 12월 9일 수요일 🎛️,news,statement,0,0,07:59
+2026-12-09,slot1,reel,뮤킷 뉴스 12월 9일 수요일 🎛️,news,statement,0,0,07:59
+2026-12-09,slot2,carousel,KIT 095 · GIBSON DAVE MUSTAINE LES PAUL ,product,question,0,0,12:09
+2026-12-09,slot2,reel,KIT 095 · GIBSON DAVE MUSTAINE LES PAUL ,product,question,0,0,12:09
