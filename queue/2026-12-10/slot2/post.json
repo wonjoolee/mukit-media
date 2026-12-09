@@ -1,0 +1,7 @@
+{
+ "type": "news",
+ "hook": "number",
+ "caption": "KIT 097 · RIEDEL AT THE 20TH ASIAN GAMES AICHI-NAGOYA 2026\n경기장 36곳의 해설석, 나고야 한 방에서 묶었다\n\n[SYSTEM] 제20회 아시안게임 아이치·나고야(2026.9.19~10.4)의 주관 방송사는 중국 팀이었다. 낯선 일본의 네트워크 위에서 나고야 국제방송센터(IBC)와 경기장 36곳을 40일 넘게 이어야 했다. 독일 Riedel이 이 통신·해설 망을 모두 IP로 짰다.\n\n가운데에는 Artist-1024 노드 하나가 제작 인터컴 전체를 맡고, 해설 신호를 MADI로 권리 보유 방송사에 나눴다. Artist-128 프레임 두 대는 해설 연결만 맡아 동시 채널 약 500개를 처리했다. 경기장 쪽에는 CCP-1116 해설 패널 58대, 새 해설 제어 앱을 돌리는 DSP-1216HL 6대, StageLink 스트림 어댑터 56대, 인터컴 패널 30대가 놓였다.\n\n알아 둘 숫자는 0. ST 2110-30 멀티캐스트 오디오는 망 쪽에 만든 터널로 유니캐스트 WAN을 건넜고, 원격 패널은 PTPv2 동기로 외부 그랜드마스터나 GPS 없이 시계를 맞췄다. 주관 방송사 기술감독은 40일 넘게 장애 없이 돌았고 현장 설치 규모가 크게 줄었다고 말했다.\n\n장비를 경기장마다 늘어놓기보다 신호를 가운데로 모으고, 현장 망에 맞춰 전송을 조정한 설계다. 여러 곳을 한 번에 운영하는 시스템을 짜는 사람에게 참고가 된다.\n\n시스템을 짜 본 분, 의견을 댓글로.\n\nSource: Pro AVL Asia \"Riedel powers 20th Asian Games backbone\"(2026.12.08) https://www.proavl-asia.com/details/81540-riedel-powers-20th-asian-games-backbone\nPhoto: Riedel Communications (보도용 이미지, via Pro AVL Asia)\n\n#MUKIT #뮤킷 #AV설계 #시스템통합 #프로오디오 #인터컴 #방송음향 #ST2110 #AES67 #아시안게임",
+ "reel_caption": "아시안게임 경기장 36곳의 해설석을 나고야 IBC 한 곳에서 묶었다. 외부 GPS 없이 시계를 맞춘 IP 인터컴 설계.\n\n자세한 이야기는 피드의 KIT 097에서.\n\n#MUKIT #뮤킷 #AV설계 #인터컴 #방송음향 #릴스",
+ "tags": []
+}

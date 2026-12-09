@@ -143,3 +143,5 @@
 2026-12-09 | 3 | 096 | [GUIDE] 빈의 새해 소리를 잠실에서 하룻밤 듣는다면? (조수미 & 빈 요한 슈트라우스 오케스트라 〈신년음악회〉 2027.01.18 롯데콘서트홀) — 공식 포스터 표지 | nol.yanolja.com/ticket/products/26016290, l-tike.com(gLcode=84013)
 2026-12-09 | 1 | NEWS | 뮤킷 뉴스 — 새 줄 13개(해외 10·국내 3) research/news_industry.csv, 미리보기 9줄 확인(사진 1줄: 1010music, Gearnews 'Source: 1010music'), news.yml 수동 실행 | gearnews.com·stereonet.com·synthanatomy.com·synthtopia.com·audiofanzine·stereogum.com·gukjenews.com·hankyung.com·newstap.co.kr
 2026-12-09 | - | - | 어제(12/08) 3개 중 3개 게시. 예비분 3개. GUIDE 오늘(KIT 096) → 다음 GUIDE 예정 12/12 | -
+2026-12-10 | 2 | 097 | [SYSTEM] 경기장 36곳의 해설석, 나고야 한 방에서 묶었다 (Riedel · 제20회 아시안게임 아이치·나고야 2026 IP 인터컴·해설망) — 보도사진 4장(Riedel, via Pro AVL Asia, 보도자료 전문 게재 기사) + 도면 1장 | proavl-asia.com/details/81540-riedel-powers-20th-asian-games-backbone
+2026-12-10 | 3 | 098 | 노래하는 기타리스트에게 앰프 한 대면 될까? (Quilter Labs Super Cub · Bantam 60W, 2026.12.08) — 사진 대체: Premier Guitar 사진에 크레딧 표기 없음, quilterlabs.com·mixonline·What Hi-Fi? 등 403 → 뮤킷 개념도·타이포 표지 | premierguitar.com/news/quilter-labs-launches-super-cub-and-bantam-60-watt-amps
