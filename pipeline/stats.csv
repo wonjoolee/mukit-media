@@ -78,10 +78,10 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-11-19,slot3,reel,KIT 059 · Nikolai Lugansky Piano Recital,guide,question,,,21:00
 2026-11-19,slot4,carousel,KIT 057 · Sinevibes oscillators for KORG,brief,question,,,09:59
 2026-11-19,slot5,carousel,KIT 058 · Yamaha VOCALOID7,brief,question,,,17:59
-2026-11-20,slot3,carousel,KIT 062 · Sequential Prophet VS (1986),news,number,0,0,20:59
-2026-11-20,slot3,reel,KIT 062 · Sequential Prophet VS (1986),news,number,1,0,20:59
-2026-11-20,slot4,carousel,KIT 060 · discoDSP OB-Xd 4,brief,number,0,0,10:00
-2026-11-20,slot5,carousel,KIT 061 · Taika Systems Photophore 2,brief,number,0,0,17:59
+2026-11-20,slot3,carousel,KIT 062 · Sequential Prophet VS (1986),news,number,,,20:59
+2026-11-20,slot3,reel,KIT 062 · Sequential Prophet VS (1986),news,number,,,20:59
+2026-11-20,slot4,carousel,KIT 060 · discoDSP OB-Xd 4,brief,number,,,10:00
+2026-11-20,slot5,carousel,KIT 061 · Taika Systems Photophore 2,brief,number,,,17:59
 2026-11-21,slot3,carousel,KIT 065 · Roland TB-303 (1981),news,question,0,0,20:59
 2026-11-21,slot3,reel,KIT 065 · Roland TB-303 (1981),news,question,1,0,20:59
 2026-11-21,slot4,carousel,KIT 063 · IK Multimedia iLoud Micro Moni,brief,question,0,0,09:59
@@ -175,4 +175,8 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-10,slot2,carousel,KIT 097 · RIEDEL AT THE 20TH ASIAN GAMES,news,number,0,0,12:09
 2026-12-10,slot2,reel,KIT 097 · RIEDEL AT THE 20TH ASIAN GAMES,news,number,0,0,12:09
 2026-12-10,slot3,carousel,KIT 098 · QUILTER LABS SUPER CUB & BANTA,product,number,0,0,20:59
-2026-12-10,slot3,reel,KIT 098 · QUILTER LABS SUPER CUB & BANTA,product,number,0,0,20:59
+2026-12-10,slot3,reel,KIT 098 · QUILTER LABS SUPER CUB & BANTA,product,number,1,0,20:59
+2026-12-11,slot1,carousel,뮤킷 뉴스 12월 11일 금요일 🎛️,news,statement,0,0,07:59
+2026-12-11,slot1,reel,뮤킷 뉴스 12월 11일 금요일 🎛️,news,statement,0,0,07:59
+2026-12-11,slot2,carousel,"KIT 099 · STRONGBOX THEATER, EAST ROCKAW",space,statement,0,0,12:09
+2026-12-11,slot2,reel,"KIT 099 · STRONGBOX THEATER, EAST ROCKAW",space,statement,0,0,12:09
