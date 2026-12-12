@@ -82,12 +82,12 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-11-20,slot3,reel,KIT 062 · Sequential Prophet VS (1986),news,number,,,20:59
 2026-11-20,slot4,carousel,KIT 060 · discoDSP OB-Xd 4,brief,number,,,10:00
 2026-11-20,slot5,carousel,KIT 061 · Taika Systems Photophore 2,brief,number,,,17:59
-2026-11-21,slot3,carousel,KIT 065 · Roland TB-303 (1981),news,question,0,0,20:59
-2026-11-21,slot3,reel,KIT 065 · Roland TB-303 (1981),news,question,1,0,20:59
+2026-11-21,slot3,carousel,KIT 065 · Roland TB-303 (1981),news,question,,,20:59
+2026-11-21,slot3,reel,KIT 065 · Roland TB-303 (1981),news,question,,,20:59
 2026-11-21,slot4,carousel,KIT 063 · IK Multimedia iLoud Micro Moni,brief,question,,,09:59
 2026-11-21,slot5,carousel,KIT 064 · CME WIDI Core,brief,question,,,18:00
-2026-11-25,slot1,carousel,KIT 004 · Roland TR-808,,,1,0,07:49
-2026-11-25,slot1,reel,KIT 004 · Roland TR-808,,,1,0,07:49
+2026-11-25,slot1,carousel,KIT 004 · Roland TR-808,,,,,07:49
+2026-11-25,slot1,reel,KIT 004 · Roland TR-808,,,,,07:49
 2026-11-25,slot2,carousel,KIT 066 · Rainer Honeck & 윤홍천 Duo Recita,guide,question,3,0,13:47
 2026-11-25,slot2,reel,KIT 066 · Rainer Honeck & 윤홍천 Duo Recita,guide,question,0,0,13:47
 2026-11-26,slot1,carousel,"KIT 068 · Phantom Power, P48",news,number,0,0,07:29
@@ -112,7 +112,7 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-11-29,slot1,reel,KIT 077 · Audio-Technica ATM25 (1983 → 2,product,question,0,0,07:29
 2026-11-29,slot2,carousel,KIT 078 · GUIDE: The 2027 NAMM Show,guide,question,0,0,12:09
 2026-11-29,slot2,reel,KIT 078 · GUIDE: The 2027 NAMM Show,guide,question,0,0,12:09
-2026-11-29,slot3,carousel,KIT 076 · EVENTIDE OMNIPRESSOR (1973 → 2,,,0,0,20:59
+2026-11-29,slot3,carousel,KIT 076 · EVENTIDE OMNIPRESSOR (1973 → 2,,,1,0,20:59
 2026-11-29,slot3,reel,KIT 076 · EVENTIDE OMNIPRESSOR (1973 → 2,,,0,0,20:59
 2026-11-30,slot1,carousel,뮤킷 뉴스 11월 30일 월요일 🎛️,news,statement,0,0,07:59
 2026-11-30,slot1,reel,뮤킷 뉴스 11월 30일 월요일 🎛️,news,statement,0,0,07:59
@@ -181,4 +181,8 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-11,slot2,carousel,"KIT 099 · STRONGBOX THEATER, EAST ROCKAW",space,statement,0,0,12:09
 2026-12-11,slot2,reel,"KIT 099 · STRONGBOX THEATER, EAST ROCKAW",space,statement,0,0,12:09
 2026-12-11,slot3,carousel,KIT 100 · FOCUSRITE ISA C8X,product,question,0,0,20:59
-2026-12-11,slot3,reel,KIT 100 · FOCUSRITE ISA C8X,product,question,0,0,20:59
+2026-12-11,slot3,reel,KIT 100 · FOCUSRITE ISA C8X,product,question,1,0,20:59
+2026-12-12,slot1,carousel,뮤킷 뉴스 12월 12일 토요일 🎛️,news,statement,0,0,07:59
+2026-12-12,slot1,reel,뮤킷 뉴스 12월 12일 토요일 🎛️,news,statement,0,0,07:59
+2026-12-12,slot2,carousel,KIT 101 · PAUL SIMON — A QUIET CELEBRATI,guide,number,0,0,12:10
+2026-12-12,slot2,reel,KIT 101 · PAUL SIMON — A QUIET CELEBRATI,guide,number,0,0,12:10
