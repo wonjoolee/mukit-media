@@ -88,8 +88,8 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-11-21,slot5,carousel,KIT 064 · CME WIDI Core,brief,question,,,18:00
 2026-11-25,slot1,carousel,KIT 004 · Roland TR-808,,,,,07:49
 2026-11-25,slot1,reel,KIT 004 · Roland TR-808,,,,,07:49
-2026-11-25,slot2,carousel,KIT 066 · Rainer Honeck & 윤홍천 Duo Recita,guide,question,3,0,13:47
-2026-11-25,slot2,reel,KIT 066 · Rainer Honeck & 윤홍천 Duo Recita,guide,question,0,0,13:47
+2026-11-25,slot2,carousel,KIT 066 · Rainer Honeck & 윤홍천 Duo Recita,guide,question,,,13:47
+2026-11-25,slot2,reel,KIT 066 · Rainer Honeck & 윤홍천 Duo Recita,guide,question,,,13:47
 2026-11-26,slot1,carousel,"KIT 068 · Phantom Power, P48",news,number,0,0,07:29
 2026-11-26,slot1,reel,"KIT 068 · Phantom Power, P48",news,number,0,0,07:29
 2026-11-26,slot2,carousel,KIT 070 · GUIDE — Orchestre symphonique ,guide,number,0,0,12:57
@@ -186,3 +186,5 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-12,slot1,reel,뮤킷 뉴스 12월 12일 토요일 🎛️,news,statement,0,0,07:59
 2026-12-12,slot2,carousel,KIT 101 · PAUL SIMON — A QUIET CELEBRATI,guide,number,0,0,12:10
 2026-12-12,slot2,reel,KIT 101 · PAUL SIMON — A QUIET CELEBRATI,guide,number,0,0,12:10
+2026-12-12,slot3,carousel,KIT 102 · DPA 6388 DIRECTIONAL HEADSET,product,number,0,0,20:59
+2026-12-12,slot3,reel,KIT 102 · DPA 6388 DIRECTIONAL HEADSET,product,number,0,0,20:59
