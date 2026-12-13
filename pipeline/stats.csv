@@ -90,10 +90,10 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-11-25,slot1,reel,KIT 004 · Roland TR-808,,,,,07:49
 2026-11-25,slot2,carousel,KIT 066 · Rainer Honeck & 윤홍천 Duo Recita,guide,question,,,13:47
 2026-11-25,slot2,reel,KIT 066 · Rainer Honeck & 윤홍천 Duo Recita,guide,question,,,13:47
-2026-11-26,slot1,carousel,"KIT 068 · Phantom Power, P48",news,number,0,0,07:29
-2026-11-26,slot1,reel,"KIT 068 · Phantom Power, P48",news,number,0,0,07:29
-2026-11-26,slot2,carousel,KIT 070 · GUIDE — Orchestre symphonique ,guide,number,0,0,12:57
-2026-11-26,slot2,reel,KIT 070 · GUIDE — Orchestre symphonique ,guide,number,1,0,12:57
+2026-11-26,slot1,carousel,"KIT 068 · Phantom Power, P48",news,number,,,07:29
+2026-11-26,slot1,reel,"KIT 068 · Phantom Power, P48",news,number,,,07:29
+2026-11-26,slot2,carousel,KIT 070 · GUIDE — Orchestre symphonique ,guide,number,,,12:57
+2026-11-26,slot2,reel,KIT 070 · GUIDE — Orchestre symphonique ,guide,number,,,12:57
 2026-11-26,slot3,carousel,KIT 069 · The XLR Connector,news,contrast,0,0,20:42
 2026-11-26,slot3,reel,KIT 069 · The XLR Connector,news,contrast,0,0,20:42
 2026-11-27,slot1,carousel,KIT 067 · Why 0 dBu Is 0.775 Volts,news,question,0,0,07:29
@@ -188,3 +188,7 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-12,slot2,reel,KIT 101 · PAUL SIMON — A QUIET CELEBRATI,guide,number,0,0,12:10
 2026-12-12,slot3,carousel,KIT 102 · DPA 6388 DIRECTIONAL HEADSET,product,number,0,0,20:59
 2026-12-12,slot3,reel,KIT 102 · DPA 6388 DIRECTIONAL HEADSET,product,number,0,0,20:59
+2026-12-13,slot1,carousel,뮤킷 뉴스 12월 13일 일요일 🎛️,news,statement,0,0,07:59
+2026-12-13,slot1,reel,뮤킷 뉴스 12월 13일 일요일 🎛️,news,statement,0,0,07:59
+2026-12-13,slot2,carousel,KIT 103 · JUN TONE PICKUPS JH-6,product,contrast,0,0,12:09
+2026-12-13,slot2,reel,KIT 103 · JUN TONE PICKUPS JH-6,product,contrast,0,0,12:09
