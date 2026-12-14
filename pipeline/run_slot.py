@@ -85,12 +85,29 @@ def permalink(mid):
     return call("GET", "/" + mid, {"fields": "permalink"}).get("permalink")
 
 
+def with_collab(params, post):
+    """공동 게시(Collab) 초대 — post.json "collaborators": ["계정", …] (최대 3). 상대가 수락하면 그 계정 피드에도 함께 뜬다."""
+    c = [x.lstrip("@") for x in (post.get("collaborators") or [])][:3]
+    if c:
+        params["collaborators"] = json.dumps(c)
+    return params
+
+
+def make_or_drop_collab(params, maker):
+    r = maker(params)
+    if "error" in r and "collaborators" in params:
+        print("collab invite failed, retry without:", r["error"].get("message", r["error"]) if isinstance(r["error"], dict) else r["error"])
+        params.pop("collaborators")
+        r = maker(params)
+    return r
+
+
 def single_image(rel, post, f):
     """카드가 1장이면 캐러셀 대신 단일 이미지로 게시."""
-    p = {"image_url": RAW + rel + "/" + f, "caption": post["caption"]}
+    p = with_collab({"image_url": RAW + rel + "/" + f, "caption": post["caption"]}, post)
     if post.get("tags"):
         p["user_tags"] = json.dumps(post["tags"])
-    r = create(p)
+    r = make_or_drop_collab(p, create)
     if "error" in r and "user_tags" in p:
         p.pop("user_tags"); r = create(p)
     if "error" in r:
@@ -124,7 +141,8 @@ def carousel(rel, post):
         if s.get("status_code") != "FINISHED":
             raise SystemExit(f"child not finished {f}: {s}")
         kids.append(r["id"])
-    r = call("POST", f"/{U}/media", {"media_type": "CAROUSEL", "children": ",".join(kids), "caption": post["caption"]})
+    r = make_or_drop_collab(with_collab({"media_type": "CAROUSEL", "children": ",".join(kids), "caption": post["caption"]}, post),
+                            lambda q: call("POST", f"/{U}/media", q))
     if "error" in r:
         raise SystemExit(f"carousel error: {r}")
     s = wait(r["id"], 30, 3)
