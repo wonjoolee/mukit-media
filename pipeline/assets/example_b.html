@@ -1,0 +1,74 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<!--
+  MUKIT 디자인 B — 포토 저널 (운영자 선택 2026-12-14)
+  원칙: 사진이 화면의 80%. 글은 사진 아래 검은 띠에만. 작은 영문 라벨·번호·줄·꼬리말을 쓰지 않는다.
+  카드 종류(골라 쓴다): .cover 표지 / .photo 사진+한두 줄 / .text 글 한 장 / .num 숫자 한 장 / .end 마지막 장 / .typo 사진이 없을 때 표지
+  사진 경로는 이 HTML 기준 상대경로. 1080×1350. 렌더: node pipeline/render.js 이 파일 출력폴더
+-->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#777;padding:40px;width:1160px}
+.card{width:1080px;height:1350px;position:relative;overflow:hidden;background:#0E0E0E;color:#F5F5F2;margin-bottom:40px;font-family:'Noto Sans CJK KR',sans-serif}
+.card .ph{position:absolute;left:0;top:0;width:1080px;height:1080px;background-size:cover;background-position:center}
+.band{position:absolute;left:64px;right:64px;top:1112px;bottom:48px}
+.series{font:500 22px 'Noto Sans CJK KR';color:#8A8A85;letter-spacing:1px;margin-bottom:10px}
+.h{font:900 62px/1.2 'Noto Sans CJK KR';letter-spacing:-2px;word-break:keep-all}
+.logo{position:absolute;right:64px;top:1124px;font:800 24px 'Inter';letter-spacing:5px}
+.cr{position:absolute;right:64px;top:1166px;font:400 18px 'Noto Sans CJK KR';color:#77776F;text-align:right}
+.t{font:500 34px/1.55 'Noto Sans CJK KR';color:#E8E8E4;word-break:keep-all}
+.card .cr2{position:absolute;right:64px;bottom:40px;font:400 18px 'Noto Sans CJK KR';color:#77776F}
+/* 글 한 장 */
+.mid{position:absolute;left:96px;right:96px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
+.text .body{font:500 50px/1.6 'Noto Sans CJK KR';letter-spacing:-1px;word-break:keep-all}
+.text .body em{font-style:normal;color:#FF6A3D}
+/* 숫자 한 장 */
+.num .n{font:900 300px/1 'Inter';letter-spacing:-14px;color:#F5F5F2;margin-left:-16px}
+.num .nt{margin-top:60px;font:700 54px/1.45 'Noto Sans CJK KR';letter-spacing:-1px;word-break:keep-all}
+.num .ns{margin-top:28px;font:400 32px/1.6 'Noto Sans CJK KR';color:#9A9A94;word-break:keep-all}
+/* 마지막 장 */
+.end .note{font:800 66px/1.35 'Noto Sans CJK KR';letter-spacing:-2px;word-break:keep-all}
+.end .src{position:absolute;left:96px;right:96px;bottom:150px;font:400 22px/1.7 'Noto Sans CJK KR';color:#8A8A85}
+.end .logo{top:auto;bottom:64px;left:96px;right:auto}
+/* 사진이 없을 때 표지 */
+.typo .big{position:absolute;left:80px;right:80px;top:240px;font:900 120px/1.1 'Noto Sans CJK KR';letter-spacing:-5px;word-break:keep-all}
+</style></head><body>
+
+<div class="card cover" id="c01">
+  <div class="ph" style="background-image:url(b/p1.jpg);background-position:62% 25%"></div>
+  <div class="band"><div class="series">장비 한 대, 이유 하나</div><div class="h">페달보드를<br>베이스 안에 넣었다</div></div>
+  <div class="logo">MUKIT</div><div class="cr">사진 어니볼 뮤직맨</div>
+</div>
+
+<div class="card photo" id="c02">
+  <div class="ph" style="background-image:url(b/p2.jpg);background-position:center 40%"></div>
+  <div class="band"><div class="t">노브의 불빛 색이 바뀌면 소리가 바뀐 것이다. 원래 소리, 옥타브, 옥타브와 디스토션.</div></div>
+</div>
+
+<div class="card text" id="c03">
+  <div class="mid"><div class="body">효과를 모두 끄면 다크글라스 프리앰프와 험버커 하나가 달린 <em>스팅레이</em>처럼 동작한다.<br><br>3단 스위치 하나로 원래 소리와 옥타브, 옥타브와 디스토션을 오간다.</div></div>
+  <div class="cr2">어니볼 뮤직맨 보도자료</div>
+</div>
+
+<div class="card num" id="c04">
+  <div class="mid"><div class="n">9V×2</div>
+  <div class="nt">효과까지 몸통 안에서 돌리니,<br>배터리도 두 개.</div>
+  <div class="ns">그래서 충전식 배터리를 함께 넣어 보낸다.</div></div>
+</div>
+
+<div class="card photo" id="c05">
+  <div class="ph" style="background-image:url(b/p3.jpg);background-position:center"></div>
+  <div class="band"><div class="t">블랙, 쇼타임, 스펙트럴라이트, 민 그린 버스트. 34인치 스케일, 스테인리스 프렛.</div></div>
+</div>
+
+<div class="card end" id="c06">
+  <div class="mid"><div class="note">페달보드를 줄이고 싶은<br>베이시스트에게,<br>악기 자체가 답이 될 수 있다.</div></div>
+  <div class="src">출처 어니볼 뮤직맨 보도자료(2026년 11월 12일)<br>사진 어니볼 뮤직맨</div>
+  <div class="logo">MUKIT</div>
+</div>
+
+<div class="card typo" id="c07">
+  <div class="big" style="top:300px">이번 주,<br>들으러<br>갈 곳</div>
+  <div class="band"><div class="series">이번 주 들으러 갈 곳</div><div class="h">12월 14일 – 20일</div></div>
+  <div class="logo">MUKIT</div>
+</div>
+</body></html>
