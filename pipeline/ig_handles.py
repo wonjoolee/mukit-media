@@ -15,6 +15,8 @@ KST = timezone(timedelta(hours=9))
 SEED, OUT = 'research/ig_seed.csv', 'research/ig_accounts.csv'
 TOK, UID = os.environ.get('IG_TOKEN', ''), os.environ.get('IG_USER_ID', '')
 B = 'https://graph.facebook.com/v21.0'
+ERRS = 0
+import urllib.error
 SKIP = {'p', 'reel', 'reels', 'explore', 'stories', 'accounts', 'tv', 'about', 'developer', 'legal', 'direct', 'instagram'}
 
 
@@ -46,7 +48,13 @@ def lookup(handle):
     try:
         d = json.loads(get(url))
         return d.get('business_discovery')
-    except Exception:
+    except urllib.error.HTTPError as e:
+        global ERRS
+        if ERRS < 3:
+            ERRS += 1
+            print('  조회 오류', handle, e.code, e.read()[:300].decode('utf-8', 'ignore'))
+        return None
+    except Exception as e:
         return None
 
 
