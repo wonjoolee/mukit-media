@@ -113,18 +113,18 @@ def auto_tags(post):
     if not accts:
         return post
     have = {t.get("username", "").lower() for t in post.get("tags") or []}
-    spots = [(0.2, 0.8), (0.8, 0.8), (0.5, 0.6), (0.2, 0.3), (0.8, 0.3), (0.5, 0.9), (0.35, 0.5), (0.65, 0.5)]
+    spots = [(0.2, 0.8), (0.8, 0.8), (0.5, 0.6), (0.2, 0.3), (0.8, 0.3), (0.5, 0.9), (0.35, 0.5), (0.65, 0.5), (0.1, 0.5), (0.9, 0.5), (0.5, 0.15), (0.3, 0.7), (0.7, 0.2), (0.5, 0.4)]
     tags = list(post.get("tags") or [])
-    for i, (_, h) in enumerate(accts[:8]):
+    for i, (_, h) in enumerate(accts[:14]):
         if h.lower() not in have:
             x, y = spots[len(tags) % len(spots)]
             tags.append({"username": h, "x": x, "y": y})
-    post["tags"] = tags[:8]
+    post["tags"] = tags[:14]
     miss = [h for _, h in accts if "@" + h.lower() not in post.get("caption", "").lower()]
     if miss:
-        post["caption"] = post["caption"].rstrip() + "\n\n" + " ".join("@" + h for h in miss[:8])
+        post["caption"] = post["caption"].rstrip() + "\n\n" + " ".join("@" + h for h in miss[:14])
     if not post.get("collaborators"):
-        order = {"수입사": 0, "공연장": 1, "페스티벌": 1, "브랜드": 2}
+        order = {"수입사": 0, "공연장": 1, "페스티벌": 1, "스튜디오": 1, "브랜드": 2, "행사": 3, "매체": 4}
         post["collaborators"] = [h for k, h in sorted(accts, key=lambda a: order.get(a[0], 3))][:3]
     print("auto tags:", [t["username"] for t in post["tags"]], "collab:", post["collaborators"])
     return post

@@ -83,12 +83,10 @@ def main():
                 if c not in cands:
                     cands.append(c)
         best = None
-        home = from_homepage(s['홈페이지']) if s['종류'] != '브랜드' else [c for c in cands if c not in [x.strip().lstrip('@').lower() for x in s['후보계정'].split('|')]]
-        if s['종류'] == '브랜드':
-            home = from_homepage(s['홈페이지'])
+        home = from_homepage(s['홈페이지'])
         # 1순위: 공식 홈페이지에 직접 걸린 인스타그램 링크(후보와 같으면 그것, 아니면 첫 링크)
         if home:
-            pick = next((h for h in home if h in cands), None) or (home[0] if s['종류'] == '브랜드' else None)
+            pick = next((h for h in home if h in cands), None) or (home[0] if s['종류'] != '수입사' else None)
             if pick:
                 best = {'계정': pick, '팔로워': '', '검증근거': '공식 홈페이지 링크'}
         for c in ([] if best else cands[:6]):
