@@ -25,9 +25,20 @@ MUKIT MAGAZINE(@mukitmag) — "PRO AUDIO · MI · INSTRUMENTS / 귀와 손으로
    - 서버 허용 완료(2026-12-08): ticketimage.interpark.com · cdnticket.melon.co.kr · kopis.or.kr · sac.or.kr · sejongpac.or.kr · lotteconcerthall.com · imgnews.pstatic.net.
    - 찾는 길 1: `research/news_feed.csv`의 분야 `공연` 줄에서 `이미지`(imgnews.pstatic.net)와 `사진제공`을 본다. `사진제공`에 '○○ 제공'(기획사·공연장·주최)이 있으면 그 사진을 받아 `PHOTO · ○○ 제공 (via 매체)`로 쓴다. 통신사·언론사 자체 사진(연합뉴스·뉴스1·OSEN 등)은 쓰지 않는다.
    - 찾는 길 2: 공연장 홈페이지 공연 상세 페이지·티켓 사이트의 공식 포스터 → `POSTER · 주최사`.
-   - 포스터는 자르지 않고 가운데 크게(contain), 위에 글자를 얹지 않는다.
+   - 포스터는 B 표지의 사진 칸(1080×1080)에 넣는다. 포스터 글씨가 잘리지 않게 위치를 맞추고, 그 위에 글자를 얹지 않는다.
 3. **본 기사(장비·SPACE·SYSTEM):** 지금처럼 보도사진 표지. 도면 표지는 사진을 하나도 못 구했을 때만.
 4. **릴스는 피드 격자에 올리지 않는다**(`share_to_feed=false`). 릴스 탭과 스토리에는 그대로 올라간다. 격자에 같은 게시물이 두 번 보이고 검은 칸이 생기던 문제를 없앤다.
+
+## ★ 디자인 B — 포토 저널 (2026-12-14, 운영자 선택. 이전 디자인 규칙보다 우선)
+운영자: "지금 스타일은 너무 AI 자동화 느낌이 강해요" → B 선택.
+- **견본:** `pipeline/assets/example_b.html`(카드 종류: .cover · .photo · .text · .num · .end · .typo). CSS를 그대로 복사해 쓴다.
+- **표지(.cover):** 사진 1080×1080 + 아래 검은 띠에 코너 이름(작은 회색) + 제목 두 줄(62px 굵게) + 오른쪽 `MUKIT`과 `사진 ○○`. 그 밖에는 아무것도 넣지 않는다.
+- **안쪽:** 사진이 있으면 .photo(사진 + 한두 줄), 없으면 .text(글 한 장, 세로 가운데) · .num(숫자 하나) · .end(한 줄 교훈 + 출처). 6장 안팎.
+- **쓰지 않는 것:** 작은 영문 고정폭 라벨, `KIT 0NN` 번호, `02 · 왜` 같은 칸 이름, 가로줄, 꼬리말(@MUKITMAG), 종이색 배경, 루페 장식, 사진 위 글자.
+- **코너 이름(띠 위 작은 회색 글씨):** 이 소리는 어떻게 만들었나 / 장비 한 대, 이유 하나 / 이번 주 들으러 갈 곳 / 오늘의 소리 소식 / 소리가 좋은 공간 / 시스템 노트.
+- **도면(SYSTEM·SPACE):** 검은 바탕에 밝은 선(#F5F5F2), 강조 한 색(#FF6A3D). 도면이 표지면 .cover의 사진 칸에 넣는다.
+- **캡션 첫 줄:** `KIT 0NN ·` 대신 제목 문장으로 시작한다. 번호는 캡션 맨 끝에 작게(`— MUKIT 0NN`).
+- 뉴스 카드(`news_card.py`)는 이미 B로 바뀌었다.
 
 ## ★ 태그 규칙 (2026-12-14, 운영자: "게시물 양은 그대로 두거나 더 늘리고, 더 많은 계정을 태그 걸어 주세요")
 - **자동 태그:** 게시할 때 `pipeline/run_slot.py`가 캡션에 나온 브랜드·수입사·공연장을 `research/ig_accounts.csv`(확인된 공식 계정)에서 찾아 사진 태그(최대 8), 캡션 끝 @멘션, 공동 게시 초대(최대 3, 국내 수입사·공연장 우선)를 붙인다. 세션이 따로 할 일은 캡션에 브랜드 이름을 정확히 쓰는 것.
@@ -43,9 +54,9 @@ MUKIT MAGAZINE(@mukitmag) — "PRO AUDIO · MI · INSTRUMENTS / 귀와 손으로
 1. 제작 시작 즉시 `timeout 175 python3 -I pipeline/clyne_scan.py 45 > /tmp/clyne.tsv` 를 돌린다. 최신순으로 '날짜·브랜드·제목·보도자료 URL·고해상도 사진 URL'이 나온다(Clyne Media: Eventide, Audio-Technica, Focusrite, Korg/Audient, Zoom, Ernie Ball, RCF TT+, Sensaphonics, RF Venue, Violet Audio, AES, PAMA 등).
 2. 아직 안 다룬(LOG 확인) 보도자료 중 사진이 있는 것(1장 이상)을 슬롯2·3 후보 1순위로 쓴다. 사진이 많은 것을 우선하되, 1장이어도 쓴다. 그다음 Sennheiser·Neumann 뉴스룸(Prezly), What Hi-Fi?/MusicRadar의 브랜드 크레딧 사진.
 3. 사진은 `curl -A "Mozilla/5.0"`으로 받는다. **사진은 1장이어도 된다(운영자 지시 2026-12-03: '1개여도 올려 달라').** 표지는 반드시 사진. 사진이 1장뿐이면 표지에 크게 쓰고, 나머지 장은 큰 숫자·사양 표·한 문장 카드로 변화를 준다(같은 사진 반복 금지).
-4. 레이아웃 기준: `pipeline/assets/example_press_kit085.html`(다크레이 II — 세로 사진은 800×1000 액자 카드, 가로 사진은 표지 폭 가득) 과 `example_press_kit076.html`(옴니프레서).
+4. 레이아웃 기준: `pipeline/assets/example_b.html`(디자인 B, 2026-12-14부터). 옛 예시(example_press_kit085·076, example_kit001, example_thisweek)는 쓰지 않는다.
 5. 사진을 1장도 못 구하면 **다른 소재로 바꿔서라도 올린다**: ① 레퍼런스 창고·Clyne·news_feed에서 사진 있는 다음 후보 → ② 뮤킷 도면 표지(SYSTEM·SPACE식) → ③ 큰 숫자·큰 날짜 타이포 표지 → ④ 예비분. 어떤 경우에도 슬롯을 비우지 않는다. LOG에는 '사진 대체: 이유(시도한 경로)'로 적는다.
-6. 보도사진은 자르지 않고, 위에 글자를 얹지 않고, 사진마다 `PHOTO · 브랜드`.
+6. 보도사진은 B 표지·사진 카드의 1080×1080 칸을 채우도록 잘라도 된다(제품·인물이 잘리지 않게, 결정적으로). 사진 위에 글자를 얹지 않고, 크레딧은 띠에 `사진 브랜드`로.
 7. **(2026-12-06 점검) 사진은 '있다'보다 '좋다'.** 보도자료 사진이라도 휴대폰 스냅(책상 위 소품, 회의실), 지도·화면 캡처, 흐린 사진은 사진 카드로 쓰지 않는다. 제품 단독컷·무대/공연장 전경·연주 장면처럼 한눈에 읽히는 사진만 카드 한 장을 통째로 준다. 약한 사진뿐이면 좋은 한 장만 표지에 쓰고 나머지는 숫자·표 카드로.
 8. **소재 균형:** Clyne Media 고객사(RF Venue, Sensaphonics, Violet Audio 등)만 이어지면 한국 독자와 멀어진다. 같은 주에 Clyne 소규모 브랜드 기사는 최대 2개. 한국에서 알려진 브랜드(Roland, Yamaha, Korg, Fender, Shure, Audio-Technica, Focusrite, Neumann 등)나 국내 공연장·스튜디오 소식을 우선하고, 그 사진은 Prezly(Sennheiser·Neumann)·What Hi-Fi?/MusicRadar 브랜드 크레딧 사진·Clyne(Audio-Technica·Focusrite·Korg·Zoom)에서 먼저 찾는다.
 9. **GUIDE·THIS WEEK 사진:** 공연장 사진이 없으면 표지는 루페 대신 '큰 날짜' 타이포 표지로(루페 안에 글자가 겹쳐 깨지는 문제, KIT 090). 운영자 사진 모음(`assets/library/`)에 공연장 사진이 생기면 그것을 먼저 쓴다.
@@ -62,7 +73,7 @@ MUKIT MAGAZINE(@mukitmag) — "PRO AUDIO · MI · INSTRUMENTS / 귀와 손으로
 ### 2026-11-28 갱신: 보도사진 경로가 열렸다
 운영자가 허용 목록에 clynemedia.com, cdn.uc.assets.prezly.com, cdn.mos.cms.futurecdn.net, www.proavl-asia.com을 추가했다(접속 확인). **오늘부터 슬롯1·2는 보도사진 기사를 기본으로 다시 만든다.**
 - 매일 먼저 Clyne Media 첫 화면에서 최근 보도자료를 훑는다(curl로 HTML을 받아 링크·'Photo Files'를 읽는다). 사진은 보도자료 페이지의 고해상도 JPG 링크.
-- 보도사진 레이아웃 기준 예시: `pipeline/assets/example_press_kit076.html`(KIT 076 옴니프레서) — 표지에 사진 2장(과거/현재), 사진 카드 3장 이상, 사진 위 글자 금지, 사진마다 `PHOTO · 브랜드`.
+- 보도사진 레이아웃 기준: `pipeline/assets/example_b.html`.
 - 명기·역사 기사도 브랜드의 '회고' 보도자료(예: Eventide Flashback 시리즈)를 쓰면 사진을 확보할 수 있다.
 
 ### 사진 사다리 (위에서부터 찾는다. 기사마다 최소 1장, 슬롯1·2는 최소 2장)
@@ -111,7 +122,7 @@ MUKIT MAGAZINE(@mukitmag) — "PRO AUDIO · MI · INSTRUMENTS / 귀와 손으로
   - 서울 밖 지역 공연 1편 이상: 지역 예술의전당·문화예술회관·아트센터(고양아람누리, 광주예술의전당, 부산콘서트홀, 대구콘서트하우스, 통영국제음악당, 아트센터인천 등), 지역 페스티벌(자라섬 같은 계절 페스티벌)
   - 나머지는 오페라·국악·인디·재즈 등에서 장르를 겹치지 않게
 - **사실 확인:** 날짜·시간·장소·가격대·예매처를 공연장 공식 페이지나 공식 예매처(NOL티켓, 예스24, 티켓링크, 멜론티켓, 세종문화티켓 등)에서 확인한다. 확인 못 한 시간은 쓰지 않는다. 초대 전용 회차·매진 회차는 빼거나 '매진'으로 밝힌다.
-- **카드 6장:** 기준 예시 `pipeline/assets/example_thisweek.html`.
+- **카드 구성:** `pipeline/assets/example_b.html`의 카드 종류로 만든다(표지는 공연 포스터·기획사 사진, 없으면 .typo).
   - 01 표지: 7일 달력(공연 있는 날에 점), 가장 많이 겹친 날을 루페로 확대 + "뮤킷이 제안하는 이번 주 공연"
   - 02~04 PICK 01~03: 왜 가야 하는지 2~3문장 + 정보 표(DATE·VENUE·PROGRAM/CAST·PRICE). 4편이면 04에 PICK 03·04를 함께.
   - 05 알아 둘 숫자(어두운 카드): 이번 주 공연들 사이의 연결점이나 숫자 하나(예: 같은 날 라흐마니노프 3번과 2번)
@@ -249,7 +260,7 @@ MUKIT MAGAZINE(@mukitmag) — "PRO AUDIO · MI · INSTRUMENTS / 귀와 손으로
 - 표지는 사진이 있으면 사진이 주인공(위 60% 사진 + 아래 제목), 없을 때만 루페 표지.
 
 ## 카드 형식 (B-3 루페, 6장)
-- 기준 예시: `pipeline/assets/example_kit001.html` — CSS와 루페 스크립트(.lens / .plate / .tg)를 그대로 가져다 쓴다. 각 카드는 `class="card"`.
+- 기준 예시: `pipeline/assets/example_b.html`(디자인 B). 루페(.lens) 표지는 더 쓰지 않는다.
 - 6장 구성: 01 표지(루페 + 키커 + 제목) / 02 왜 지금 / 03 여기를 보세요 ① / 04 여기를 보세요 ② / 05 솔직한 숫자(어두운 카드, 한계·단점 하나) / 06 MUKIT NOTE(관점 + 사양 표 + SOURCE).
 - 상단: `MU`(먹) + `KIT`(오렌지) 워드마크와 `뮤킷`, 오른쪽 `KIT 0NN`. 하단: `GEAR / 분야` · `@MUKITMAG`.
 - 색: 바탕 #F2EFE8, 먹 #151515, 오렌지 #D9481F, 보조 회색 #8B877F. 글꼴: Noto Sans CJK KR, 숫자·라벨은 DejaVu Sans Mono.
