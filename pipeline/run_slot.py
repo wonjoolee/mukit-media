@@ -85,6 +85,51 @@ def permalink(mid):
     return call("GET", "/" + mid, {"fields": "permalink"}).get("permalink")
 
 
+def auto_tags(post):
+    """research/ig_accounts.csv(확인된 공식 계정)에서 캡션에 나온 브랜드·수입사·공연장을 찾아
+    사진 태그(최대 8), 캡션 멘션, 공동 게시 초대(최대 3: 국내 수입사·공연장 우선)를 붙인다.
+    운영자 지시 2026-12-14: "더 많은 계정을 태그 걸어주세요"."""
+    f = os.path.join(ROOT, "research", "ig_accounts.csv")
+    if not os.path.exists(f):
+        return post
+    import csv as _csv
+    text = (post.get("caption", "") + " " + post.get("title", "")).lower()
+    hits = []
+    for r in _csv.DictReader(open(f, encoding="utf-8")):
+        h = (r.get("계정") or "").strip()
+        if not h:
+            continue
+        names = [r["이름"]] + [a for a in (r.get("별칭") or "").split("|") if a]
+        pos = [text.find(n.lower()) for n in names if len(n) >= 2 and re.search(
+            r"(?<![a-z0-9])" + re.escape(n.lower()) + r"(?![a-z0-9])", text)]
+        pos = [p for p in pos if p >= 0]
+        if pos or ("@" + h.lower()) in text:
+            hits.append((min(pos) if pos else 0, r.get("종류", ""), h))
+    hits.sort()
+    seen, accts = set(), []
+    for _, kind, h in hits:
+        if h.lower() not in seen:
+            seen.add(h.lower()); accts.append((kind, h))
+    if not accts:
+        return post
+    have = {t.get("username", "").lower() for t in post.get("tags") or []}
+    spots = [(0.2, 0.8), (0.8, 0.8), (0.5, 0.6), (0.2, 0.3), (0.8, 0.3), (0.5, 0.9), (0.35, 0.5), (0.65, 0.5)]
+    tags = list(post.get("tags") or [])
+    for i, (_, h) in enumerate(accts[:8]):
+        if h.lower() not in have:
+            x, y = spots[len(tags) % len(spots)]
+            tags.append({"username": h, "x": x, "y": y})
+    post["tags"] = tags[:8]
+    miss = [h for _, h in accts if "@" + h.lower() not in post.get("caption", "").lower()]
+    if miss:
+        post["caption"] = post["caption"].rstrip() + "\n\n" + " ".join("@" + h for h in miss[:8])
+    if not post.get("collaborators"):
+        order = {"수입사": 0, "공연장": 1, "페스티벌": 1, "브랜드": 2}
+        post["collaborators"] = [h for k, h in sorted(accts, key=lambda a: order.get(a[0], 3))][:3]
+    print("auto tags:", [t["username"] for t in post["tags"]], "collab:", post["collaborators"])
+    return post
+
+
 def with_collab(params, post):
     """공동 게시(Collab) 초대 — post.json "collaborators": ["계정", …] (최대 3). 상대가 수락하면 그 계정 피드에도 함께 뜬다."""
     c = [x.lstrip("@") for x in (post.get("collaborators") or [])][:3]
@@ -369,7 +414,7 @@ def main():
         if not DRY and T and U:
             retry_missing()  # 예약 실행(SLOT 지정)이어도 빠진 릴스·스토리는 이때 다시 올린다
         return
-    post = json.load(open(os.path.join(d, "post.json"), encoding="utf-8"))
+    post = auto_tags(json.load(open(os.path.join(d, "post.json"), encoding="utf-8")))
     if DRY:
         if T and U:
             me = call("GET", "/" + U, {"fields": "username"})

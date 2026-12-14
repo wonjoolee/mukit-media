@@ -1,0 +1,39 @@
+name: MUKIT official accounts
+
+# 브랜드·수입사·공연장 공식 인스타그램 계정을 확인해 research/ig_accounts.csv에 적는다.
+# run_slot.py가 이 장부로 사진 태그·캡션 멘션·공동 게시 초대를 자동으로 붙인다.
+on:
+  schedule:
+    - cron: "20 17 * * 0"   # 매주 월요일 02:20 KST
+  workflow_dispatch:
+  push:
+    paths: [ "research/ig_seed.csv" ]   # 후보를 추가하면 바로 다시 확인
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mukit-handles
+  cancel-in-progress: false
+
+jobs:
+  handles:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: 공식 계정 확인
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: python pipeline/ig_handles.py
+      - name: Commit
+        run: |
+          git config user.name "MUKIT bot"
+          git config user.email "mukit-bot@users.noreply.github.com"
+          git add research/ig_accounts.csv
+          git diff --cached --quiet && exit 0
+          git commit -m "official accounts $(TZ=Asia/Seoul date +%F)"
+          for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push && exit 0; sleep $((i*7)); done
+          exit 1
