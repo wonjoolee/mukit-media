@@ -96,10 +96,10 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-11-26,slot2,reel,KIT 070 · GUIDE — Orchestre symphonique ,guide,number,,,12:57
 2026-11-26,slot3,carousel,KIT 069 · The XLR Connector,news,contrast,,,20:42
 2026-11-26,slot3,reel,KIT 069 · The XLR Connector,news,contrast,,,20:42
-2026-11-27,slot1,carousel,KIT 067 · Why 0 dBu Is 0.775 Volts,news,question,0,0,07:29
-2026-11-27,slot1,reel,KIT 067 · Why 0 dBu Is 0.775 Volts,news,question,0,0,07:29
-2026-11-27,slot2,carousel,KIT 071 · Equal-Loudness Contours,news,question,1,0,12:10
-2026-11-27,slot2,reel,KIT 071 · Equal-Loudness Contours,news,question,1,0,12:10
+2026-11-27,slot1,carousel,KIT 067 · Why 0 dBu Is 0.775 Volts,news,question,,,07:29
+2026-11-27,slot1,reel,KIT 067 · Why 0 dBu Is 0.775 Volts,news,question,,,07:29
+2026-11-27,slot2,carousel,KIT 071 · Equal-Loudness Contours,news,question,,,12:10
+2026-11-27,slot2,reel,KIT 071 · Equal-Loudness Contours,news,question,,,12:10
 2026-11-27,slot3,carousel,KIT 072 · Why 44.1 kHz,news,question,0,0,21:00
 2026-11-27,slot3,reel,KIT 072 · Why 44.1 kHz,news,question,0,0,21:00
 2026-11-28,slot1,carousel,KIT 073 · Why A = 440 Hz,news,number,0,0,07:29
@@ -138,7 +138,7 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-04,slot1,reel,뮤킷 뉴스 12월 4일 금요일 🎛️,news,statement,0,0,07:59
 2026-12-04,slot2,carousel,KIT 085 · ERNIE BALL MUSIC MAN DARKRAY I,,,0,0,12:09
 2026-12-04,slot2,reel,KIT 085 · ERNIE BALL MUSIC MAN DARKRAY I,,,0,0,12:09
-2026-12-04,slot3,carousel,"KIT 086 · RCF AT HASWELL GREEN'S, NEW YO",news,number,1,0,20:59
+2026-12-04,slot3,carousel,"KIT 086 · RCF AT HASWELL GREEN'S, NEW YO",news,number,2,0,20:59
 2026-12-04,slot3,reel,"KIT 086 · RCF AT HASWELL GREEN'S, NEW YO",news,number,0,0,20:59
 2026-12-05,slot1,carousel,뮤킷 뉴스 12월 5일 토요일 🎛️,news,statement,0,0,08:00
 2026-12-05,slot1,reel,뮤킷 뉴스 12월 5일 토요일 🎛️,news,statement,0,0,08:00
@@ -184,13 +184,17 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-11,slot3,reel,KIT 100 · FOCUSRITE ISA C8X,product,question,1,0,20:59
 2026-12-12,slot1,carousel,뮤킷 뉴스 12월 12일 토요일 🎛️,news,statement,0,0,07:59
 2026-12-12,slot1,reel,뮤킷 뉴스 12월 12일 토요일 🎛️,news,statement,0,0,07:59
-2026-12-12,slot2,carousel,KIT 101 · PAUL SIMON — A QUIET CELEBRATI,guide,number,0,0,12:10
+2026-12-12,slot2,carousel,KIT 101 · PAUL SIMON — A QUIET CELEBRATI,guide,number,1,0,12:10
 2026-12-12,slot2,reel,KIT 101 · PAUL SIMON — A QUIET CELEBRATI,guide,number,0,0,12:10
 2026-12-12,slot3,carousel,KIT 102 · DPA 6388 DIRECTIONAL HEADSET,product,number,0,0,20:59
 2026-12-12,slot3,reel,KIT 102 · DPA 6388 DIRECTIONAL HEADSET,product,number,0,0,20:59
-2026-12-13,slot1,carousel,뮤킷 뉴스 12월 13일 일요일 🎛️,news,statement,0,0,07:59
+2026-12-13,slot1,carousel,뮤킷 뉴스 12월 13일 일요일 🎛️,news,statement,1,0,07:59
 2026-12-13,slot1,reel,뮤킷 뉴스 12월 13일 일요일 🎛️,news,statement,0,0,07:59
-2026-12-13,slot2,carousel,KIT 103 · JUN TONE PICKUPS JH-6,product,contrast,0,0,12:09
+2026-12-13,slot2,carousel,KIT 103 · JUN TONE PICKUPS JH-6,product,contrast,1,0,12:09
 2026-12-13,slot2,reel,KIT 103 · JUN TONE PICKUPS JH-6,product,contrast,1,0,12:09
 2026-12-13,slot3,carousel,KIT 104 · MEYER SOUND TIGRA AT KRAVIS CE,news,contrast,0,0,20:59
 2026-12-13,slot3,reel,KIT 104 · MEYER SOUND TIGRA AT KRAVIS CE,news,contrast,0,0,20:59
+2026-12-14,slot1,carousel,뮤킷 뉴스 12월 14일 월요일 🎛️,news,statement,0,0,07:59
+2026-12-14,slot1,reel,뮤킷 뉴스 12월 14일 월요일 🎛️,news,statement,1,0,07:59
+2026-12-14,slot2,carousel,THIS WEEK · 12.15 – 12.21,thisweek,question,0,0,12:09
+2026-12-14,slot2,reel,THIS WEEK · 12.15 – 12.21,thisweek,question,0,0,12:09
