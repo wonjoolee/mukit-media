@@ -100,8 +100,8 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-11-27,slot1,reel,KIT 067 · Why 0 dBu Is 0.775 Volts,news,question,,,07:29
 2026-11-27,slot2,carousel,KIT 071 · Equal-Loudness Contours,news,question,,,12:10
 2026-11-27,slot2,reel,KIT 071 · Equal-Loudness Contours,news,question,,,12:10
-2026-11-27,slot3,carousel,KIT 072 · Why 44.1 kHz,news,question,0,0,21:00
-2026-11-27,slot3,reel,KIT 072 · Why 44.1 kHz,news,question,0,0,21:00
+2026-11-27,slot3,carousel,KIT 072 · Why 44.1 kHz,news,question,,,21:00
+2026-11-27,slot3,reel,KIT 072 · Why 44.1 kHz,news,question,,,21:00
 2026-11-28,slot1,carousel,KIT 073 · Why A = 440 Hz,news,number,0,0,07:29
 2026-11-28,slot1,reel,KIT 073 · Why A = 440 Hz,news,number,1,0,07:29
 2026-11-28,slot2,carousel,KIT 074 · The Unidyne III and Ernie Seel,news,contrast,0,0,12:10
@@ -198,3 +198,5 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-14,slot1,reel,뮤킷 뉴스 12월 14일 월요일 🎛️,news,statement,1,0,07:59
 2026-12-14,slot2,carousel,THIS WEEK · 12.15 – 12.21,thisweek,question,1,0,12:09
 2026-12-14,slot2,reel,THIS WEEK · 12.15 – 12.21,thisweek,question,0,0,12:09
+2026-12-14,slot3,carousel,KIT 106 · Electro-Voice EVOLVE 30 G2,product,number,0,0,20:59
+2026-12-14,slot3,reel,KIT 106 · Electro-Voice EVOLVE 30 G2,product,number,0,0,20:59
