@@ -44,7 +44,7 @@ jobs:
           if [ "$N" -lt 1 ]; then
             echo "go=0" >> $GITHUB_OUTPUT; echo "::error::실을 줄이 하나도 없다 — research/news_industry.csv 확인"; exit 0
           fi
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$N" -lt 7 ] && [ "$HM" -lt 0740 ]; then
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$HM" -lt 0700 ] || { [ "$N" -lt 7 ] && [ "$HM" -lt 0740 ]; }; }; then
             echo "go=0" >> $GITHUB_OUTPUT; echo "줄이 모자란다 — 제작 세션을 기다린다"
           else
             echo "go=1" >> $GITHUB_OUTPUT
