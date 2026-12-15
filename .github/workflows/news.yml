@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: mukit-news
@@ -63,3 +64,9 @@ jobs:
           git commit -m "news ${{ steps.g.outputs.d }}"
           for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep $((i*7)); done
           exit 1
+
+      - name: 정시 게시 릴레이 시작 (08:00 → 12:10 → 21:00)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/relay.yml/dispatches -f ref=main -f 'inputs[slot]=1' || true
