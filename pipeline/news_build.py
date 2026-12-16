@@ -74,7 +74,18 @@ def main(outdir, d0):
            + '\n\n'.join(body) + '\n\n'
            + ('출처: ' + ' · '.join(srcs[:9]) + '\n\n' if srcs else '')
            + '저장해 두시면 장비 고를 때 꺼내 보기 좋습니다.\n\n' + TAGS)
-    json.dump({'type': 'news', 'hook': 'statement', 'caption': cap, 'tags': []},
+    # 뮤킷 한 줄 — 나열 중에서 오늘 하나를 고르는 것이 편집부의 판단이다(지침서 3절).
+    # 뮤킷은 소리의 매거진이므로 소리가 나는 쪽(공간·무대·공연·녹음)을 장비보다 먼저 고른다.
+    SOUND = ('공연', '무대', '투어', '페스티벌', '공연장', '홀', '극장', '교회', '카페',
+             '리스닝', '클럽', '라이브', '녹음', '스튜디오', '음반', '앨범', '사운드트랙',
+             '공간', '음향', '콘서트', '연주', '아티스트')
+    _s = [l for l in body if any(w in l for w in SOUND)]
+    _pick = (_s or body or [''])[0]
+    _pick = re.sub(r'^[^가-힣A-Za-z0-9]+', '', _pick).split(' — ')[0].strip()
+    one_line = f'오늘 하나만 본다면 이 줄입니다. {_pick}' if _pick else None
+
+    json.dump({'type': 'news', 'hook': 'statement', 'caption': cap, 'tags': [],
+               'one_line': one_line},
               open(f'{outdir}/post.json', 'w'), ensure_ascii=False, indent=1)
     news_seen.record(d0, lines, news.SOURCES)
     print(f'MUKIT NEWS built {outdir} — {len(lines)}줄')
