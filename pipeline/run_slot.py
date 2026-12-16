@@ -444,6 +444,17 @@ def main():
             retry_missing()  # 예약 실행(SLOT 지정)이어도 빠진 릴스·스토리는 이때 다시 올린다
         return
     post = auto_tags(json.load(open(os.path.join(d, "post.json"), encoding="utf-8")))
+    # 지침서 6절 캡션 구조를 올리기 직전에 맞춘다 — 만드는 쪽이 빠뜨려도 여기서 들어간다.
+    # (2026-12-16: 12월 46건 중 「뮤킷 한 줄」 0건, 팔로우 유도 0건이었다)
+    try:
+        import caption as _cap
+        post["caption"] = _cap.finalize(
+            post["caption"],
+            one_line=post.get("one_line"),
+            weekday=datetime.datetime.now(KST).weekday(),
+        )
+    except Exception as _e:
+        print("::warning::캡션 구조 정리 실패:", _e)
     dup = posted_today(post)
     if dup and os.environ.get("FORCE_REPOST") != "1":
         print("::error::같은 글이 이미 계정에 있다 — 올리지 않는다:", dup)

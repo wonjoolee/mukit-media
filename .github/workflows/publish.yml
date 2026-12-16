@@ -46,6 +46,16 @@ jobs:
             git add queue
             git commit -m "story images $(TZ=Asia/Seoul date +%F-%H%M)" && git push && sleep 15
           fi
+      - name: 발행 전 점검 (지침서 10절) — 걸리면 이 슬롯은 올리지 않는다
+        env:
+          SLOT: ${{ github.event.inputs.slot }}
+        run: |
+          D="queue/$(TZ=Asia/Seoul date +%F)"
+          if [ -n "${SLOT:-}" ] && [ -d "$D/slot$SLOT" ]; then
+            python3 pipeline/post_check.py "$D/slot$SLOT"
+          else
+            python3 pipeline/post_check.py
+          fi
       - name: Publish queued post
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
