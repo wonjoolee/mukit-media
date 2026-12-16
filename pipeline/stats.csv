@@ -114,8 +114,8 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-11-29,slot2,reel,KIT 078 · GUIDE: The 2027 NAMM Show,guide,question,,,12:09
 2026-11-29,slot3,carousel,KIT 076 · EVENTIDE OMNIPRESSOR (1973 → 2,,,,,20:59
 2026-11-29,slot3,reel,KIT 076 · EVENTIDE OMNIPRESSOR (1973 → 2,,,,,20:59
-2026-11-30,slot1,carousel,뮤킷 뉴스 11월 30일 월요일 🎛️,news,statement,,,07:59
-2026-11-30,slot1,reel,뮤킷 뉴스 11월 30일 월요일 🎛️,news,statement,,,07:59
+2026-11-30,slot1,carousel,뮤킷 뉴스 11월 30일 월요일 🎛️,news,statement,0,0,07:59
+2026-11-30,slot1,reel,뮤킷 뉴스 11월 30일 월요일 🎛️,news,statement,0,0,07:59
 2026-11-30,slot2,carousel,THIS WEEK · 12.01 – 12.07,thisweek,number,0,0,12:10
 2026-11-30,slot2,reel,THIS WEEK · 12.01 – 12.07,thisweek,number,0,0,12:10
 2026-11-30,slot3,carousel,"KIT 080 · Auto-Tune, 1997",product,number,0,0,22:40
@@ -202,11 +202,13 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-14,slot3,reel,KIT 106 · Electro-Voice EVOLVE 30 G2,product,number,0,0,20:59
 2026-12-15,slot1,carousel,뮤킷 뉴스 12월 15일 화요일 🎛️,news,statement,0,0,07:59
 2026-12-15,slot1,reel,뮤킷 뉴스 12월 15일 화요일 🎛️,news,statement,1,0,07:59
-2026-12-15,slot2,carousel,"DiGiCo Q638, 아시아 첫 공개는 서울이었다",product,statement,3,0,19:51
-2026-12-15,slot2,reel,"DiGiCo Q638, 아시아 첫 공개는 서울이었다",product,statement,4,0,19:51
+2026-12-15,slot2,carousel,"DiGiCo Q638, 아시아 첫 공개는 서울이었다",product,statement,5,0,19:51
+2026-12-15,slot2,reel,"DiGiCo Q638, 아시아 첫 공개는 서울이었다",product,statement,8,0,19:51
 2026-12-15,slot3,carousel,"엘리베이터에서 정원까지, 같은 소리가 따라온다",news,statement,0,0,21:00
 2026-12-15,slot3,reel,"엘리베이터에서 정원까지, 같은 소리가 따라온다",news,statement,0,0,21:00
 2026-12-16,slot1,carousel,뮤킷 뉴스 12월 16일 수요일 🎛️,news,statement,0,0,08:00
 2026-12-16,slot1,reel,뮤킷 뉴스 12월 16일 수요일 🎛️,news,statement,0,0,08:00
-2026-12-16,slot2,carousel,"30년 된 파워드 믹서, 화면은 브라우저로 옮겼다",product,number,0,0,12:09
-2026-12-16,slot2,reel,"30년 된 파워드 믹서, 화면은 브라우저로 옮겼다",product,number,0,0,12:09
+2026-12-16,slot2,carousel,"30년 된 파워드 믹서, 화면은 브라우저로 옮겼다",product,number,,,12:09
+2026-12-16,slot2,reel,"30년 된 파워드 믹서, 화면은 브라우저로 옮겼다",product,number,,,12:09
+2026-12-16,slot3,carousel,"12월 24일까지 응모, 도쿄에서 무료로 본다",guide,number,0,0,20:59
+2026-12-16,slot3,reel,"12월 24일까지 응모, 도쿄에서 무료로 본다",guide,number,0,0,20:59
