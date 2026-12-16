@@ -14,11 +14,11 @@ KST = datetime.timezone(datetime.timedelta(hours=9))
 # 장비 글로 치는 표시 — 지침서 1절: 장비 뉴스는 전체 발행의 3분의 1 이하
 GEAR_HINT = re.compile(r'KIT\s*\d|장비|신제품|출시|스펙|믹서|마이크|스피커|앰프|인터페이스|헤드폰|플러그인')
 # 장비가 아닌 고정 코너
-NON_GEAR = re.compile(r'뮤킷 뉴스|공간의 소리|무대 체크|이번 주 공연|THIS WEEK')
+NON_GEAR = re.compile(r'뮤킷 뉴스|공간의 소리|무대 체크|이번 주 공연|소리의 기본|THIS WEEK')
 
 
 def is_gear(post):
-    if post.get('corner') in ('공간의 소리', '무대 체크', '이번 주 공연'):
+    if post.get('corner') in ('공간의 소리', '무대 체크', '이번 주 공연', '소리의 기본'):
         return False
     cap = post.get('caption') or ''
     head = cap.split('\n')[0]

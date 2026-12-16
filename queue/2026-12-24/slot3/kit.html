@@ -1,0 +1,76 @@
+<!doctype html><meta charset="utf-8"><style>
+@page{margin:0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#777}
+.card{position:relative;width:1080px;height:1350px;overflow:hidden;
+  background:#121311;color:#EFEDE6;
+  font-family:'Noto Serif CJK KR','NanumMyeongjo','Noto Serif CJK JP',serif}
+.sans{font-family:'Noto Sans CJK KR','Noto Sans CJK JP',sans-serif}
+.m{position:absolute;left:84px;right:84px}
+.rule{height:1px;background:#EFEDE6;opacity:.28}
+.mast{font-size:19px;letter-spacing:7px;font-weight:700}
+.mast i{font-style:normal;opacity:.45;letter-spacing:2px;margin-left:10px;font-size:15px}
+.folio{position:absolute;right:84px;font-size:16px;letter-spacing:3px;opacity:.5}
+.kicker{font-size:17px;letter-spacing:4px;color:#C8922F;font-weight:700}
+.h{font-size:72px;line-height:1.26;font-weight:600;letter-spacing:-1px}
+.h2{font-size:62px;line-height:1.28;font-weight:600;letter-spacing:-1px}
+.lede{font-size:25px;line-height:1.74;opacity:.84}
+.cap{font-size:15px;letter-spacing:1px;opacity:.5}
+.row{display:flex;justify-content:space-between;align-items:baseline;
+  padding:19px 0;border-bottom:1px solid rgba(239,237,230,.18);font-size:27px}
+.row b{font-weight:500}
+.row span{font-size:24px;font-variant-numeric:tabular-nums;opacity:.72;text-align:right;max-width:560px}
+.foot{position:absolute;left:84px;right:84px;bottom:64px;display:flex;
+  justify-content:space-between;font-size:15px;letter-spacing:2px;opacity:.45}
+</style>
+<body><div class="card" id="s1">
+  <div class="m sans mast" style="top:70px">MUKIT<i>뮤킷</i></div>
+  <div class="m rule" style="top:118px"></div>
+  <div class="m sans kicker" style="top:420px">소리의 기본 02</div>
+  <div class="m h" style="top:472px">거리가 2배면<br>6데시벨입니다</div>
+  <div class="m lede" style="top:850px">라인어레이만 다릅니다. 그런데 그것도 어느 지점까지만 다릅니다.</div>
+  <div class="foot sans"><span>소리의 기본 02</span><span>mukitmag</span></div>
+</div>
+
+<div class="card" id="s2">
+  <div class="m sans mast" style="top:70px">MUKIT<i>뮤킷</i></div>
+  <div class="folio sans" style="top:70px">02 / 05</div>
+  <div class="m rule" style="top:118px"></div>
+  <div class="m sans kicker" style="top:176px">거리가 2배가 될 때</div>
+  <div class="m h2" style="top:218px">점음원 6데시벨<br>선음원 3데시벨</div>
+  <div class="m" style="top:480px"><div class="row"><b>점음원 · 1m → 2m</b><span class="sans">-6데시벨</span></div><div class="row"><b>점음원 · 10m → 20m</b><span class="sans">-6데시벨</span></div><div class="row"><b>선음원 · 거리 2배</b><span class="sans">-3데시벨</span></div><div class="row"><b>라인어레이 · 전이 거리 뒤</b><span class="sans">다시 -6데시벨</span></div></div>
+  <div class="m rule" style="top:830px;opacity:.14"></div>
+  <div class="m lede" style="top:886px">점음원은 소리가 구면으로 퍼져 거리 제곱에 반비례합니다. 선음원은 원통으로 퍼져 거리에 반비례합니다. 라인어레이가 팔리는 이유가 이 3데시벨입니다.</div>
+  <div class="foot sans"><span>소리의 기본 02</span><span>자유음장 기준</span></div>
+</div>
+
+<div class="card" id="s3">
+  <div class="m sans mast" style="top:70px">MUKIT<i>뮤킷</i></div>
+  <div class="folio sans" style="top:70px">03 / 05</div>
+  <div class="m rule" style="top:118px"></div>
+  <div class="m sans kicker" style="top:176px">그런데 어디까지</div>
+  <div class="m h2" style="top:218px">길이와 주파수가<br>정해 줍니다</div>
+  <div class="m lede" style="top:480px;font-size:25px">라인어레이가 3데시벨로 떨어지는 구간을 근거리장이라고 합니다. 그 끝은 <b>D = A² ÷ 파장</b>으로 구합니다. A는 어레이의 가장 긴 치수입니다.<br><br>길이 2미터 어레이라면 500Hz에서 5.8미터, 1kHz에서 11.6미터, 2kHz에서 23.3미터까지입니다. 그 뒤로는 평범한 점음원처럼 6데시벨씩 떨어집니다.</div>
+  <div class="foot sans"><span>소리의 기본 02</span><span>Q-SYS 백서 · AES 논문</span></div>
+</div>
+
+<div class="card" id="s4">
+  <div class="m sans mast" style="top:70px">MUKIT<i>뮤킷</i></div>
+  <div class="folio sans" style="top:70px">04 / 05</div>
+  <div class="m rule" style="top:118px"></div>
+  <div class="m sans kicker" style="top:176px">현장에서 뜻하는 것</div>
+  <div class="m h2" style="top:218px">짧은 어레이는<br>금방 점음원이<br>됩니다</div>
+  <div class="m lede" style="top:520px;font-size:25px">길이 1미터짜리 어레이는 1kHz에서 근거리장이 3미터도 안 됩니다. 객석 대부분이 이미 원거리장입니다.<br><br>뒤쪽이 작게 들린다고 어레이를 더 밀어도 앞자리만 커집니다. 어레이를 길게 하거나, 보조 스피커를 뒤에 두고 늦추는 쪽이 맞습니다.</div>
+  <div class="foot sans"><span>소리의 기본 02</span><span>소리의 기본 01 참고</span></div>
+</div>
+
+<div class="card" id="s5">
+  <div class="m sans mast" style="top:70px">MUKIT<i>뮤킷</i></div>
+  <div class="folio sans" style="top:70px">05 / 05</div>
+  <div class="m rule" style="top:118px"></div>
+  <div class="m sans kicker" style="top:470px">뮤킷 한 줄</div>
+  <div class="m h" style="top:522px;font-size:56px">라인어레이가<br>거리를 이기는 건<br>어느 지점까지입니다.</div>
+  <div class="m lede" style="top:980px;font-size:23px;opacity:.72">어레이 길이를 재고 제곱한 뒤 파장으로 나눠 보십시오. 그 거리까지가 3데시벨 구간입니다.</div>
+  <div class="foot sans"><span>MUKIT</span><span>mukitmag</span></div>
+</div>
+</body>
