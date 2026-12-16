@@ -342,6 +342,35 @@ def live_post(post, minutes=20):
     return None
 
 
+def posted_today(post, days=1):
+    """인스타그램에 직접 물어본다 — 같은 첫 줄이 이미 올라가 있으면 다시 올리지 않는다.
+
+    2026-12-15 뮤킷 중복 발행: 글은 올라갔는데 posted.json 커밋이 rebase 충돌로
+    실패해 다음 실행이 같은 글을 또 올렸다. 저장소 상태와 무관하게 막으려면
+    계정 자체에 물어보는 수밖에 없다(지침서 8절).
+    """
+    if not (T and U):
+        return None
+    first = (post.get("caption") or "").split("\n")[0].strip()
+    if len(first) < 8:
+        return None
+    r = call("GET", f"/{U}/media", {"fields": "id,timestamp,caption,permalink", "limit": 25})
+    if r.get("error"):
+        print("중복 확인 실패(계정 조회):", str(r["error"])[:120])
+        return None
+    cut = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=days)
+    for m in r.get("data", []):
+        try:
+            ts = datetime.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
+        except Exception:
+            continue
+        if ts < cut:
+            continue
+        if (m.get("caption") or "").split("\n")[0].strip() == first:
+            return m.get("permalink") or m.get("id")
+    return None
+
+
 def use_reserve(rel, d):
     """queue/_reserve/ 에서 가장 오래된 완성본을 오늘 슬롯으로 옮기고 푸시한다(이미지 주소가 GitHub에 있어야 하므로)."""
     import shutil, subprocess
@@ -415,6 +444,13 @@ def main():
             retry_missing()  # 예약 실행(SLOT 지정)이어도 빠진 릴스·스토리는 이때 다시 올린다
         return
     post = auto_tags(json.load(open(os.path.join(d, "post.json"), encoding="utf-8")))
+    dup = posted_today(post)
+    if dup and os.environ.get("FORCE_REPOST") != "1":
+        print("::error::같은 글이 이미 계정에 있다 — 올리지 않는다:", dup)
+        json.dump({"slot": slot, "skipped": "duplicate", "existing": dup,
+                   "checked_at": datetime.datetime.now(KST).isoformat()},
+                  open(os.path.join(d, "posted.json"), "w"), ensure_ascii=False, indent=1)
+        return
     if DRY:
         if T and U:
             me = call("GET", "/" + U, {"fields": "username"})

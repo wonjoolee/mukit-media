@@ -30,10 +30,4 @@ jobs:
         run: python pipeline/ig_handles.py
       - name: Commit
         run: |
-          git config user.name "MUKIT bot"
-          git config user.email "mukit-bot@users.noreply.github.com"
-          git add research/ig_accounts.csv
-          git diff --cached --quiet && exit 0
-          git commit -m "official accounts $(TZ=Asia/Seoul date +%F)"
-          for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push && exit 0; sleep $((i*7)); done
-          exit 1
+          bash pipeline/gitpush.sh "official accounts $(TZ=Asia/Seoul date +%F)" research/ig_accounts.csv

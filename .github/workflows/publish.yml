@@ -15,6 +15,10 @@ on:
         description: "1이면 게시하지 않고 확인만"
         required: false
         default: "0"
+      force_repost:
+        description: '중복 검사를 건너뛰고 다시 올린다 (잘못 나간 글 교체용)'
+        required: false
+        default: '0'
 
 permissions:
   contents: write
@@ -49,6 +53,7 @@ jobs:
           SLOT: ${{ github.event.inputs.slot }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
           STORY_ONLY: ${{ github.event.inputs.story_only }}
+          FORCE_REPOST: ${{ github.event.inputs.force_repost }}
         run: python pipeline/run_slot.py
       - name: Update reaction stats
         if: always()
@@ -59,7 +64,8 @@ jobs:
         run: python pipeline/stats.py
       - name: Save posted record
         run: |
-          git config user.name "MUKIT bot"
-          git config user.email "mukit-bot@users.noreply.github.com"
-          git add queue pipeline/stats.csv || true
-          git diff --cached --quiet || (git commit -m "posted $(TZ=Asia/Seoul date +%F-%H%M)" && git pull --rebase && git push)
+          # 2026-12-16: 여기서 git pull --rebase 가 충돌하면 그대로 실패했다.
+          # 글은 인스타에 이미 올라간 뒤였고 posted.json 이 커밋되지 않아
+          # 다음 실행이 같은 글을 또 올렸다 — 12/15 중복 발행의 원인이다.
+          # 산킷에서 검증한 gitpush.sh 로 바꾼다(충돌 시 우리 기록을 남긴다).
+          bash pipeline/gitpush.sh "posted $(TZ=Asia/Seoul date +%F-%H%M)" queue pipeline/stats.csv research/published.json
