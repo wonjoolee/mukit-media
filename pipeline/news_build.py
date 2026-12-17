@@ -38,29 +38,44 @@ def main(outdir, d0):
     json.dump({'date': d0.isoformat(), 'lines': lines},
               open('data/latest/news_lines.json', 'w'), ensure_ascii=False, indent=1)
 
-    news_card.main(outdir, d0)
-    shot(f'{outdir}/kit.html', f'{outdir}/01.jpg', 1200, 1500)
-    # 사진 소식(운영자 지시 2026-12-07 "여전히 사진이 부족해요"): 표지는 사진, 목록은 둘째 장
-    ph = [(i, l) + news.PHOTOS[l] for i, l in enumerate(lines, 1) if l in news.PHOTOS][:4]
-    if ph:
-        os.rename(f'{outdir}/01.jpg', f'{outdir}/02.jpg')
+    # 2026-12-17 운영자 지시: 제로그램 손 편지처럼 손 글씨 뉴스 (pipeline/assets/hand_dates.txt 의 날짜)
+    # 손 편지 뒤에 사진 소식 카드를 그대로 붙인다 — 뮤킷은 사진이 꼭 들어가야 한다(2026-12-03).
+    import handwritten
+    hand = handwritten.enabled(d0)
+    if hand:
+        ph = [(i, l) + news.PHOTOS[l] for i, l in enumerate(lines, 1) if l in news.PHOTOS][:4]
+        pj = []
         for k, (i, l, img, cr) in enumerate(ph):
-            h = news_card.photo_card(outdir, d0, img, l, cr, i, len(lines), cover=(k == 0))
-            shot(h, f'{outdir}/{1 if k == 0 else k + 2:02d}.jpg', 1200, 1500)
+            h = news_card.photo_card(outdir, d0, img, l, cr, i, len(lines), cover=False)
+            shot(h, f'{outdir}/_ph{k}.jpg', 1200, 1500)
             os.remove(h)
-        print(f'사진 카드 {len(ph)}장 (표지: {strip(ph[0][1])[:40]})')
-    else:
-        print('사진 소식 없음 — 목록 카드 한 장으로 나간다(사진 열을 채울 것)')
-    try:
-        news_card.main(outdir, d0, story=True)
-        shot(f'{outdir}/story.html', f'{outdir}/story.jpg', 1200, 2050)
-        os.remove(f'{outdir}/story.html')
-    except Exception as e:
-        print('스토리 생성 실패 — 릴스가 스토리로 올라간다:', e)
-    try:
-        news_reel.main(outdir, d0)
-    except Exception as e:
-        print('릴스 생성 실패 — 카드만 올린다:', e)
+            pj.append(f'{outdir}/_ph{k}.jpg')
+        news_card.main(outdir, d0)   # post_check 용 kit.html 자리
+        handwritten.render(outdir, d0, lines, 'mukit', photo_jpgs=pj)
+    if not hand:
+        news_card.main(outdir, d0)
+        shot(f'{outdir}/kit.html', f'{outdir}/01.jpg', 1200, 1500)
+        # 사진 소식(운영자 지시 2026-12-07 "여전히 사진이 부족해요"): 표지는 사진, 목록은 둘째 장
+        ph = [(i, l) + news.PHOTOS[l] for i, l in enumerate(lines, 1) if l in news.PHOTOS][:4]
+        if ph:
+            os.rename(f'{outdir}/01.jpg', f'{outdir}/02.jpg')
+            for k, (i, l, img, cr) in enumerate(ph):
+                h = news_card.photo_card(outdir, d0, img, l, cr, i, len(lines), cover=(k == 0))
+                shot(h, f'{outdir}/{1 if k == 0 else k + 2:02d}.jpg', 1200, 1500)
+                os.remove(h)
+            print(f'사진 카드 {len(ph)}장 (표지: {strip(ph[0][1])[:40]})')
+        else:
+            print('사진 소식 없음 — 목록 카드 한 장으로 나간다(사진 열을 채울 것)')
+        try:
+            news_card.main(outdir, d0, story=True)
+            shot(f'{outdir}/story.html', f'{outdir}/story.jpg', 1200, 2050)
+            os.remove(f'{outdir}/story.html')
+        except Exception as e:
+            print('스토리 생성 실패 — 릴스가 스토리로 올라간다:', e)
+        try:
+            news_reel.main(outdir, d0)
+        except Exception as e:
+            print('릴스 생성 실패 — 카드만 올린다:', e)
 
     body = [strip(l) for l in lines]
     srcs = []
