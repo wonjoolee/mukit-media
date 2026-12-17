@@ -117,8 +117,8 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-11-30,slot1,carousel,뮤킷 뉴스 11월 30일 월요일 🎛️,news,statement,,,07:59
 2026-11-30,slot1,reel,뮤킷 뉴스 11월 30일 월요일 🎛️,news,statement,,,07:59
 2026-11-30,slot2,carousel,THIS WEEK · 12.01 – 12.07,thisweek,number,,,12:10
-2026-11-30,slot2,reel,THIS WEEK · 12.01 – 12.07,thisweek,number,,,12:10
-2026-11-30,slot3,carousel,"KIT 080 · Auto-Tune, 1997",product,number,,,22:40
+2026-11-30,slot2,reel,THIS WEEK · 12.01 – 12.07,thisweek,number,0,0,12:10
+2026-11-30,slot3,carousel,"KIT 080 · Auto-Tune, 1997",product,number,0,0,22:40
 2026-11-30,slot3,reel,"KIT 080 · Auto-Tune, 1997",product,number,0,0,22:40
 2026-12-01,slot1,carousel,뮤킷 뉴스 12월 1일 화요일 🎛️,news,statement,1,0,21:00
 2026-12-01,slot1,reel,뮤킷 뉴스 12월 1일 화요일 🎛️,news,statement,0,0,21:00
@@ -168,7 +168,7 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-09,slot1,reel,뮤킷 뉴스 12월 9일 수요일 🎛️,news,statement,1,0,07:59
 2026-12-09,slot2,carousel,KIT 095 · GIBSON DAVE MUSTAINE LES PAUL ,product,question,0,0,12:09
 2026-12-09,slot2,reel,KIT 095 · GIBSON DAVE MUSTAINE LES PAUL ,product,question,2,0,12:09
-2026-12-09,slot3,carousel,KIT 096 · GUIDE — SUMI JO & WIENER JOHAN,guide,question,0,0,20:59
+2026-12-09,slot3,carousel,KIT 096 · GUIDE — SUMI JO & WIENER JOHAN,guide,question,,,20:59
 2026-12-09,slot3,reel,KIT 096 · GUIDE — SUMI JO & WIENER JOHAN,guide,question,0,0,20:59
 2026-12-10,slot1,carousel,뮤킷 뉴스 12월 10일 목요일 🎛️,news,statement,0,0,07:59
 2026-12-10,slot1,reel,뮤킷 뉴스 12월 10일 목요일 🎛️,news,statement,0,0,07:59
@@ -210,8 +210,10 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-16,slot1,reel,뮤킷 뉴스 12월 16일 수요일 🎛️,news,statement,0,0,08:00
 2026-12-16,slot2,carousel,"30년 된 파워드 믹서, 화면은 브라우저로 옮겼다",product,number,,,12:09
 2026-12-16,slot2,reel,"30년 된 파워드 믹서, 화면은 브라우저로 옮겼다",product,number,,,12:09
-2026-12-16,slot3,carousel,"12월 24일까지 응모, 도쿄에서 무료로 본다",guide,number,0,0,20:59
+2026-12-16,slot3,carousel,"12월 24일까지 응모, 도쿄에서 무료로 본다",guide,number,,,20:59
 2026-12-16,slot3,reel,"12월 24일까지 응모, 도쿄에서 무료로 본다",guide,number,0,0,20:59
-2026-12-17,slot1,carousel,뮤킷 뉴스 12월 17일 목요일 🎛️,news,statement,1,0,09:59
+2026-12-17,slot1,carousel,뮤킷 뉴스 12월 17일 목요일 🎛️,news,statement,2,0,09:59
 2026-12-17,slot1,reel,뮤킷 뉴스 12월 17일 목요일 🎛️,news,statement,0,0,09:59
 2026-12-17,slot2,carousel,좋은 소리를 만든 건 스피커가 아니라 벽이었습니다 (공간의 소리),space,statement,0,0,12:09
+2026-12-17,slot3,carousel,1미터는 3밀리초입니다 (소리의 기본 01),basics,statement,0,0,20:59
+2026-12-17,slot6,carousel,뮤킷 인스타그램 담당자의 편지 ✉️,news,statement,0,0,19:28
