@@ -117,9 +117,9 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-11-30,slot1,carousel,뮤킷 뉴스 11월 30일 월요일 🎛️,news,statement,,,07:59
 2026-11-30,slot1,reel,뮤킷 뉴스 11월 30일 월요일 🎛️,news,statement,,,07:59
 2026-11-30,slot2,carousel,THIS WEEK · 12.01 – 12.07,thisweek,number,,,12:10
-2026-11-30,slot2,reel,THIS WEEK · 12.01 – 12.07,thisweek,number,0,0,12:10
-2026-11-30,slot3,carousel,"KIT 080 · Auto-Tune, 1997",product,number,0,0,22:40
-2026-11-30,slot3,reel,"KIT 080 · Auto-Tune, 1997",product,number,0,0,22:40
+2026-11-30,slot2,reel,THIS WEEK · 12.01 – 12.07,thisweek,number,,,12:10
+2026-11-30,slot3,carousel,"KIT 080 · Auto-Tune, 1997",product,number,,,22:40
+2026-11-30,slot3,reel,"KIT 080 · Auto-Tune, 1997",product,number,,,22:40
 2026-12-01,slot1,carousel,뮤킷 뉴스 12월 1일 화요일 🎛️,news,statement,1,0,21:00
 2026-12-01,slot1,reel,뮤킷 뉴스 12월 1일 화요일 🎛️,news,statement,0,0,21:00
 2026-12-02,slot1,carousel,뮤킷 뉴스 12월 2일 수요일 🎛️,news,statement,0,0,07:59
@@ -180,7 +180,7 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-11,slot1,reel,뮤킷 뉴스 12월 11일 금요일 🎛️,news,statement,0,0,07:59
 2026-12-11,slot2,carousel,"KIT 099 · STRONGBOX THEATER, EAST ROCKAW",space,statement,0,0,12:09
 2026-12-11,slot2,reel,"KIT 099 · STRONGBOX THEATER, EAST ROCKAW",space,statement,0,0,12:09
-2026-12-11,slot3,carousel,KIT 100 · FOCUSRITE ISA C8X,product,question,0,0,20:59
+2026-12-11,slot3,carousel,KIT 100 · FOCUSRITE ISA C8X,product,question,1,0,20:59
 2026-12-11,slot3,reel,KIT 100 · FOCUSRITE ISA C8X,product,question,1,0,20:59
 2026-12-12,slot1,carousel,뮤킷 뉴스 12월 12일 토요일 🎛️,news,statement,0,0,07:59
 2026-12-12,slot1,reel,뮤킷 뉴스 12월 12일 토요일 🎛️,news,statement,0,0,07:59
@@ -215,5 +215,8 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-17,slot1,carousel,뮤킷 뉴스 12월 17일 목요일 🎛️,news,statement,2,0,09:59
 2026-12-17,slot1,reel,뮤킷 뉴스 12월 17일 목요일 🎛️,news,statement,0,0,09:59
 2026-12-17,slot2,carousel,좋은 소리를 만든 건 스피커가 아니라 벽이었습니다 (공간의 소리),space,statement,0,0,12:09
-2026-12-17,slot3,carousel,1미터는 3밀리초입니다 (소리의 기본 01),basics,statement,0,0,20:59
+2026-12-17,slot3,carousel,1미터는 3밀리초입니다 (소리의 기본 01),basics,statement,1,0,20:59
 2026-12-17,slot6,carousel,뮤킷 인스타그램 담당자의 편지 ✉️,news,statement,0,0,19:28
+2026-12-18,slot1,carousel,뮤킷 뉴스 12월 18일 금요일 🎛️,news,statement,0,0,08:00
+2026-12-18,slot1,reel,뮤킷 뉴스 12월 18일 금요일 🎛️,news,statement,0,0,08:00
+2026-12-18,slot2,carousel,500석 강당에 라인어레이를 걸지 않았다 (공간의 소리),space,statement,0,0,12:09
