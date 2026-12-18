@@ -179,3 +179,4 @@
 2026-12-19 | 2 | - | 저음은 객석으로, 무대는 조용하게 (무대 체크 · Meyer Sound 엔드파이어 36대 Telangana Summit 폐막 / HK Audio 카디오이드 3×4 KAMU 2026 Ipoh) — 사진 대체: Pro AVL Asia 사진 350px·크레딧 없음 → 뮤킷 개념도 표지 | proavl-asia.com/details/81609, e-techasia.com/2026/12/16/hk-audio-cosmo-enthrals-kamu-2026-in-ipoh
 2026-12-19 | 3 | - | 68년 된 재즈 클럽, 내년 여름이 비었다 (공간의 소리 · Jazzkeller Krefeld 폐업 위기) — 사진 2장(Alice Wiegand, CC BY-SA 4.0, Wikimedia Commons) | amazona.de/community/jazzkeller-krefeld-droht-nach-68-jahren-die-schliessung
 2026-12-19 | - | - | 어제(12/18) 3개 중 3개 게시. 장비 비중 최근 30일 62%라 본 기사 둘 다 비장비 코너로. GUIDE 예정일이었으나 시간·접속(nol·예매처 403) 문제로 미룸 → 다음 기회에 이번 주 공연으로. Commons API 429 | -
+2026-12-19 | 1 | NEWS | 뮤킷 뉴스 — 새 줄 11개(해외 10·국내 1, 사진 3줄: Proel via AMAZONA, ETC·Wharfedale Pro via Pro AVL Asia) research/news_industry.csv, 미리보기 9줄 확인, news.yml 수동 실행. Meyer·HK Audio·Jazzkeller는 본 기사로 써서 뉴스 줄에서 뺌 | amazona.de·proavl-asia.com·e-techasia.com·production-partner.de·newspim.com
