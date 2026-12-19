@@ -1,0 +1,10 @@
+{
+ "type": "system",
+ "corner": "시스템 노트",
+ "hook": "number",
+ "caption": "호텔 29개 구역, 방송은 한 곳에서 (시스템 노트)\n인도 노이다의 Jaypee Boomerung Complex가 방송과 배경음악 29개 구역을 하나의 네트워크 오디오 시스템으로 묶고, 화재 경보와 연결했습니다.\n\nJaypee Hotels Limited 계열인 이 단지는 지하 주차장과 게임 구역, 연회장·티 라운지·스파, 체육관·식당·도서관, 회의실이 다섯 개 층에 모여 있고 여섯째 층을 짓고 있습니다. 요구는 분명했습니다. 안내 방송은 단지 전체에, 음악은 구역마다 따로, 그리고 화재 경보와 연동할 것.\n\n뉴델리의 CanvaLabs Solutions가 AUDAC 인도 유통사 AV Essentials와 함께 설계·설치했습니다. 중심은 AUDAC Atellio 계열입니다. LUNA-F 매트릭스 프로세서가 Dante로 받은 소리를 29개 구역으로 나누고, PMQ480 4채널 앰프 8대가 70/100V 라인을 맡습니다. 방송은 NPM200 페이징 콘솔에서 한 구역, 여러 구역, 단지 전체로 보낼 수 있습니다.\n\n눈여겨볼 점은 조작을 나눈 방식입니다. 볼륨 조절기 11개, 벽 조작 패널 6개, 입력 패널 6개를 두어 직원이 IT팀을 부르지 않고 자기 구역 음악을 맞춥니다. IT팀·프런트·임원은 AUDAC Touch 앱으로 어디서나 상태를 보고 조작합니다. 스피커는 천장형 274개(CENA706 195개, CIRA724 79개)와 실외형 WX502MK2 46개입니다.\n\n뮤킷 한 줄: 구역을 나누는 설계는 누가 손잡이를 쥘지 정하는 일이다.\n\n호텔·복합 공간 방송을 설계한다면 저장해 두세요. 다음 시스템 노트에서 또 하나의 구성을 봅니다.\n\n출처: Systems Integration Asia 2026년 12월 16일 「Boomerung Complex Sounds with Audac Audio Solution」 https://www.systemsintegrationasia.com/boomerung-complex-sounds-with-audac-audio-solution/ (수량은 발표 기준).\n도면: MUKIT 구성 개념도. 기사 사진은 크레딧 표기가 없어 쓰지 않았습니다.\n\n#시스템노트 #AV설계 #시스템통합 #배경음악 #방송설비",
+ "one_line": "구역을 나누는 설계는 누가 손잡이를 쥘지 정하는 일이다",
+ "reel_caption": "구역을 나누는 설계는 누가 손잡이를 쥘지 정하는 일 — 인도 Jaypee Boomerung Complex, 29개 구역 방송·음악을 한 시스템으로. #시스템노트 #AV설계 #시스템통합",
+ "tags": [],
+ "note": "사진 대체: SIA 기사 사진 크레딧 없음 → 뮤킷 구성 개념도 표지."
+}
