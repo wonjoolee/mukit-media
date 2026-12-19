@@ -121,10 +121,10 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-11-30,slot3,carousel,"KIT 080 · Auto-Tune, 1997",product,number,,,22:40
 2026-11-30,slot3,reel,"KIT 080 · Auto-Tune, 1997",product,number,,,22:40
 2026-12-01,slot1,carousel,뮤킷 뉴스 12월 1일 화요일 🎛️,news,statement,,,21:00
-2026-12-01,slot1,reel,뮤킷 뉴스 12월 1일 화요일 🎛️,news,statement,0,0,21:00
-2026-12-02,slot1,carousel,뮤킷 뉴스 12월 2일 수요일 🎛️,news,statement,0,0,07:59
-2026-12-02,slot1,reel,뮤킷 뉴스 12월 2일 수요일 🎛️,news,statement,0,0,07:59
-2026-12-02,slot2,carousel,"KIT 081 · Wallace Sabine, 1895",product,number,0,0,12:09
+2026-12-01,slot1,reel,뮤킷 뉴스 12월 1일 화요일 🎛️,news,statement,,,21:00
+2026-12-02,slot1,carousel,뮤킷 뉴스 12월 2일 수요일 🎛️,news,statement,,,07:59
+2026-12-02,slot1,reel,뮤킷 뉴스 12월 2일 수요일 🎛️,news,statement,,,07:59
+2026-12-02,slot2,carousel,"KIT 081 · Wallace Sabine, 1895",product,number,,,12:09
 2026-12-02,slot2,reel,"KIT 081 · Wallace Sabine, 1895",product,number,1,0,12:09
 2026-12-02,slot3,carousel,"KIT 082 · Theremin, 1920",product,number,1,0,21:00
 2026-12-02,slot3,reel,"KIT 082 · Theremin, 1920",product,number,0,0,21:00
@@ -221,3 +221,7 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-18,slot1,reel,뮤킷 뉴스 12월 18일 금요일 🎛️,news,statement,0,0,08:00
 2026-12-18,slot2,carousel,500석 강당에 라인어레이를 걸지 않았다 (공간의 소리),space,statement,2,0,12:09
 2026-12-18,slot3,carousel,보컬을 키우지 않고 보컬만 남기는 슬라이더 (무대 체크),live,statement,0,0,21:00
+2026-12-19,slot1,carousel,뮤킷 뉴스 12월 19일 토요일 🎛️,news,statement,0,0,08:00
+2026-12-19,slot1,reel,뮤킷 뉴스 12월 19일 토요일 🎛️,news,statement,0,0,08:00
+2026-12-19,slot2,carousel,"저음은 객석으로, 무대는 조용하게 (무대 체크)",live,statement,0,0,12:09
+2026-12-19,slot2,reel,"저음은 객석으로, 무대는 조용하게 (무대 체크)",live,statement,0,0,12:09
