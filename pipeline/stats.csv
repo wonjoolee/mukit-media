@@ -125,8 +125,8 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-02,slot1,carousel,뮤킷 뉴스 12월 2일 수요일 🎛️,news,statement,,,07:59
 2026-12-02,slot1,reel,뮤킷 뉴스 12월 2일 수요일 🎛️,news,statement,,,07:59
 2026-12-02,slot2,carousel,"KIT 081 · Wallace Sabine, 1895",product,number,,,12:09
-2026-12-02,slot2,reel,"KIT 081 · Wallace Sabine, 1895",product,number,1,0,12:09
-2026-12-02,slot3,carousel,"KIT 082 · Theremin, 1920",product,number,1,0,21:00
+2026-12-02,slot2,reel,"KIT 081 · Wallace Sabine, 1895",product,number,,,12:09
+2026-12-02,slot3,carousel,"KIT 082 · Theremin, 1920",product,number,,,21:00
 2026-12-02,slot3,reel,"KIT 082 · Theremin, 1920",product,number,0,0,21:00
 2026-12-03,slot1,carousel,뮤킷 뉴스 12월 3일 목요일 🎛️,news,statement,0,0,08:00
 2026-12-03,slot1,reel,뮤킷 뉴스 12월 3일 목요일 🎛️,news,statement,0,0,08:00
@@ -225,3 +225,5 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-19,slot1,reel,뮤킷 뉴스 12월 19일 토요일 🎛️,news,statement,0,0,08:00
 2026-12-19,slot2,carousel,"저음은 객석으로, 무대는 조용하게 (무대 체크)",live,statement,0,0,12:09
 2026-12-19,slot2,reel,"저음은 객석으로, 무대는 조용하게 (무대 체크)",live,statement,0,0,12:09
+2026-12-19,slot3,carousel,"68년 된 재즈 클럽, 내년 여름이 비었다 (공간의 소리)",space,statement,0,0,20:59
+2026-12-19,slot3,reel,"68년 된 재즈 클럽, 내년 여름이 비었다 (공간의 소리)",space,statement,0,0,20:59
