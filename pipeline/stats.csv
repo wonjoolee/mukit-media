@@ -127,11 +127,11 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-02,slot2,carousel,"KIT 081 · Wallace Sabine, 1895",product,number,,,12:09
 2026-12-02,slot2,reel,"KIT 081 · Wallace Sabine, 1895",product,number,,,12:09
 2026-12-02,slot3,carousel,"KIT 082 · Theremin, 1920",product,number,,,21:00
-2026-12-02,slot3,reel,"KIT 082 · Theremin, 1920",product,number,0,0,21:00
-2026-12-03,slot1,carousel,뮤킷 뉴스 12월 3일 목요일 🎛️,news,statement,0,0,08:00
-2026-12-03,slot1,reel,뮤킷 뉴스 12월 3일 목요일 🎛️,news,statement,0,0,08:00
-2026-12-03,slot2,carousel,"KIT 083 · SUPERBOOTH27, Berlin",guide,question,0,0,12:09
-2026-12-03,slot2,reel,"KIT 083 · SUPERBOOTH27, Berlin",guide,question,0,0,12:09
+2026-12-02,slot3,reel,"KIT 082 · Theremin, 1920",product,number,,,21:00
+2026-12-03,slot1,carousel,뮤킷 뉴스 12월 3일 목요일 🎛️,news,statement,,,08:00
+2026-12-03,slot1,reel,뮤킷 뉴스 12월 3일 목요일 🎛️,news,statement,,,08:00
+2026-12-03,slot2,carousel,"KIT 083 · SUPERBOOTH27, Berlin",guide,question,,,12:09
+2026-12-03,slot2,reel,"KIT 083 · SUPERBOOTH27, Berlin",guide,question,,,12:09
 2026-12-03,slot3,carousel,KIT 084 · Alan Blumlein & the Stereo Pat,product,question,0,0,21:00
 2026-12-03,slot3,reel,KIT 084 · Alan Blumlein & the Stereo Pat,product,question,0,0,21:00
 2026-12-04,slot1,carousel,뮤킷 뉴스 12월 4일 금요일 🎛️,news,statement,0,0,07:59
@@ -225,5 +225,9 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-19,slot1,reel,뮤킷 뉴스 12월 19일 토요일 🎛️,news,statement,0,0,08:00
 2026-12-19,slot2,carousel,"저음은 객석으로, 무대는 조용하게 (무대 체크)",live,statement,0,0,12:09
 2026-12-19,slot2,reel,"저음은 객석으로, 무대는 조용하게 (무대 체크)",live,statement,0,0,12:09
-2026-12-19,slot3,carousel,"68년 된 재즈 클럽, 내년 여름이 비었다 (공간의 소리)",space,statement,0,0,20:59
+2026-12-19,slot3,carousel,"68년 된 재즈 클럽, 내년 여름이 비었다 (공간의 소리)",space,statement,1,0,20:59
 2026-12-19,slot3,reel,"68년 된 재즈 클럽, 내년 여름이 비었다 (공간의 소리)",space,statement,0,0,20:59
+2026-12-20,slot1,carousel,뮤킷 뉴스 12월 20일 일요일 🎛️,news,statement,0,0,07:59
+2026-12-20,slot1,reel,뮤킷 뉴스 12월 20일 일요일 🎛️,news,statement,0,0,07:59
+2026-12-20,slot2,carousel,폴리 스튜디오는 바닥부터 팠다 (공간의 소리),space,statement,0,0,12:09
+2026-12-20,slot2,reel,폴리 스튜디오는 바닥부터 팠다 (공간의 소리),space,statement,0,0,12:09
