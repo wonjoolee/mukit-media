@@ -138,8 +138,8 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-04,slot1,reel,뮤킷 뉴스 12월 4일 금요일 🎛️,news,statement,,,07:59
 2026-12-04,slot2,carousel,KIT 085 · ERNIE BALL MUSIC MAN DARKRAY I,,,,,12:09
 2026-12-04,slot2,reel,KIT 085 · ERNIE BALL MUSIC MAN DARKRAY I,,,,,12:09
-2026-12-04,slot3,carousel,"KIT 086 · RCF AT HASWELL GREEN'S, NEW YO",news,number,2,0,20:59
-2026-12-04,slot3,reel,"KIT 086 · RCF AT HASWELL GREEN'S, NEW YO",news,number,0,0,20:59
+2026-12-04,slot3,carousel,"KIT 086 · RCF AT HASWELL GREEN'S, NEW YO",news,number,,,20:59
+2026-12-04,slot3,reel,"KIT 086 · RCF AT HASWELL GREEN'S, NEW YO",news,number,,,20:59
 2026-12-05,slot1,carousel,뮤킷 뉴스 12월 5일 토요일 🎛️,news,statement,0,0,08:00
 2026-12-05,slot1,reel,뮤킷 뉴스 12월 5일 토요일 🎛️,news,statement,0,0,08:00
 2026-12-05,slot2,carousel,KIT 087 · SENSAPHONICS × ORCHESTRA HEARI,news,question,1,0,12:09
@@ -237,3 +237,5 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-21,slot1,reel,뮤킷 뉴스 12월 21일 월요일 🎛️,news,statement,0,0,07:59
 2026-12-21,slot2,carousel,"화요일엔 일곱 명, 목요일엔 합창단 셋 (이번 주 공연 · 12.22 –",thisweek,contrast,0,0,12:09
 2026-12-21,slot2,reel,"화요일엔 일곱 명, 목요일엔 합창단 셋 (이번 주 공연 · 12.22 –",thisweek,contrast,0,0,12:09
+2026-12-21,slot3,carousel,"메인이 못 닿는 옆자리, 아웃필 16통이 맡았다 (무대 체크)",stage,contrast,0,0,20:59
+2026-12-21,slot3,reel,"메인이 못 닿는 옆자리, 아웃필 16통이 맡았다 (무대 체크)",stage,contrast,0,0,20:59
