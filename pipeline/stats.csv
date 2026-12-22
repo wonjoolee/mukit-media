@@ -142,8 +142,8 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-04,slot3,reel,"KIT 086 · RCF AT HASWELL GREEN'S, NEW YO",news,number,,,20:59
 2026-12-05,slot1,carousel,뮤킷 뉴스 12월 5일 토요일 🎛️,news,statement,,,08:00
 2026-12-05,slot1,reel,뮤킷 뉴스 12월 5일 토요일 🎛️,news,statement,,,08:00
-2026-12-05,slot2,carousel,KIT 087 · SENSAPHONICS × ORCHESTRA HEARI,news,question,1,0,12:09
-2026-12-05,slot2,reel,KIT 087 · SENSAPHONICS × ORCHESTRA HEARI,news,question,2,0,12:09
+2026-12-05,slot2,carousel,KIT 087 · SENSAPHONICS × ORCHESTRA HEARI,news,question,,,12:09
+2026-12-05,slot2,reel,KIT 087 · SENSAPHONICS × ORCHESTRA HEARI,news,question,,,12:09
 2026-12-05,slot3,carousel,KIT 088 · VIOLET AUDIO dMIX 128 · SPATIA,product,question,1,0,20:59
 2026-12-05,slot3,reel,KIT 088 · VIOLET AUDIO dMIX 128 · SPATIA,product,question,7,0,20:59
 2026-12-06,slot1,carousel,뮤킷 뉴스 12월 6일 일요일 🎛️,news,statement,0,0,07:59
@@ -241,3 +241,5 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-21,slot3,reel,"메인이 못 닿는 옆자리, 아웃필 16통이 맡았다 (무대 체크)",stage,contrast,0,0,20:59
 2026-12-22,slot1,carousel,뮤킷 뉴스 12월 22일 화요일 🎛️,news,statement,0,0,07:59
 2026-12-22,slot1,reel,뮤킷 뉴스 12월 22일 화요일 🎛️,news,statement,0,0,07:59
+2026-12-22,slot2,carousel,"초등학생 수천 명의 무대, 마이크는 50채널 (무대 체크)",stage,number,0,0,12:09
+2026-12-22,slot2,reel,"초등학생 수천 명의 무대, 마이크는 50채널 (무대 체크)",stage,number,0,0,12:09
