@@ -150,8 +150,8 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-06,slot1,reel,뮤킷 뉴스 12월 6일 일요일 🎛️,news,statement,,,07:59
 2026-12-06,slot2,carousel,KIT 089 · RF VENUE × SOUND CENTRAL — WIR,news,number,,,12:09
 2026-12-06,slot2,reel,KIT 089 · RF VENUE × SOUND CENTRAL — WIR,news,number,,,12:09
-2026-12-06,slot3,carousel,"KIT 090 · GUIDE — SUNWOOK KIM, BEETHOVEN",guide,number,1,0,20:59
-2026-12-06,slot3,reel,"KIT 090 · GUIDE — SUNWOOK KIM, BEETHOVEN",guide,number,0,0,20:59
+2026-12-06,slot3,carousel,"KIT 090 · GUIDE — SUNWOOK KIM, BEETHOVEN",guide,number,,,20:59
+2026-12-06,slot3,reel,"KIT 090 · GUIDE — SUNWOOK KIM, BEETHOVEN",guide,number,,,20:59
 2026-12-07,slot1,carousel,뮤킷 뉴스 12월 7일 월요일 🎛️,news,statement,0,0,07:59
 2026-12-07,slot1,reel,뮤킷 뉴스 12월 7일 월요일 🎛️,news,statement,0,0,07:59
 2026-12-07,slot2,carousel,THIS WEEK · 12.08 – 12.14,thisweek,question,0,0,12:09
@@ -249,3 +249,5 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-23,slot1,reel,뮤킷 뉴스 12월 23일 수요일 🎛️,news,statement,0,0,07:59
 2026-12-23,slot2,carousel,발코니 아래는 작은 스피커 13대가 맡았다 (공간의 소리),space,number,0,0,12:09
 2026-12-23,slot2,reel,발코니 아래는 작은 스피커 13대가 맡았다 (공간의 소리),space,number,0,0,12:09
+2026-12-23,slot3,carousel,"1월 6일 수요일, 만 원짜리 신년음악회 (GUIDE · 들으러 갈 곳)",guide,number,0,0,20:59
+2026-12-23,slot3,reel,"1월 6일 수요일, 만 원짜리 신년음악회 (GUIDE · 들으러 갈 곳)",guide,number,0,0,20:59
