@@ -12,6 +12,11 @@ if not os.environ.get("FORCE_STATS") and not (_n.hour % 3 == 0 and _n.minute < 1
 q = urllib.parse.urlencode({"fields": "id,like_count,comments_count", "limit": 100, "access_token": T})
 with urllib.request.urlopen(f"https://graph.facebook.com/v21.0/{U}/media?{q}", timeout=60) as r:
     m = {x["id"]: x for x in json.load(r).get("data", [])}
+# 2026-12-24: API 는 최근 100건만 준다. 그 밖의 글을 빈칸으로 덮어써 11월 기록이 사라졌다 — 이전 값을 지킨다.
+old = {}
+_sp = os.path.join(ROOT, "pipeline", "stats.csv")
+if os.path.exists(_sp):
+    old = {(r0["date"], r0["slot"], r0["kind"]): r0 for r0 in csv.DictReader(open(_sp, encoding="utf-8"))}
 rows = []
 for p in sorted(glob.glob(os.path.join(ROOT, "queue", "20*", "slot*", "posted.json"))):
     d = os.path.dirname(p); day = os.path.basename(os.path.dirname(d)); slot = os.path.basename(d)
@@ -22,8 +27,9 @@ for p in sorted(glob.glob(os.path.join(ROOT, "queue", "20*", "slot*", "posted.js
         if not mid:
             continue
         x = m.get(mid, {})
+        prev = old.get((day, slot, kind), {})
         rows.append([day, slot, kind, cap[0][:40], post.get("type", ""), post.get("hook", ""),
-                     x.get("like_count", ""), x.get("comments_count", ""), po.get("posted_at", "")[11:16]])
+                     x.get("like_count", prev.get("likes", "")), x.get("comments_count", prev.get("comments", "")), po.get("posted_at", "")[11:16]])
 with open(os.path.join(ROOT, "pipeline", "stats.csv"), "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f); w.writerow(["date", "slot", "kind", "title", "type", "hook", "likes", "comments", "posted_at"]); w.writerows(rows)
 print("stats rows", len(rows))

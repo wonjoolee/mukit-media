@@ -71,11 +71,13 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
-        run: python pipeline/stats.py
+        run: |
+          python pipeline/stats.py || true
+          python pipeline/followers.py || true
       - name: Save posted record
         run: |
           # 2026-12-16: 여기서 git pull --rebase 가 충돌하면 그대로 실패했다.
           # 글은 인스타에 이미 올라간 뒤였고 posted.json 이 커밋되지 않아
           # 다음 실행이 같은 글을 또 올렸다 — 12/15 중복 발행의 원인이다.
           # 산킷에서 검증한 gitpush.sh 로 바꾼다(충돌 시 우리 기록을 남긴다).
-          bash pipeline/gitpush.sh "posted $(TZ=Asia/Seoul date +%F-%H%M)" queue pipeline/stats.csv research/published.json
+          bash pipeline/gitpush.sh "posted $(TZ=Asia/Seoul date +%F-%H%M)" queue pipeline/stats.csv pipeline/followers.csv research/published.json
