@@ -1,0 +1,33 @@
+{
+ "type": "space",
+ "corner": "스튜디오 방문기",
+ "caption": "한 방에서 네 번 듣는 타이탄 스튜디오 (국내 스튜디오 방문기 1)\n뮤킷이 국내 스튜디오를 찾아갑니다. 첫 번째는 타이탄 스튜디오 @titan_recordings 입니다.\n\n컨트롤룸 가운데에는 빨간 테두리를 두른 SSL 콘솔이 있습니다. 바늘 미터가 줄지어 서 있고, 옆에는 아웃보드(콘솔 밖에서 소리를 다듬는 외장 장비)가 놓여 있습니다. 이날 가장 인상 깊었던 것도 이 콘솔과 아웃보드, 그리고 모니터였습니다.\n\n눈으로 확인한 모니터만 네 종류입니다.\n· 아우그스퍼거(Augspurger) 메인 모니터: 안쪽으로 꺾은 면에 우퍼 두 발, 그 아래 나무 혼을 두고 벽에 묻었습니다\n· 제네렉 8361: 콘솔 위에 눕혀 놓은 동축 3웨이\n· 야마하 NS-10M STUDIO: 하얀 콘지의 그 스피커\n· 작은 나무 상자 스피커\n\n왜 이렇게 많을까요. 스피커마다 잘 들리는 것이 다르기 때문입니다. 보통 큰 메인으로는 저음과 규모를, 가까운 모니터로는 세부를, 작은 스피커로는 작은 재생기에서도 노래가 남는지를 확인합니다.\n\n벽과 천장도 비스듬히 꺾여 있습니다. 마주 보는 평행면을 줄이면 소리가 같은 자리를 오가며 울리는 일도 줄어듭니다.\n\n뮤킷 한 줄 — 스피커를 바꿔 들어도 무너지지 않는 믹스가 멀리 간다\n\n다음에 찾아갔으면 하는 스튜디오도 댓글로 남겨 주세요.\n\n@augspurgermonitors @solidstatelogic @genelec_oy\n\n출처: 뮤킷 현장 방문, 제네렉 8361A 제품 페이지(genelec.com/8361)\n사진: 뮤킷\n\n#스튜디오방문기 #타이탄스튜디오 #녹음실 #SSL콘솔 #뮤킷",
+ "one_line": "스피커를 바꿔 들어도 무너지지 않는 믹스가 멀리 간다",
+ "reel_caption": "타이탄 스튜디오 @titan_recordings 에 다녀왔습니다. 벽에 묻은 아우그스퍼거(Augspurger) 메인 모니터부터 SSL 콘솔, 콘솔 위의 제네렉 8361과 NS-10M까지 천천히 둘러봅니다. 자세한 이야기는 피드에 있습니다.\n\n@augspurgermonitors @solidstatelogic @genelec_oy\n\n#스튜디오방문기 #타이탄스튜디오 #녹음실 #SSL콘솔 #뮤킷",
+ "tags": [
+  {
+   "username": "titan_recordings",
+   "x": 0.47,
+   "y": 0.12
+  },
+  {
+   "username": "augspurgermonitors",
+   "x": 0.5,
+   "y": 0.4
+  },
+  {
+   "username": "genelec_oy",
+   "x": 0.78,
+   "y": 0.77
+  },
+  {
+   "username": "solidstatelogic",
+   "x": 0.2,
+   "y": 0.68
+  }
+ ],
+ "collaborators": [
+  "titan_recordings"
+ ],
+ "note": "[OWNER] slot6 교체본 — 메인 모니터 Augspurger 확인(운영자)"
+}
