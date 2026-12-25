@@ -256,3 +256,11 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-24,slot2,carousel,광장 100미터를 포인트소스로 채웠다 (무대 체크),live,number,1,0,12:09
 2026-12-24,slot2,reel,광장 100미터를 포인트소스로 채웠다 (무대 체크),live,number,0,0,12:09
 2026-12-24,slot3,carousel,거리가 2배면 6데시벨입니다 (소리의 기본 02),basics,statement,0,0,20:59
+2026-12-25,slot1,carousel,뮤킷 뉴스 12월 25일 금요일 🎛️,news,statement,0,0,08:00
+2026-12-25,slot1,reel,뮤킷 뉴스 12월 25일 금요일 🎛️,news,statement,0,0,08:00
+2026-12-25,slot2,carousel,"1,100석 강당, 소리는 무대 위에서만 나온다 (공간의 소리)",space,number,0,0,12:10
+2026-12-25,slot2,reel,"1,100석 강당, 소리는 무대 위에서만 나온다 (공간의 소리)",space,number,0,0,12:10
+2026-12-25,slot6,carousel,타이탄 스튜디오는 한 방에서 네 번 듣는다 (국내 스튜디오 방문기 1),space,,,,10:40
+2026-12-25,slot6,reel,타이탄 스튜디오는 한 방에서 네 번 듣는다 (국내 스튜디오 방문기 1),space,,,,10:40
+2026-12-25,slot7,carousel,한 방에서 네 번 듣는 타이탄 스튜디오 (국내 스튜디오 방문기 1),space,,0,0,10:49
+2026-12-25,slot7,reel,한 방에서 네 번 듣는 타이탄 스튜디오 (국내 스튜디오 방문기 1),space,,0,0,10:49
