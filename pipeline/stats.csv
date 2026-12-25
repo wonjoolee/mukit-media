@@ -260,6 +260,8 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-25,slot1,reel,뮤킷 뉴스 12월 25일 금요일 🎛️,news,statement,0,0,08:00
 2026-12-25,slot2,carousel,"1,100석 강당, 소리는 무대 위에서만 나온다 (공간의 소리)",space,number,0,0,12:10
 2026-12-25,slot2,reel,"1,100석 강당, 소리는 무대 위에서만 나온다 (공간의 소리)",space,number,0,0,12:10
+2026-12-25,slot3,carousel,"기둥 없는 1만 명 홀, 메인을 넷으로 나눴다 (무대 체크)",live,contrast,0,0,21:00
+2026-12-25,slot3,reel,"기둥 없는 1만 명 홀, 메인을 넷으로 나눴다 (무대 체크)",live,contrast,0,0,21:00
 2026-12-25,slot6,carousel,타이탄 스튜디오는 한 방에서 네 번 듣는다 (국내 스튜디오 방문기 1),space,,,,10:40
 2026-12-25,slot6,reel,타이탄 스튜디오는 한 방에서 네 번 듣는다 (국내 스튜디오 방문기 1),space,,,,10:40
 2026-12-25,slot7,carousel,한 방에서 네 번 듣는 타이탄 스튜디오 (국내 스튜디오 방문기 1),space,,1,0,10:49
