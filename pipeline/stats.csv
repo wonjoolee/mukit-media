@@ -270,3 +270,5 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-26,slot1,reel,뮤킷 뉴스 12월 26일 토요일 🎛️,news,statement,0,0,08:00
 2026-12-26,slot2,carousel,"바이올린 한 대, 600석, 90분 (GUIDE · 들으러 갈 곳)",guide,number,0,0,12:09
 2026-12-26,slot2,reel,"바이올린 한 대, 600석, 90분 (GUIDE · 들으러 갈 곳)",guide,number,0,0,12:09
+2026-12-26,slot3,carousel,사라진 스튜디오를 도면대로 다시 짓는다 (공간의 소리),space,contrast,0,0,21:00
+2026-12-26,slot3,reel,사라진 스튜디오를 도면대로 다시 짓는다 (공간의 소리),space,contrast,0,0,21:00
