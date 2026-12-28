@@ -278,3 +278,7 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-27,slot2,reel,저음이 모노가 되면 홀이 좁아진다 (이 소리는 어떻게 만들었나),guide,number,0,0,12:10
 2026-12-27,slot3,carousel,[SYSTEM] 무선 안테나를 몇 km 밖에 세운다 (시스템 노트),system,number,0,0,21:00
 2026-12-27,slot3,reel,[SYSTEM] 무선 안테나를 몇 km 밖에 세운다 (시스템 노트),system,number,0,0,21:00
+2026-12-28,slot1,carousel,뮤킷 뉴스 12월 28일 월요일 🎛️,news,statement,0,0,08:00
+2026-12-28,slot1,reel,뮤킷 뉴스 12월 28일 월요일 🎛️,news,statement,0,0,08:00
+2026-12-28,slot2,carousel,"화요일도 수요일도, 베토벤 9번 (이번 주 공연 · 12.29 – 1.4",thisweek,number,0,0,12:09
+2026-12-28,slot2,reel,"화요일도 수요일도, 베토벤 9번 (이번 주 공연 · 12.29 – 1.4",thisweek,number,0,0,12:09
