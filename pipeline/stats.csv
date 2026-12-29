@@ -284,3 +284,7 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-28,slot2,reel,"화요일도 수요일도, 베토벤 9번 (이번 주 공연 · 12.29 – 1.4",thisweek,number,0,0,12:09
 2026-12-28,slot3,carousel,대사가 안 들리는 건 귀 탓만이 아니다 (이 소리는 어떻게 만들었나),news,number,0,0,21:00
 2026-12-28,slot3,reel,대사가 안 들리는 건 귀 탓만이 아니다 (이 소리는 어떻게 만들었나),news,number,0,0,21:00
+2026-12-29,slot1,carousel,뮤킷 뉴스 12월 29일 화요일 🎛️,news,statement,0,0,08:00
+2026-12-29,slot1,reel,뮤킷 뉴스 12월 29일 화요일 🎛️,news,statement,0,0,08:00
+2026-12-29,slot2,carousel,"거꾸로 도는 잔향, 이제 양쪽으로 퍼진다 (장비 한 대, 이유 하나 · ",product,statement,0,0,12:10
+2026-12-29,slot2,reel,"거꾸로 도는 잔향, 이제 양쪽으로 퍼진다 (장비 한 대, 이유 하나 · ",product,statement,0,0,12:10
