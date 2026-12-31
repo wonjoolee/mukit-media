@@ -296,3 +296,7 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-30,slot2,reel,"필터 없이 목소리 결을 낸다 (장비 한 대, 이유 하나 · KIT 112",product,statement,0,0,12:10
 2026-12-30,slot3,carousel,넷이 하던 곡을 현악 합주로 듣는다 (들으러 갈 곳),guide,statement,0,0,21:00
 2026-12-30,slot3,reel,넷이 하던 곡을 현악 합주로 듣는다 (들으러 갈 곳),guide,statement,0,0,21:00
+2026-12-31,slot1,carousel,뮤킷 뉴스 12월 31일 목요일 🎛️,news,statement,0,0,08:00
+2026-12-31,slot1,reel,뮤킷 뉴스 12월 31일 목요일 🎛️,news,statement,0,0,08:00
+2026-12-31,slot2,carousel,Dante 스위치는 줄을 네 개 세운다 (시스템 노트),system,statement,0,0,12:10
+2026-12-31,slot2,reel,Dante 스위치는 줄을 네 개 세운다 (시스템 노트),system,statement,0,0,12:10
