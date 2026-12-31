@@ -300,3 +300,4 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-31,slot1,reel,뮤킷 뉴스 12월 31일 목요일 🎛️,news,statement,0,0,08:00
 2026-12-31,slot2,carousel,Dante 스위치는 줄을 네 개 세운다 (시스템 노트),system,statement,0,0,12:10
 2026-12-31,slot2,reel,Dante 스위치는 줄을 네 개 세운다 (시스템 노트),system,statement,0,0,12:10
+2026-12-31,slot3,carousel,옆 마이크는 세 배 멀리 둡니다 (소리의 기본 03),basics,statement,0,0,21:00
