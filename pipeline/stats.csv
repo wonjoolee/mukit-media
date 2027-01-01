@@ -301,3 +301,7 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2026-12-31,slot2,carousel,Dante 스위치는 줄을 네 개 세운다 (시스템 노트),system,statement,0,0,12:10
 2026-12-31,slot2,reel,Dante 스위치는 줄을 네 개 세운다 (시스템 노트),system,statement,0,0,12:10
 2026-12-31,slot3,carousel,옆 마이크는 세 배 멀리 둡니다 (소리의 기본 03),basics,statement,0,0,21:00
+2027-01-01,slot1,carousel,DESIGN NOTE · LISTENING POSITION,reserve,design-note,0,0,08:01
+2027-01-01,slot1,reel,DESIGN NOTE · LISTENING POSITION,reserve,design-note,0,0,08:01
+2027-01-01,slot2,carousel,SYSTEM NOTE · 100V LINE,reserve,system-note,0,0,12:10
+2027-01-01,slot2,reel,SYSTEM NOTE · 100V LINE,reserve,system-note,0,0,12:10
