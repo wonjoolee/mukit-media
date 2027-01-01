@@ -305,3 +305,5 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2027-01-01,slot1,reel,DESIGN NOTE · LISTENING POSITION,reserve,design-note,0,0,08:01
 2027-01-01,slot2,carousel,SYSTEM NOTE · 100V LINE,reserve,system-note,0,0,12:10
 2027-01-01,slot2,reel,SYSTEM NOTE · 100V LINE,reserve,system-note,1,0,12:10
+2027-01-01,slot3,carousel,GEAR NOTE · BALANCED LINE,reserve,gear-note,0,0,21:00
+2027-01-01,slot3,reel,GEAR NOTE · BALANCED LINE,reserve,gear-note,0,0,21:00
