@@ -307,3 +307,7 @@ date,slot,kind,title,type,hook,likes,comments,posted_at
 2027-01-01,slot2,reel,SYSTEM NOTE · 100V LINE,reserve,system-note,1,0,12:10
 2027-01-01,slot3,carousel,GEAR NOTE · BALANCED LINE,reserve,gear-note,0,0,21:00
 2027-01-01,slot3,reel,GEAR NOTE · BALANCED LINE,reserve,gear-note,0,0,21:00
+2027-01-02,slot1,carousel,뮤킷 뉴스 1월 2일 토요일 🎛️,news,statement,0,0,07:59
+2027-01-02,slot1,reel,뮤킷 뉴스 1월 2일 토요일 🎛️,news,statement,1,0,07:59
+2027-01-02,slot2,carousel,류트 한 대가 오라토리오를 받친다 (들으러 갈 곳),guide,statement,0,0,12:10
+2027-01-02,slot2,reel,류트 한 대가 오라토리오를 받친다 (들으러 갈 곳),guide,statement,0,0,12:10
